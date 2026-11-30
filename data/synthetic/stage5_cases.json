@@ -1,0 +1,43 @@
+{
+  "provenance": "entirely authored synthetic pt-BR examples; no observed bank transactions",
+  "version": "1.0.0",
+  "adaptation": [
+    {"id":"a01","family":"padaria_sol","description":"PADARIA SOL CENTRAL","label":1},
+    {"id":"a02","family":"padaria_mar","description":"PADARIA MAR CENTRAL","label":1},
+    {"id":"a03","family":"metro_azul","description":"METRO AZUL BILHETE","label":2},
+    {"id":"a04","family":"metro_verde","description":"METRO VERDE BILHETE","label":2},
+    {"id":"a05","family":"energia_sul","description":"ENERGIA SUL FATURA","label":3},
+    {"id":"a06","family":"energia_norte","description":"ENERGIA NORTE FATURA","label":3},
+    {"id":"a07","family":"clinica_sol","description":"CLINICA SOL CONSULTA","label":4},
+    {"id":"a08","family":"clinica_mar","description":"CLINICA MAR CONSULTA","label":4},
+    {"id":"a09","family":"cinema_sol","description":"CINEMA SOL INGRESSO","label":5},
+    {"id":"a10","family":"cinema_mar","description":"CINEMA MAR INGRESSO","label":5}
+  ],
+  "evaluation": [
+    {"id":"e01","family":"padaria_estrela","description":"PADARIA ESTRELA CENTRAL","label":1},
+    {"id":"e02","family":"padaria_nova","description":"PADARIA NOVA CENTRAL","label":1},
+    {"id":"e03","family":"ifood","description":"IFD IFOOD","label":1},
+    {"id":"e04","family":"restaurante_lago","description":"RESTAURANTE LAGO 01","label":1},
+    {"id":"e05","family":"metro_rubi","description":"METRO RUBI BILHETE","label":2},
+    {"id":"e06","family":"metro_prata","description":"METRO PRATA BILHETE","label":2},
+    {"id":"e07","family":"uber_trip","description":"UBER TRIP","label":2},
+    {"id":"e08","family":"taxi_aurora","description":"TAXI AURORA 05","label":2},
+    {"id":"e09","family":"energia_leste","description":"ENERGIA LESTE FATURA","label":3},
+    {"id":"e10","family":"energia_oeste","description":"ENERGIA OESTE FATURA","label":3},
+    {"id":"e11","family":"cia_energia_ficticia","description":"CIA ENERGIA FICTICIA","label":3},
+    {"id":"e12","family":"condominio_jardim","description":"CONDOMINIO JARDIM 04","label":3},
+    {"id":"e13","family":"clinica_lua","description":"CLINICA LUA CONSULTA","label":4},
+    {"id":"e14","family":"clinica_bosque","description":"CLINICA BOSQUE CONSULTA","label":4},
+    {"id":"e15","family":"clinica_azul_ficticia","description":"CLINICA AZUL FICTICIA","label":4},
+    {"id":"e16","family":"farmacia_aurora","description":"FARMACIA AURORA 08","label":4},
+    {"id":"e17","family":"cinema_lua","description":"CINEMA LUA INGRESSO","label":5},
+    {"id":"e18","family":"cinema_bosque","description":"CINEMA BOSQUE INGRESSO","label":5},
+    {"id":"e19","family":"netflix","description":"NETFLIX COM","label":5},
+    {"id":"e20","family":"livraria_aurora","description":"LIVRARIA AURORA 09","label":5},
+    {"id":"e21","family":"pix_generico","description":"PIX","label":null},
+    {"id":"e22","family":"marketplace_a","description":"AMAZON MARKETPLACE","label":null},
+    {"id":"e23","family":"marketplace_b","description":"MERCADO LIVRE","label":null},
+    {"id":"e24","family":"desconhecido","description":"ZXQVN 9384","label":null},
+    {"id":"e25","family":"pagamento_generico","description":"PAGAMENTO","label":null}
+  ]
+}

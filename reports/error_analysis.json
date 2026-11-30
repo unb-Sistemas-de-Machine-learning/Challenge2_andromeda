@@ -1,0 +1,151 @@
+{
+  "baseline_reproduced": true,
+  "partitions": {
+    "train": {
+      "rows": 990,
+      "families": 209,
+      "true_rows": {
+        "1": 363,
+        "2": 180,
+        "3": 255,
+        "5": 192
+      },
+      "true_families": {
+        "1": 92,
+        "2": 38,
+        "3": 15,
+        "5": 64
+      },
+      "max_family_rows_by_class": {
+        "1": 47,
+        "2": 58,
+        "3": 70,
+        "5": 36
+      },
+      "length_18_rows": 316,
+      "digit_rows": 124
+    },
+    "validation": {
+      "rows": 673,
+      "families": 69,
+      "true_rows": {
+        "1": 411,
+        "2": 31,
+        "3": 103,
+        "5": 128
+      },
+      "true_families": {
+        "1": 31,
+        "2": 12,
+        "3": 5,
+        "5": 21
+      },
+      "max_family_rows_by_class": {
+        "1": 207,
+        "2": 8,
+        "3": 70,
+        "5": 41
+      },
+      "length_18_rows": 432,
+      "digit_rows": 26,
+      "predicted_rows": {
+        "1": 544,
+        "5": 119,
+        "2": 9,
+        "3": 1
+      },
+      "confusion_matrix": [
+        [
+          397,
+          0,
+          0,
+          14
+        ],
+        [
+          22,
+          9,
+          0,
+          0
+        ],
+        [
+          96,
+          0,
+          0,
+          7
+        ],
+        [
+          29,
+          0,
+          1,
+          98
+        ]
+      ],
+      "macro_f1": 0.5187339699429807,
+      "accepted_rows": 289,
+      "accepted_families": 19,
+      "accepted_families_with_error": 3,
+      "largest_accepted_family_share": 0.7162629757785467
+    },
+    "test": {
+      "rows": 443,
+      "families": 70,
+      "true_rows": {
+        "1": 161,
+        "2": 34,
+        "3": 124,
+        "5": 124
+      },
+      "true_families": {
+        "1": 31,
+        "2": 13,
+        "3": 5,
+        "5": 21
+      },
+      "max_family_rows_by_class": {
+        "1": 48,
+        "2": 19,
+        "3": 46,
+        "5": 84
+      },
+      "length_18_rows": 68,
+      "digit_rows": 204,
+      "predicted_rows": {
+        "1": 394,
+        "3": 16,
+        "5": 30,
+        "2": 3
+      },
+      "confusion_matrix": [
+        [
+          159,
+          0,
+          1,
+          1
+        ],
+        [
+          31,
+          3,
+          0,
+          0
+        ],
+        [
+          81,
+          0,
+          15,
+          28
+        ],
+        [
+          123,
+          0,
+          0,
+          1
+        ]
+      ],
+      "macro_f1": 0.2406019656019656,
+      "accepted_rows": 70,
+      "accepted_families": 19,
+      "accepted_families_with_error": 4,
+      "largest_accepted_family_share": 0.45714285714285713
+    }
+  }
+}

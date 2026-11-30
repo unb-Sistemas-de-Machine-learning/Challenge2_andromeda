@@ -1,0 +1,197 @@
+{
+  "protocol": "reports/stage3_evaluation_protocol.md",
+  "seed": 42,
+  "source": "https://github.com/budgi-it/community-category-keywords",
+  "source_sha256": "e2722a5d78c071d915533d9787b4b12ba98d264336066e356febc4dac78251cb",
+  "mapping_sha256": "5a550ea1efd673a1b4ef49b46e92e63fb7fe60192253ce7bc2d0c5290f49dbb3",
+  "evaluation_kind": "weak_lexicon_concordance_only",
+  "label_kind": "curated_keyword_weak",
+  "partition_ids": {},
+  "rows_in_diagnostic": 207,
+  "distinct_keyword_families": 207,
+  "rows_by_class": {
+    "1": 79,
+    "2": 44,
+    "5": 39,
+    "3": 45
+  },
+  "actual_transaction_rows": 0,
+  "independent_test_available": false,
+  "selected_stage3_candidate": null,
+  "independent_test_result": null,
+  "health_supported": false,
+  "models": {
+    "baseline_v1": {
+      "accuracy": 0.42028985507246375,
+      "macro_f1": 0.23349126718691937,
+      "weighted_f1": 0.2899227519895447,
+      "per_class": {
+        "1": {
+          "precision": 0.4083769633507853,
+          "recall": 0.9873417721518988,
+          "f1": 0.5777777777777778,
+          "support": 79
+        },
+        "2": {
+          "precision": 0.5,
+          "recall": 0.022727272727272728,
+          "f1": 0.04347826086956522,
+          "support": 44
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.022222222222222223,
+          "f1": 0.04347826086956522,
+          "support": 45
+        },
+        "5": {
+          "precision": 0.5384615384615384,
+          "recall": 0.1794871794871795,
+          "f1": 0.2692307692307692,
+          "support": 39
+        }
+      },
+      "confusion_matrix": [
+        [
+          78,
+          0,
+          0,
+          1
+        ],
+        [
+          39,
+          1,
+          0,
+          4
+        ],
+        [
+          43,
+          0,
+          1,
+          1
+        ],
+        [
+          31,
+          1,
+          0,
+          7
+        ]
+      ],
+      "class_order": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "artifact_bytes": 82891,
+      "training_seconds_stage3": null,
+      "latency_median_ms": 0.0219999928958714,
+      "selection": "none; frozen prior artifact",
+      "merchant_family_metrics": null,
+      "independent_merchant_families": 0,
+      "unseen_merchant_f1": null,
+      "independent_test_metrics": null,
+      "abstention": {
+        "threshold": 0.5,
+        "threshold_origin": "stage1 validation",
+        "accepted_rows": 29,
+        "accepted_families": 29,
+        "coverage_on_weak_lexicon": 0.14009661835748793,
+        "weak_label_error_on_accepted": 0.2413793103448276,
+        "accepted_predicted_classes": {
+          "1": 28,
+          "5": 1
+        },
+        "automatic_acceptance_allowed": false
+      }
+    },
+    "stage2_char_group": {
+      "accuracy": 0.4444444444444444,
+      "macro_f1": 0.26190476190476186,
+      "weighted_f1": 0.3139329805996472,
+      "per_class": {
+        "1": {
+          "precision": 0.4393063583815029,
+          "recall": 0.9620253164556962,
+          "f1": 0.6031746031746031,
+          "support": 79
+        },
+        "2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 44
+        },
+        "3": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 45
+        },
+        "5": {
+          "precision": 0.48484848484848486,
+          "recall": 0.41025641025641024,
+          "f1": 0.4444444444444444,
+          "support": 39
+        }
+      },
+      "confusion_matrix": [
+        [
+          76,
+          0,
+          0,
+          3
+        ],
+        [
+          34,
+          0,
+          0,
+          10
+        ],
+        [
+          40,
+          1,
+          0,
+          4
+        ],
+        [
+          23,
+          0,
+          0,
+          16
+        ]
+      ],
+      "class_order": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "artifact_bytes": 83142,
+      "training_seconds_stage3": null,
+      "latency_median_ms": 0.021799991372972727,
+      "selection": "none; frozen prior artifact",
+      "merchant_family_metrics": null,
+      "independent_merchant_families": 0,
+      "unseen_merchant_f1": null,
+      "independent_test_metrics": null,
+      "abstention": {
+        "threshold": null,
+        "threshold_origin": "none",
+        "accepted_rows": 0,
+        "accepted_families": 0,
+        "coverage_on_weak_lexicon": 0.0,
+        "weak_label_error_on_accepted": null,
+        "accepted_predicted_classes": {},
+        "automatic_acceptance_allowed": false
+      }
+    }
+  },
+  "limitations": [
+    "Keywords are not transactions",
+    "Labels reflect source theme, not observed purchase purpose",
+    "Family ID is normalized keyword, not verified merchant family",
+    "Prior models and Stage 1/2 tests were already inspected",
+    "Scores are uncalibrated"
+  ]
+}

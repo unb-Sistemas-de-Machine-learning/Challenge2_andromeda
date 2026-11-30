@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0-experimental",
+  "rules": [
+    {"id":"r_ifood","version":"2.0.0","aliases":["IFD IFOOD","IFOOD PEDIDO"],"category":1,"source":"budgi-it/community-category-keywords version 1.0.0; lexical term only","justification":"Specific food-delivery descriptor; purchase purpose still reviewed","scope":"exact food-delivery descriptor only","confidence":"contextual_alias_only","reviewable":true},
+    {"id":"r_uber_trip","version":"2.0.0","aliases":["UBER TRIP","UBER VIAGEM"],"category":2,"source":"reports/dataset_audit.md: observed UBER *TRIP in UK bank data; UBER VIAGEM synthetic alias","justification":"Trip marker distinguishes ride from Uber Eats","scope":"exact trip descriptor only","confidence":"contextual_alias_only","reviewable":true},
+    {"id":"r_energy","version":"2.0.0","aliases":["CIA ENERGIA FICTICIA","CONTA LUZ FICTICIA"],"category":3,"source":"synthetic development fixture","justification":"Fictional utility scenario","scope":"fictional utility only","confidence":"synthetic_fixture","reviewable":true},
+    {"id":"r_clinic","version":"2.0.0","aliases":["CLINICA AZUL FICTICIA","CLINICA AZUL CONSULTA"],"category":4,"source":"synthetic development fixture","justification":"Fictional consultation scenario; health remains unsupported for automation","scope":"fictional clinic consultation only","confidence":"synthetic_fixture","reviewable":true},
+    {"id":"r_netflix","version":"2.0.0","aliases":["NETFLIX COM","NETFLIX ASSINATURA"],"category":5,"source":"budgi-it/community-category-keywords version 1.0.0; lexical term only","justification":"Streaming service descriptor; purchase purpose still reviewed","scope":"exact streaming descriptor only","confidence":"contextual_alias_only","reviewable":true}
+  ]
+}

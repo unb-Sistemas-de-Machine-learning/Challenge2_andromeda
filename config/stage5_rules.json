@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {"id": "r_ifood", "aliases": ["IFD IFOOD", "IFOOD PEDIDO"], "category": 1, "source": "Budgi MIT keyword lexicon; manually scoped for this experiment", "scope": "exact food-delivery descriptor only; product not verified", "confidence": "contextual_alias_only", "reviewable": true},
+    {"id": "r_uber_trip", "aliases": ["UBER TRIP", "UBER VIAGEM"], "category": 2, "source": "known service descriptor; manually authored experimental rule", "scope": "trip descriptor; excludes Uber Eats and generic Uber", "confidence": "contextual_alias_only", "reviewable": true},
+    {"id": "r_energy", "aliases": ["CIA ENERGIA FICTICIA", "CONTA LUZ FICTICIA"], "category": 3, "source": "synthetic development fixture", "scope": "fictional utility only", "confidence": "synthetic_fixture", "reviewable": true},
+    {"id": "r_clinic", "aliases": ["CLINICA AZUL FICTICIA", "CLINICA AZUL CONSULTA"], "category": 4, "source": "synthetic development fixture", "scope": "fictional clinic consultation only", "confidence": "synthetic_fixture", "reviewable": true},
+    {"id": "r_netflix", "aliases": ["NETFLIX COM", "NETFLIX ASSINATURA"], "category": 5, "source": "known streaming service descriptor; manually authored experimental rule", "scope": "streaming descriptor; excludes generic subscription", "confidence": "contextual_alias_only", "reviewable": true}
+  ]
+}

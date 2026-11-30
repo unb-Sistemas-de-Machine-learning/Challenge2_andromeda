@@ -1,0 +1,14 @@
+seed: 42
+source: archive.zip/synthetic_fraud_data.csv
+sample_per_source_category: 350
+protocols: [stratified, merchant_holdout]
+validation_fraction: 0.2
+test_fraction: 0.2
+mapping:
+  Restaurant: 1
+  Grocery: 1
+  Gas: 2
+  Healthcare: 4
+  Entertainment: 5
+  Retail: 5
+excluded: [Travel, Education]
