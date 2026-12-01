@@ -1,6 +1,67 @@
 # Challenge2_andromeda
 Challenge 2 - Equipe Andrômeda - Sistemas de Machine Learning 2026/02
 
+## Transações brasileiras sintéticas
+
+`scripts/generate_synthetic_transactions.py` lê `empresa` e `categoria` de
+`output/extrato_500_empresas_rascunho.csv` e gera
+`data/synthetic/transacoes_bancarias_10000.csv`. Os 10.000 registros usam as
+500 empresas da fonte, com 2.000 transações por categoria original. Valores e
+horários são inteiramente fictícios; o arquivo não representa a distribuição
+real de transações bancárias brasileiras. A fonte é um catálogo em rascunho:
+o gerador preserva seus nomes e rótulos, sem comprovar a existência ou a
+categoria de cada empresa.
+
+```powershell
+python scripts/generate_synthetic_transactions.py
+```
+
+O período padrão é de dezembro de 2025 a novembro de 2026, com seed 42.
+Use `--start-date YYYY-MM-01`, `--months`, `--seed`, `--count`, `--source`,
+`--ranges`, `--output` e `--report` para alterar os parâmetros. As três faixas
+de valor por categoria ficam em `config/synthetic_transaction_ranges.json`,
+em centavos, e são sorteadas com pesos de 55%, 35% e 10%. Uma escala estável
+por empresa acrescenta variação. O relatório de qualidade fica em
+`reports/synthetic_transactions_quality.json`.
+
+O CSV de saída usa UTF-8, vírgula como delimitador e ponto decimal. Para ler
+com pandas: `pd.read_csv("data/synthetic/transacoes_bancarias_10000.csv", sep=",", decimal=".", encoding="utf-8")`.
+
+```powershell
+python -m unittest tests.test_generate_synthetic_transactions -v
+```
+
+## Classificador experimental dos dados sintéticos
+
+`scripts/train_synthetic_expense.py` valida o CSV gerado e compara classe
+majoritária, TF-IDF por palavras e por caracteres com regressão logística SGD.
+Executa uma divisão estratificada 70/15/15 de transações de empresas conhecidas
+e outra com empresas distintas em cada partição. Seleciona a configuração pelo
+F1 macro da validação e avalia o teste depois. Um experimento adicional mede o
+efeito de valor e tempo; o classificador selecionado usa somente o nome da
+empresa. Nomes literais de categorias são removidos do texto de entrada.
+
+```powershell
+python scripts/train_synthetic_expense.py
+```
+
+Os modelos experimentais ficam em `models/synthetic_expense_experimental/`
+(diretório ignorado pelo Git, como os demais pesos). Resultados detalhados,
+métricas e erros ficam em `reports/synthetic_expense_experiment.*`. Para usar
+um artefato sem alterar a API principal:
+
+```python
+from src.inference.experimental_synthetic import ExperimentalSyntheticClassifier
+model = ExperimentalSyntheticClassifier("models/synthetic_expense_experimental/unseen_companies")
+print(model.predict("Amil"))
+```
+
+O modelo principal foi treinado em rótulos de outra fonte e não cobre Saúde;
+suas métricas históricas não são diretamente comparáveis. O ambiente atual
+não contém scikit-learn; este experimento reutiliza as implementações NumPy
+do projeto. O dataset e seus rótulos são sintéticos e não demonstram desempenho
+em extratos bancários reais.
+
 ## Primeiro classificador funcional de despesas
 
 O projeto inclui um baseline treinado com o `Bank Transactions Dataset.zip` local. A [auditoria](reports/dataset_audit.md) descreve origem, licença, categorias e exclusões. O [relatório do modelo](reports/model_report.md) apresenta o teste com estabelecimentos desconhecidos. Métricas completas estão em `reports/results.json` e a seleção das configurações em `reports/results.csv`. Os resultados anteriores do ZIP sintético foram preservados em `reports/results_synthetic_benchmark.json` e `.csv`, junto com [seu relatório](reports/report.md).
