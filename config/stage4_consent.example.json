@@ -1,0 +1,13 @@
+{
+  "consent_id": "EXEMPLO-FICTICIO-NAO-E-UM-CONSENTIMENTO",
+  "consent_evidence_attested": false,
+  "status": "not_granted",
+  "purpose": "research_expense_classifier",
+  "source_id": "exemplo-ficticio",
+  "bank_id": "banco-ficticio",
+  "source_version": "v1",
+  "allow_original_description": false,
+  "allow_health_category": false,
+  "allow_training": false,
+  "allow_independent_evaluation": false
+}

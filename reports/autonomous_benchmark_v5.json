@@ -1,0 +1,169 @@
+{
+  "provenance": "fictional in-memory merchants; no transaction data",
+  "python": "3.11.7",
+  "repeats": 3,
+  "per_repeat_predictions": 40,
+  "baseline_initialization": {
+    "median_ms": 6.8827,
+    "p95_ms": 8.1701,
+    "runs": 5
+  },
+  "scales": [
+    {
+      "corrections": 0,
+      "stage5": {
+        "insertion": null,
+        "sqlite_list": {
+          "median_ms": 0.7023999999999999,
+          "p95_ms": 1.0185,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0058,
+        "prediction": {
+          "median_ms": 1.08325,
+          "p95_ms": 1.4181,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 1.6291,
+        "cache_rebuilds": null,
+        "db_bytes": 12288
+      },
+      "adaptive_v2": {
+        "insertion": null,
+        "sqlite_list": {
+          "median_ms": 0.66395,
+          "p95_ms": 0.8145,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0358,
+        "prediction": {
+          "median_ms": 1.18245,
+          "p95_ms": 1.6889,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 2.1278,
+        "cache_rebuilds": 1,
+        "db_bytes": 16384
+      }
+    },
+    {
+      "corrections": 10,
+      "stage5": {
+        "insertion": {
+          "median_ms": 3.89525,
+          "p95_ms": 4.0849,
+          "runs": 10
+        },
+        "sqlite_list": {
+          "median_ms": 0.63855,
+          "p95_ms": 0.683,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0051,
+        "prediction": {
+          "median_ms": 1.51635,
+          "p95_ms": 1.9781,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 1.6832,
+        "cache_rebuilds": null,
+        "db_bytes": 12288
+      },
+      "adaptive_v2": {
+        "insertion": {
+          "median_ms": 4.63725,
+          "p95_ms": 5.2273,
+          "runs": 10
+        },
+        "sqlite_list": {
+          "median_ms": 0.74265,
+          "p95_ms": 1.1124,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0262,
+        "prediction": {
+          "median_ms": 1.29755,
+          "p95_ms": 1.5563,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 2.4205,
+        "cache_rebuilds": 1,
+        "db_bytes": 16384
+      }
+    },
+    {
+      "corrections": 100,
+      "stage5": {
+        "insertion": {
+          "median_ms": 4.542,
+          "p95_ms": 5.9564,
+          "runs": 100
+        },
+        "sqlite_list": {
+          "median_ms": 1.335,
+          "p95_ms": 1.8432,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0055,
+        "prediction": {
+          "median_ms": 6.078900000000001,
+          "p95_ms": 7.0585,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 6.7349,
+        "cache_rebuilds": null,
+        "db_bytes": 28672
+      },
+      "adaptive_v2": {
+        "insertion": {
+          "median_ms": 4.25765,
+          "p95_ms": 5.0229,
+          "runs": 100
+        },
+        "sqlite_list": {
+          "median_ms": 1.3153000000000001,
+          "p95_ms": 1.7275,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0259,
+        "prediction": {
+          "median_ms": 2.1019,
+          "p95_ms": 2.7294,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 7.1828,
+        "cache_rebuilds": 1,
+        "db_bytes": 32768
+      }
+    }
+  ],
+  "python_allocations_peak_bytes": 1264235,
+  "normalization_1000_calls_ms": 2.8184,
+  "rule_scaling": [
+    {
+      "rules": 5,
+      "lookup": {
+        "median_ms": 0.0028,
+        "p95_ms": 0.005,
+        "runs": 1000
+      }
+    },
+    {
+      "rules": 50,
+      "lookup": {
+        "median_ms": 0.0028,
+        "p95_ms": 0.0029,
+        "runs": 1000
+      }
+    },
+    {
+      "rules": 500,
+      "lookup": {
+        "median_ms": 0.0028,
+        "p95_ms": 0.005,
+        "runs": 1000
+      }
+    }
+  ],
+  "memory_note": "tracemalloc counts Python allocations only, not process RSS or NumPy native memory"
+}

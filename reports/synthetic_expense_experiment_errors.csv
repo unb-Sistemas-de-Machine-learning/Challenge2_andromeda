@@ -1,0 +1,761 @@
+experimento,destinatario,categoria_verdadeira,categoria_prevista,pontuacao_nao_calibrada
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Prevent Senior,saúde,gastos_fixos,0.4028467833995819
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,McDonald's,alimentação,saúde,0.35818102955818176
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,FGV,gastos_fixos,alimentação,0.2446553260087967
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Vila Galé,lazer,gastos_fixos,0.3053687512874603
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,ConectCar,transporte,gastos_fixos,0.3072143793106079
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,Ragazzo,alimentação,gastos_fixos,0.43348246812820435
+unseen_companies,Crunchyroll,lazer,gastos_fixos,0.4010632634162903
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,99,transporte,alimentação,0.2446553260087967
+unseen_companies,OdontoCompany,saúde,gastos_fixos,0.4655954837799072
+unseen_companies,Senac São Paulo,gastos_fixos,saúde,0.41518470644950867
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Naturgy,gastos_fixos,transporte,0.5442371964454651
+unseen_companies,Sheraton,lazer,transporte,0.5372596979141235
+unseen_companies,Applebee's,alimentação,lazer,0.8538866639137268
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Cedae,gastos_fixos,alimentação,0.2307356595993042
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Quero Passagem,transporte,gastos_fixos,0.6584026217460632
+unseen_companies,Bronstein,saúde,lazer,0.2864980101585388
+unseen_companies,Desktop,gastos_fixos,lazer,0.3577477037906647
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Unifique,gastos_fixos,alimentação,0.4906740188598633
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,QuintoAndar,gastos_fixos,alimentação,0.5002514123916626
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Spoleto,alimentação,lazer,0.282232403755188
+unseen_companies,Manipulaê,saúde,lazer,0.29634955525398254
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964
+unseen_companies,Boteco São Bento,alimentação,transporte,0.562084972858429
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Deezer,lazer,alimentação,0.32445716857910156
+unseen_companies,Agaxtur,lazer,transporte,0.5660594701766968
+unseen_companies,Claro tv+,lazer,gastos_fixos,0.7918927669525146
+unseen_companies,MetrôRio,transporte,lazer,0.4464227855205536
+unseen_companies,Águas do Rio,gastos_fixos,lazer,0.47978517413139343
+unseen_companies,Pecorino,alimentação,gastos_fixos,0.36951521039009094
+unseen_companies,Pluma,transporte,lazer,0.5812634229660034
+unseen_companies,Águia Branca,transporte,saúde,0.3245213031768799
+unseen_companies,BlaBlaCar,transporte,alimentação,0.31342291831970215
+unseen_companies,Sem Parar,transporte,lazer,0.41589030623435974
+unseen_companies,Amazon Music,lazer,alimentação,0.2943212389945984
+unseen_companies,Dasa,saúde,gastos_fixos,0.7578825354576111
+unseen_companies,Smart Fit,gastos_fixos,transporte,0.4957994818687439
+unseen_companies,Super Nosso,alimentação,transporte,0.5034191012382507
+unseen_companies,Bonaparte,alimentação,transporte,0.40669161081314087
+unseen_companies,CDPI,saúde,gastos_fixos,0.29681870341300964

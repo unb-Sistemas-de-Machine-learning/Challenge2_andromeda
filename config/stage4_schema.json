@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "description": "Local volunteer transaction review dataset. Never commit real output.",
+  "fields": {
+    "record_id": "HMAC pseudonym of source transaction identity",
+    "source_id": "Nonpersonal contribution code from consent manifest",
+    "bank_id": "Nonpersonal bank code supplied in consent manifest",
+    "source_version": "Nonpersonal import batch version",
+    "consent_ref": "HMAC pseudonym for consent evidence held outside the dataset",
+    "usage_scope": "training, evaluation or both, as separately authorized",
+    "source_kind": "voluntary_csv or voluntary_ofx",
+    "source_label": "Optional bank supplied label; never ground truth",
+    "description_original": "Only when explicitly authorized; never a model feature",
+    "description_normalized": "Only text permitted as future model input; still may be personal data",
+    "family_id": "HMAC of normalized description; approximate merchant family",
+    "group_id": "HMAC of source and family for split checks",
+    "category": "1,2,3,4,5 only after holder review; otherwise empty",
+    "label_kind": "human_confirmed or unverified_import",
+    "quality_flag": "specific or generic",
+    "training_eligible": "true only for reviewed, nonconflicting, specific rows"
+  },
+  "excluded_fields": ["amount", "balance", "account_number", "card_number", "cpf", "cnpj", "transaction_date", "email", "phone", "raw_transaction_id"],
+  "model_input_fields": ["description_normalized"]
+}

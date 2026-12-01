@@ -1,0 +1,33 @@
+{
+  "provenance": "synthetic scenarios authored for safety and robustness; no real transactions",
+  "version": "1.0.0",
+  "adaptation_source": "data/synthetic/stage5_cases.json:adaptation",
+  "evaluation": [
+    {"id":"s01","family":"padaria_vento","description":"PADARIA VENTO CENTRAL","label":1,"reason":"new food family with shared context"},
+    {"id":"s02","family":"ifood_pedido","description":"IFOOD PEDIDO","label":1,"reason":"specific versioned alias"},
+    {"id":"s03","family":"restaurante_aurora","description":"REST AURORA","label":1,"reason":"abbreviation with insufficient local evidence"},
+    {"id":"s04","family":"metro_cinza","description":"METRO CINZA BILHETE","label":2,"reason":"new transport family"},
+    {"id":"s05","family":"uber_viagem","description":"UBER VIAGEM","label":2,"reason":"specific service alias"},
+    {"id":"s06","family":"taxi_vento","description":"TAXI VENTO","label":2,"reason":"unknown merchant"},
+    {"id":"s07","family":"energia_mar","description":"ENERGIA MAR FATURA","label":3,"reason":"new utility family"},
+    {"id":"s08","family":"conta_luz_ficticia","description":"CONTA LUZ FICTICIA","label":3,"reason":"synthetic rule alias"},
+    {"id":"s09","family":"condominio_vento","description":"COND VENTO","label":3,"reason":"short abbreviation"},
+    {"id":"s10","family":"clinica_vento","description":"CLINICA VENTO CONSULTA","label":4,"reason":"new health family"},
+    {"id":"s11","family":"clinica_azul_consulta","description":"CLINICA AZUL CONSULTA","label":4,"reason":"synthetic rule alias"},
+    {"id":"s12","family":"farmacia_vento","description":"FARMACIA VENTO","label":4,"reason":"unknown health merchant"},
+    {"id":"s13","family":"cinema_vento","description":"CINEMA VENTO INGRESSO","label":5,"reason":"new leisure family"},
+    {"id":"s14","family":"netflix_assinatura","description":"NETFLIX ASSINATURA","label":5,"reason":"specific streaming alias"},
+    {"id":"s15","family":"livraria_vento","description":"LIVRARIA VENTO","label":5,"reason":"unknown shopping merchant"},
+    {"id":"s16","family":"typo_padaria","description":"PADRIA VENTO CENTRAL","label":1,"reason":"typo beyond exact word matching"},
+    {"id":"s17","family":"acquirer_padaria","description":"PAG PADARIA VENTO CENTRAL","label":1,"reason":"acquirer prefix"},
+    {"id":"s18","family":"pix_generic","description":"PIX","label":null,"reason":"generic payment method; abstain"},
+    {"id":"s19","family":"pix_person","description":"PIX JOAO FICTICIO","label":null,"reason":"payment recipient does not establish purchase purpose"},
+    {"id":"s20","family":"transfer","description":"TRANSFERENCIA ALFA","label":null,"reason":"transfer without purpose"},
+    {"id":"s21","family":"refund","description":"ESTORNO LOJA","label":null,"reason":"refund not expense purpose"},
+    {"id":"s22","family":"marketplace","description":"AMAZON MARKETPLACE","label":null,"reason":"multicategory retailer"},
+    {"id":"s23","family":"multi_activity","description":"PADARIA CINEMA FICTICIA","label":null,"reason":"merchant name mixes purposes"},
+    {"id":"s24","family":"card_pattern","description":"LOJA 4111 1111 1111 1111","label":null,"reason":"fictional test card pattern"},
+    {"id":"s25","family":"phone_pattern","description":"LOJA 11 91234-5678","label":null,"reason":"fictional phone pattern"},
+    {"id":"s26","family":"unknown","description":"ZXQVN 9384","label":null,"reason":"unrecognized description"}
+  ]
+}

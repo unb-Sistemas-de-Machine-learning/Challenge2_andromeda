@@ -1,0 +1,501 @@
+﻿id;categoria;empresa;descricao_na_fatura;status_descritor;fonte_descritor;data_transacao;hora_transacao;valor_brl
+1;lazer;Netflix;NETFLIX.COM;relato_publico;https://www.reclameaqui.com.br/netflix/cobranca-nao-reconhecida-na-fatura-de-cartao-de-credito_vhmiX_Th2qB25e7R/;2026-11-15;20:23;95,42
+2;lazer;Disney+;DISNEY PLUS;relato_publico;https://www.reclameaqui.com.br/disney/disney-mantem-cobranca-parcelada-mesmo-apos-cancelamento-no-dia-seguinte-a-contratacao-dentro-do-prazo-legal-de-arrependimento_eOJUCyZm6lgm10yP/;2026-11-20;22:05;48,97
+3;lazer;Globoplay;ASSINATURA GLOBOPLAY;simulado;;2026-11-21;21:28;390,64
+4;lazer;Prime Video;AMAZONPRIMEBR;diretorio_publico;https://bipa.app/que-cobranca-e-essa/amazon;2026-11-08;21:31;205,99
+5;lazer;Max;MAX.COM;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-23;21:09;405,56
+6;lazer;Apple TV+;APPLE.COM/BILL;decisao_judicial;https://www.jusbrasil.com.br/jurisprudencia/tj-am/7614181287/inteiro-teor-7614181293;2026-11-24;21:04;284,31
+7;lazer;Paramount+;ASSINATURA PARAMOUNT PLUS;simulado;;2026-11-14;11:13;285,77
+8;lazer;MUBI;DM*MUBI;relato_publico;https://www.reclameaqui.com.br/nubank/cobranca-indevida-e-nao-autorizada-de-assinatura-mubi-no-cartao-de-credito_zBByknubY9zMm0DD/;2026-11-22;07:18;343,74
+9;lazer;Telecine;ASSINATURA TELECINE;simulado;;2026-11-25;20:00;179,75
+10;lazer;Crunchyroll;EBN *CRUNCHYROLL;relato_publico;https://www.reclameaqui.com.br/crunchyroll/cobranca-indevida-em-cartao-de-credito-ebn-crunchyroll_oKr6EBsDXFljwx3m/;2026-11-04;22:57;379,48
+11;lazer;Looke;ASSINATURA LOOKE;simulado;;2026-11-01;18:32;111,57
+12;lazer;Oldflix;ASSINATURA OLDFLIX;simulado;;2026-11-13;16:33;389,19
+13;lazer;Claro tv+;ASSINATURA CLARO TV PLUS;simulado;;2026-11-07;13:31;376,21
+14;lazer;Vivo Play;ASSINATURA VIVO PLAY;simulado;;2026-11-29;15:29;240,89
+15;lazer;Deezer;ASSINATURA DEEZER;simulado;;2026-11-19;14:14;136,48
+16;lazer;Spotify;SPOTIFY;diretorio_publico;https://bipa.app/que-cobranca-e-essa/spotify;2026-11-11;11:07;404,34
+17;lazer;YouTube Premium;GOOGLE*YouTube Premium;documentacao_oficial;https://support.google.com/youtube/answer/9346937?hl=pt-BR;2026-11-21;11:41;223,52
+18;lazer;Apple Music;ASSINATURA APPLE MUSIC;simulado;;2026-11-05;21:48;41,78
+19;lazer;Amazon Music;ASSINATURA AMAZON MUSIC;simulado;;2026-11-02;11:19;386,10
+20;lazer;Tidal;ASSINATURA TIDAL;simulado;;2026-11-05;07:20;101,12
+21;lazer;Audible;ASSINATURA AUDIBLE;simulado;;2026-11-10;07:24;257,60
+22;lazer;Skeelo;ASSINATURA SKEELO;simulado;;2026-11-30;15:52;104,48
+23;lazer;Ubook;ASSINATURA UBOOK;simulado;;2026-11-30;09:44;95,01
+24;lazer;Storytel;ASSINATURA STORYTEL;simulado;;2026-11-23;13:54;283,44
+25;lazer;Kindle Unlimited;ASSINATURA KINDLE UNLIMITED;simulado;;2026-11-30;10:56;288,05
+26;lazer;Google Play;ASSINATURA GOOGLE PLAY;simulado;;2026-11-03;18:21;208,76
+27;lazer;App Store;ASSINATURA APP STORE;simulado;;2026-11-14;18:39;118,31
+28;lazer;Steam;ASSINATURA STEAM;simulado;;2026-11-28;15:09;135,27
+29;lazer;PlayStation Store;ASSINATURA PLAYSTATION STORE;simulado;;2026-11-30;15:30;389,44
+30;lazer;Xbox Game Pass;ASSINATURA XBOX GAME PASS;simulado;;2026-11-20;13:52;248,48
+31;lazer;Nintendo eShop;ASSINATURA NINTENDO ESHOP;simulado;;2026-11-18;09:13;362,71
+32;lazer;Epic Games Store;ASSINATURA EPIC GAMES STORE;simulado;;2026-11-09;10:59;111,58
+33;lazer;Riot Games;ASSINATURA RIOT GAMES;simulado;;2026-11-04;09:22;212,76
+34;lazer;Roblox;ASSINATURA ROBLOX;simulado;;2026-11-16;13:09;160,07
+35;lazer;EA Play;ASSINATURA EA PLAY;simulado;;2026-11-16;22:31;275,99
+36;lazer;Ubisoft+;ASSINATURA UBISOFT PLUS;simulado;;2026-11-10;20:40;401,63
+37;lazer;GeForce NOW;ASSINATURA GEFORCE NOW;simulado;;2026-11-24;16:16;229,68
+38;lazer;Twitch;ASSINATURA TWITCH;simulado;;2026-11-15;20:06;405,43
+39;lazer;Ticketmaster Brasil;ASSINATURA TICKETMASTER BRASIL;simulado;;2026-11-30;18:38;180,14
+40;lazer;Eventim;ASSINATURA EVENTIM;simulado;;2026-11-20;12:35;81,15
+41;lazer;Sympla;ASSINATURA SYMPLA;simulado;;2026-11-01;07:58;188,74
+42;lazer;Ingresse;ASSINATURA INGRESSE;simulado;;2026-11-15;10:53;273,07
+43;lazer;Bilheteria Digital;ASSINATURA BILHETERIA DIGITAL;simulado;;2026-11-20;18:42;374,39
+44;lazer;Total Acesso;ASSINATURA TOTAL ACESSO;simulado;;2026-11-10;16:55;323,03
+45;lazer;Shotgun;ASSINATURA SHOTGUN;simulado;;2026-11-25;14:31;307,03
+46;lazer;Blueticket;ASSINATURA BLUETICKET;simulado;;2026-11-16;16:23;325,42
+47;lazer;Guichê Web;ASSINATURA GUICHE WEB;simulado;;2026-11-06;15:23;142,19
+48;lazer;Ingresso.com;ASSINATURA INGRESSO.COM;simulado;;2026-11-13;09:33;19,55
+49;lazer;Velox Tickets;ASSINATURA VELOX TICKETS;simulado;;2026-11-29;18:56;195,45
+50;lazer;Cinemark;CINEMARK BRASIL S.A EC;relato_publico;https://www.reclameaqui.com.br/cinemark/cancelamento-de-renovacao-automatica-e-estorno-de-cobranca-duplicada-no-cartao-cinemark_OA1UXXdgissmNHi9/;2026-11-09;13:31;131,47
+51;lazer;Cinépolis;ASSINATURA CINEPOLIS;simulado;;2026-11-26;09:29;304,02
+52;lazer;Kinoplex;ASSINATURA KINOPLEX;simulado;;2026-11-17;14:04;415,37
+53;lazer;UCI Cinemas;ASSINATURA UCI CINEMAS;simulado;;2026-11-29;13:05;316,30
+54;lazer;Cinesystem;ASSINATURA CINESYSTEM;simulado;;2026-11-27;16:02;232,85
+55;lazer;Moviecom;ASSINATURA MOVIECOM;simulado;;2026-11-13;22:24;80,31
+56;lazer;PlayArte;ASSINATURA PLAYARTE;simulado;;2026-11-13;08:58;385,54
+57;lazer;GNC Cinemas;ASSINATURA GNC CINEMAS;simulado;;2026-11-26;07:54;30,81
+58;lazer;Centerplex;ASSINATURA CENTERPLEX;simulado;;2026-11-02;20:18;361,04
+59;lazer;Arcoplex;ASSINATURA ARCOPLEX;simulado;;2026-11-24;10:36;24,13
+60;lazer;Cine Araújo;ASSINATURA CINE ARAUJO;simulado;;2026-11-17;10:51;232,86
+61;lazer;Cineflix;ASSINATURA CINEFLIX;simulado;;2026-11-22;11:18;51,28
+62;lazer;Grupo Cine;ASSINATURA GRUPO CINE;simulado;;2026-11-04;22:49;251,08
+63;lazer;Cineart;ASSINATURA CINEART;simulado;;2026-11-25;11:32;339,16
+64;lazer;Cine Show;ASSINATURA CINE SHOW;simulado;;2026-11-27;07:43;67,63
+65;lazer;Booking.com;ASSINATURA BOOKING.COM;simulado;;2026-11-04;18:28;350,57
+66;lazer;Airbnb;ASSINATURA AIRBNB;simulado;;2026-11-11;15:24;275,50
+67;lazer;Decolar;ASSINATURA DECOLAR;simulado;;2026-11-15;12:42;392,23
+68;lazer;Hoteis.com;ASSINATURA HOTEIS.COM;simulado;;2026-11-06;13:15;39,55
+69;lazer;Expedia;ASSINATURA EXPEDIA;simulado;;2026-11-22;17:32;111,30
+70;lazer;CVC;ASSINATURA CVC;simulado;;2026-11-19;10:26;180,40
+71;lazer;Azul Viagens;ASSINATURA AZUL VIAGENS;simulado;;2026-11-12;19:32;26,77
+72;lazer;Agaxtur;ASSINATURA AGAXTUR;simulado;;2026-11-01;12:12;292,27
+73;lazer;Ibis;ASSINATURA IBIS;simulado;;2026-11-01;08:24;64,32
+74;lazer;Novotel;ASSINATURA NOVOTEL;simulado;;2026-11-20;07:01;357,87
+75;lazer;Mercure;ASSINATURA MERCURE;simulado;;2026-11-10;11:27;219,48
+76;lazer;Pullman;ASSINATURA PULLMAN;simulado;;2026-11-08;20:09;378,76
+77;lazer;Hilton;ASSINATURA HILTON;simulado;;2026-11-22;15:17;313,00
+78;lazer;Marriott;ASSINATURA MARRIOTT;simulado;;2026-11-04;17:46;344,99
+79;lazer;Sheraton;ASSINATURA SHERATON;simulado;;2026-11-18;15:42;168,67
+80;lazer;Grand Hyatt;ASSINATURA GRAND HYATT;simulado;;2026-11-18;20:41;61,39
+81;lazer;Blue Tree Hotels;ASSINATURA BLUE TREE HOTELS;simulado;;2026-11-17;14:18;153,48
+82;lazer;Bourbon Hotéis;ASSINATURA BOURBON HOTEIS;simulado;;2026-11-04;08:33;308,44
+83;lazer;Vila Galé;ASSINATURA VILA GALE;simulado;;2026-11-27;14:05;220,02
+84;lazer;Windsor Hotéis;ASSINATURA WINDSOR HOTEIS;simulado;;2026-11-27;21:11;204,86
+85;lazer;Intercity Hotels;ASSINATURA INTERCITY HOTELS;simulado;;2026-11-28;14:39;355,88
+86;lazer;Slaviero Hotéis;ASSINATURA SLAVIERO HOTEIS;simulado;;2026-11-14;21:13;312,03
+87;lazer;Fasano;ASSINATURA FASANO;simulado;;2026-11-30;18:19;280,30
+88;lazer;Beach Park;ASSINATURA BEACH PARK;simulado;;2026-11-05;17:34;132,38
+89;lazer;Beto Carrero World;ASSINATURA BETO CARRERO WORLD;simulado;;2026-11-04;15:09;292,38
+90;lazer;Hopi Hari;ASSINATURA HOPI HARI;simulado;;2026-11-29;18:31;199,75
+91;lazer;Wet'n Wild;ASSINATURA WET'N WILD;simulado;;2026-11-15;17:50;320,40
+92;lazer;Thermas dos Laranjais;ASSINATURA THERMAS DOS LARANJAIS;simulado;;2026-11-24;10:35;162,63
+93;lazer;Snowland;ASSINATURA SNOWLAND;simulado;;2026-11-02;21:50;352,56
+94;lazer;Parque da Mônica;ASSINATURA PARQUE DA MONICA;simulado;;2026-11-26;12:33;142,42
+95;lazer;AquaRio;ASSINATURA AQUARIO;simulado;;2026-11-02;15:14;136,90
+96;lazer;BioParque do Rio;ASSINATURA BIOPARQUE DO RIO;simulado;;2026-11-21;20:25;318,90
+97;lazer;Bondinho Pão de Açúcar;ASSINATURA BONDINHO PAO DE ACUCAR;simulado;;2026-11-19;15:30;387,59
+98;lazer;Museu do Amanhã;ASSINATURA MUSEU DO AMANHA;simulado;;2026-11-27;17:23;156,15
+99;lazer;MASP;ASSINATURA MASP;simulado;;2026-11-09;08:00;156,81
+100;lazer;Inhotim;ASSINATURA INHOTIM;simulado;;2026-11-30;22:34;136,07
+101;alimentação;McDonald's;ARCOS DOURADOS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-25;14:06;40,43
+102;alimentação;Burger King;BK BRASIL;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-04;17:50;273,67
+103;alimentação;Popeyes;ZAMP;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-29;12:30;250,32
+104;alimentação;KFC;COMPRA KFC;simulado;;2026-11-22;09:06;47,33
+105;alimentação;Subway;COMPRA SUBWAY;simulado;;2026-11-03;16:44;103,63
+106;alimentação;Bob's;COMPRA BOB'S;simulado;;2026-11-13;09:00;132,34
+107;alimentação;Habib's;COMPRA HABIB'S;simulado;;2026-11-23;13:10;97,24
+108;alimentação;Ragazzo;COMPRA RAGAZZO;simulado;;2026-11-06;12:53;174,39
+109;alimentação;Giraffas;COMPRA GIRAFFAS;simulado;;2026-11-13;19:50;149,00
+110;alimentação;Spoleto;COMPRA SPOLETO;simulado;;2026-11-03;09:59;179,81
+111;alimentação;China in Box;COMPRA CHINA IN BOX;simulado;;2026-11-01;13:51;21,07
+112;alimentação;Pizza Hut;COMPRA PIZZA HUT;simulado;;2026-11-29;18:43;248,98
+113;alimentação;Domino's Pizza;COMPRA DOMINO'S PIZZA;simulado;;2026-11-22;14:25;252,96
+114;alimentação;Papa John's;COMPRA PAPA JOHN'S;simulado;;2026-11-14;17:54;211,40
+115;alimentação;Madero;COMPRA MADERO;simulado;;2026-11-05;14:03;76,55
+116;alimentação;Jeronimo Burger;COMPRA JERONIMO BURGER;simulado;;2026-11-01;13:02;222,78
+117;alimentação;Outback Steakhouse;COMPRA OUTBACK STEAKHOUSE;simulado;;2026-11-04;18:31;173,53
+118;alimentação;Abbraccio;COMPRA ABBRACCIO;simulado;;2026-11-23;12:24;214,24
+119;alimentação;Applebee's;COMPRA APPLEBEE'S;simulado;;2026-11-21;14:25;153,42
+120;alimentação;TGI Fridays;COMPRA TGI FRIDAYS;simulado;;2026-11-05;12:36;129,75
+121;alimentação;Johnny Rockets;COMPRA JOHNNY ROCKETS;simulado;;2026-11-23;22:44;88,04
+122;alimentação;The Fifties;COMPRA THE FIFTIES;simulado;;2026-11-20;13:51;121,91
+123;alimentação;Cabana Burger;COMPRA CABANA BURGER;simulado;;2026-11-02;11:31;230,40
+124;alimentação;Z Deli;COMPRA Z DELI;simulado;;2026-11-09;16:41;261,38
+125;alimentação;Bullguer;COMPRA BULLGUER;simulado;;2026-11-10;13:31;137,54
+126;alimentação;Patties;COMPRA PATTIES;simulado;;2026-11-19;17:08;57,59
+127;alimentação;Pecorino;COMPRA PECORINO;simulado;;2026-11-25;11:38;125,00
+128;alimentação;Viena;COMPRA VIENA;simulado;;2026-11-15;20:04;223,93
+129;alimentação;Coco Bambu;COMPRA COCO BAMBU;simulado;;2026-11-09;07:37;17,80
+130;alimentação;Camarada Camarão;COMPRA CAMARADA CAMARAO;simulado;;2026-11-30;13:39;156,81
+131;alimentação;Mania de Churrasco;COMPRA MANIA DE CHURRASCO;simulado;;2026-11-27;13:25;241,44
+132;alimentação;Montana Grill;COMPRA MONTANA GRILL;simulado;;2026-11-11;15:15;50,59
+133;alimentação;Griletto;COMPRA GRILETTO;simulado;;2026-11-25;21:56;108,70
+134;alimentação;Divino Fogão;COMPRA DIVINO FOGAO;simulado;;2026-11-26;07:48;221,09
+135;alimentação;Bonaparte;COMPRA BONAPARTE;simulado;;2026-11-17;17:08;252,79
+136;alimentação;Jin Jin;COMPRA JIN JIN;simulado;;2026-11-21;08:50;227,76
+137;alimentação;Sukiya;COMPRA SUKIYA;simulado;;2026-11-23;11:35;15,46
+138;alimentação;Hokben;COMPRA HOKBEN;simulado;;2026-11-29;11:00;145,08
+139;alimentação;Gendai;COMPRA GENDAI;simulado;;2026-11-02;15:31;136,16
+140;alimentação;Temakeria e Cia;COMPRA TEMAKERIA E CIA;simulado;;2026-11-06;12:19;78,43
+141;alimentação;Sushi Rão;COMPRA SUSHI RAO;simulado;;2026-11-02;11:37;205,46
+142;alimentação;Sushi Japa Chan;COMPRA SUSHI JAPA CHAN;simulado;;2026-11-12;10:14;183,13
+143;alimentação;O Matuto;COMPRA O MATUTO;simulado;;2026-11-17;08:48;112,48
+144;alimentação;Bar do Alemão;COMPRA BAR DO ALEMAO;simulado;;2026-11-06;08:34;101,11
+145;alimentação;Bar Brahma;COMPRA BAR BRAHMA;simulado;;2026-11-30;10:33;126,61
+146;alimentação;Bar do Juarez;COMPRA BAR DO JUAREZ;simulado;;2026-11-14;07:06;245,03
+147;alimentação;Chopp Brahma Express;COMPRA CHOPP BRAHMA EXPRESS;simulado;;2026-11-30;17:04;68,26
+148;alimentação;Boteco São Bento;COMPRA BOTECO SAO BENTO;simulado;;2026-11-04;12:04;90,35
+149;alimentação;Quiosque Chopp Brahma;COMPRA QUIOSQUE CHOPP BRAHMA;simulado;;2026-11-26;18:10;261,30
+150;alimentação;iFood;IFOOD.COM AGENCIA DE RESTAURANTES ONLINE S.A.;relato_publico;https://www.reclameaqui.com.br/ifood/cobranca-indevida-agencia-de-restaurantes-online-sa-nao-reconhecida_mSgLWoEUwpY-VcXt/;2026-11-16;09:08;137,55
+151;alimentação;Starbucks;ZAMP;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-17;22:29;169,15
+152;alimentação;Casa Bauducco;COMPRA CASA BAUDUCCO;simulado;;2026-11-05;13:18;111,61
+153;alimentação;The Coffee;COMPRA THE COFFEE;simulado;;2026-11-22;19:38;164,20
+154;alimentação;Cheirin Bão;COMPRA CHEIRIN BAO;simulado;;2026-11-19;12:10;214,81
+155;alimentação;Kopenhagen;COMPRA KOPENHAGEN;simulado;;2026-11-18;14:22;29,89
+156;alimentação;Brasil Cacau;COMPRA BRASIL CACAU;simulado;;2026-11-26;15:01;23,40
+157;alimentação;Cacau Show;COMPRA CACAU SHOW;simulado;;2026-11-04;10:41;159,04
+158;alimentação;Havanna;COMPRA HAVANNA;simulado;;2026-11-02;09:43;114,46
+159;alimentação;Ofner;COMPRA OFNER;simulado;;2026-11-24;11:31;166,41
+160;alimentação;Sodiê Doces;COMPRA SODIE DOCES;simulado;;2026-11-08;18:30;240,46
+161;alimentação;Amor aos Pedaços;COMPRA AMOR AOS PEDACOS;simulado;;2026-11-15;11:35;243,80
+162;alimentação;Lindt;COMPRA LINDT;simulado;;2026-11-05;10:48;221,86
+163;alimentação;Fini;COMPRA FINI;simulado;;2026-11-02;22:36;108,57
+164;alimentação;Chiquinho Sorvetes;COMPRA CHIQUINHO SORVETES;simulado;;2026-11-07;17:20;57,48
+165;alimentação;Oggi Sorvetes;COMPRA OGGI SORVETES;simulado;;2026-11-18;09:49;194,03
+166;alimentação;Bacio di Latte;COMPRA BACIO DI LATTE;simulado;;2026-11-07;12:20;100,76
+167;alimentação;Ben & Jerry's;COMPRA BEN & JERRY'S;simulado;;2026-11-05;12:43;223,86
+168;alimentação;Oakberry;COMPRA OAKBERRY;simulado;;2026-11-14;18:23;218,41
+169;alimentação;The Best Açaí;COMPRA THE BEST ACAI;simulado;;2026-11-14;21:09;144,71
+170;alimentação;Maria Açaí;COMPRA MARIA ACAI;simulado;;2026-11-17;07:56;201,31
+171;alimentação;Milky Moo;COMPRA MILKY MOO;simulado;;2026-11-20;12:13;98,04
+172;alimentação;Milk Shake Mix;COMPRA MILK SHAKE MIX;simulado;;2026-11-24;20:36;124,06
+173;alimentação;Mr. Cheney;COMPRA MR. CHENEY;simulado;;2026-11-01;21:08;81,54
+174;alimentação;Duckbill;COMPRA DUCKBILL;simulado;;2026-11-20;13:41;75,23
+175;alimentação;Rei do Mate;COMPRA REI DO MATE;simulado;;2026-11-21;20:35;226,13
+176;alimentação;Tea Shop;COMPRA TEA SHOP;simulado;;2026-11-28;19:38;279,62
+177;alimentação;Pão de Açúcar;CIA BRASILEIRA DE DIST;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-12;09:01;58,41
+178;alimentação;Minuto Pão de Açúcar;COMPRA MINUTO PAO DE ACUCAR;simulado;;2026-11-12;19:23;67,37
+179;alimentação;Carrefour;CARREFOUR COM;relato_publico;https://www.reclameaqui.com.br/carrefour-loja-online/fui-cobrado-novamente-por-um-reembolso-que-ja-tinha-recebido_Zmk5FcXiyu1hgqqn/;2026-11-10;16:27;133,29
+180;alimentação;Carrefour Express;COMPRA CARREFOUR EXPRESS;simulado;;2026-11-16;09:12;254,86
+181;alimentação;Atacadão;COMPRA ATACADAO;simulado;;2026-11-24;08:53;87,49
+182;alimentação;Assaí Atacadista;SENDAS DISTRIBUIDORA;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-16;14:55;92,68
+183;alimentação;Sam's Club;COMPRA SAM'S CLUB;simulado;;2026-11-14;17:58;16,94
+184;alimentação;Fort Atacadista;COMPRA FORT ATACADISTA;simulado;;2026-11-29;17:52;43,19
+185;alimentação;Tenda Atacado;COMPRA TENDA ATACADO;simulado;;2026-11-15;16:10;241,44
+186;alimentação;Roldão Atacadista;COMPRA ROLDAO ATACADISTA;simulado;;2026-11-16;18:31;172,15
+187;alimentação;Spani Atacadista;COMPRA SPANI ATACADISTA;simulado;;2026-11-17;07:09;193,02
+188;alimentação;Oba Hortifruti;COMPRA OBA HORTIFRUTI;simulado;;2026-11-08;11:38;58,89
+189;alimentação;Hortifruti Natural da Terra;COMPRA HORTIFRUTI NATURAL DA ;simulado;;2026-11-17;11:12;240,25
+190;alimentação;Mambo;COMPRA MAMBO;simulado;;2026-11-21;09:43;197,54
+191;alimentação;St. Marche;COMPRA ST. MARCHE;simulado;;2026-11-21;17:28;23,36
+192;alimentação;Muffato;COMPRA MUFFATO;simulado;;2026-11-11;17:46;98,54
+193;alimentação;Condor;COMPRA CONDOR;simulado;;2026-11-05;20:11;185,79
+194;alimentação;Zaffari;COMPRA ZAFFARI;simulado;;2026-11-09;11:12;168,04
+195;alimentação;Angeloni;COMPRA ANGELONI;simulado;;2026-11-20;16:00;246,80
+196;alimentação;Guanabara;COMPRA GUANABARA;simulado;;2026-11-22;21:49;34,23
+197;alimentação;Prezunic;COMPRA PREZUNIC;simulado;;2026-11-17;10:25;63,00
+198;alimentação;Super Nosso;COMPRA SUPER NOSSO;simulado;;2026-11-25;12:56;238,58
+199;alimentação;EPA Supermercados;COMPRA EPA SUPERMERCADOS;simulado;;2026-11-29;14:19;189,58
+200;alimentação;BH Supermercados;COMPRA BH SUPERMERCADOS;simulado;;2026-11-19;17:23;277,01
+201;gastos_fixos;Enel São Paulo;MENSALIDADE ENEL SAO PAULO;simulado;;2026-11-02;15:15;1375,11
+202;gastos_fixos;Enel Ceará;MENSALIDADE ENEL CEARA;simulado;;2026-11-11;07:39;1410,55
+203;gastos_fixos;Enel Rio;MENSALIDADE ENEL RIO;simulado;;2026-11-07;09:14;1600,35
+204;gastos_fixos;Cemig;MENSALIDADE CEMIG;simulado;;2026-11-19;09:11;88,59
+205;gastos_fixos;Copel;MENSALIDADE COPEL;simulado;;2026-11-30;07:28;70,96
+206;gastos_fixos;CPFL Paulista;MENSALIDADE CPFL PAULISTA;simulado;;2026-11-30;08:01;1063,74
+207;gastos_fixos;CPFL Piratininga;MENSALIDADE CPFL PIRATININGA;simulado;;2026-11-06;18:05;567,83
+208;gastos_fixos;CPFL Santa Cruz;MENSALIDADE CPFL SANTA CRUZ;simulado;;2026-11-16;16:43;1856,05
+209;gastos_fixos;Neoenergia Coelba;MENSALIDADE NEOENERGIA COELBA;simulado;;2026-11-27;08:21;539,86
+210;gastos_fixos;Neoenergia Pernambuco;MENSALIDADE NEOENERGIA PERNAMBUCO;simulado;;2026-11-13;09:00;1181,16
+211;gastos_fixos;Neoenergia Brasília;MENSALIDADE NEOENERGIA BRASILIA;simulado;;2026-11-28;14:07;114,16
+212;gastos_fixos;Neoenergia Cosern;MENSALIDADE NEOENERGIA COSERN;simulado;;2026-11-30;21:37;676,83
+213;gastos_fixos;Neoenergia Elektro;MENSALIDADE NEOENERGIA ELEKTRO;simulado;;2026-11-05;11:43;1079,00
+214;gastos_fixos;Equatorial Pará;MENSALIDADE EQUATORIAL PARA;simulado;;2026-11-19;10:47;567,46
+215;gastos_fixos;Equatorial Maranhão;MENSALIDADE EQUATORIAL MARANHAO;simulado;;2026-11-30;10:28;1896,89
+216;gastos_fixos;Equatorial Alagoas;MENSALIDADE EQUATORIAL ALAGOAS;simulado;;2026-11-10;13:25;1021,47
+217;gastos_fixos;Equatorial Piauí;MENSALIDADE EQUATORIAL PIAUI;simulado;;2026-11-30;18:24;971,45
+218;gastos_fixos;Equatorial Goiás;MENSALIDADE EQUATORIAL GOIAS;simulado;;2026-11-17;09:46;1296,54
+219;gastos_fixos;Equatorial Amapá;MENSALIDADE EQUATORIAL AMAPA;simulado;;2026-11-11;13:59;1761,66
+220;gastos_fixos;Light;MENSALIDADE LIGHT;simulado;;2026-11-26;13:58;420,50
+221;gastos_fixos;Energisa Mato Grosso;MENSALIDADE ENERGISA MATO GROSSO;simulado;;2026-11-06;16:44;1412,97
+222;gastos_fixos;Energisa Mato Grosso do Sul;MENSALIDADE ENERGISA MATO GROSSO D;simulado;;2026-11-13;13:20;400,39
+223;gastos_fixos;Energisa Paraíba;MENSALIDADE ENERGISA PARAIBA;simulado;;2026-11-07;11:10;1205,61
+224;gastos_fixos;Energisa Sergipe;MENSALIDADE ENERGISA SERGIPE;simulado;;2026-11-13;07:04;216,13
+225;gastos_fixos;Energisa Tocantins;MENSALIDADE ENERGISA TOCANTINS;simulado;;2026-11-05;12:01;1520,06
+226;gastos_fixos;EDP São Paulo;MENSALIDADE EDP SAO PAULO;simulado;;2026-11-09;10:59;1110,72
+227;gastos_fixos;EDP Espírito Santo;MENSALIDADE EDP ESPIRITO SANTO;simulado;;2026-11-04;14:52;675,80
+228;gastos_fixos;Celesc;MENSALIDADE CELESC;simulado;;2026-11-26;16:09;912,20
+229;gastos_fixos;RGE;MENSALIDADE RGE;simulado;;2026-11-06;12:30;1223,86
+230;gastos_fixos;Amazonas Energia;MENSALIDADE AMAZONAS ENERGIA;simulado;;2026-11-10;12:16;1777,40
+231;gastos_fixos;Sabesp;MENSALIDADE SABESP;simulado;;2026-11-06;12:35;919,67
+232;gastos_fixos;Copasa;MENSALIDADE COPASA;simulado;;2026-11-11;21:53;568,55
+233;gastos_fixos;Sanepar;MENSALIDADE SANEPAR;simulado;;2026-11-12;10:15;790,87
+234;gastos_fixos;Cedae;MENSALIDADE CEDAE;simulado;;2026-11-16;21:48;201,36
+235;gastos_fixos;Águas do Rio;MENSALIDADE AGUAS DO RIO;simulado;;2026-11-03;08:18;1074,33
+236;gastos_fixos;Sanasa;MENSALIDADE SANASA;simulado;;2026-11-01;19:52;1041,02
+237;gastos_fixos;Embasa;MENSALIDADE EMBASA;simulado;;2026-11-29;07:07;742,13
+238;gastos_fixos;Compesa;MENSALIDADE COMPESA;simulado;;2026-11-03;22:06;513,16
+239;gastos_fixos;Caesb;MENSALIDADE CAESB;simulado;;2026-11-02;09:54;336,11
+240;gastos_fixos;Saneago;MENSALIDADE SANEAGO;simulado;;2026-11-07;17:52;335,52
+241;gastos_fixos;Corsan;MENSALIDADE CORSAN;simulado;;2026-11-03;19:39;734,83
+242;gastos_fixos;Saae Sorocaba;MENSALIDADE SAAE SOROCABA;simulado;;2026-11-02;09:12;412,69
+243;gastos_fixos;Saae Guarulhos;MENSALIDADE SAAE GUARULHOS;simulado;;2026-11-21;13:33;1196,06
+244;gastos_fixos;BRK Ambiental;MENSALIDADE BRK AMBIENTAL;simulado;;2026-11-19;16:30;1610,84
+245;gastos_fixos;Comgás;MENSALIDADE COMGAS;simulado;;2026-11-01;14:59;1308,86
+246;gastos_fixos;Naturgy;MENSALIDADE NATURGY;simulado;;2026-11-29;11:14;172,04
+247;gastos_fixos;Gasmig;MENSALIDADE GASMIG;simulado;;2026-11-19;14:30;723,84
+248;gastos_fixos;Compagas;MENSALIDADE COMPAGAS;simulado;;2026-11-03;10:45;352,03
+249;gastos_fixos;Sulgás;MENSALIDADE SULGAS;simulado;;2026-11-22;11:08;731,44
+250;gastos_fixos;Bahiagás;MENSALIDADE BAHIAGAS;simulado;;2026-11-26;12:37;606,41
+251;gastos_fixos;Vivo;MENSALIDADE VIVO;simulado;;2026-11-28;07:27;1373,98
+252;gastos_fixos;Claro;MENSALIDADE CLARO;simulado;;2026-11-04;12:45;396,16
+253;gastos_fixos;TIM;MENSALIDADE TIM;simulado;;2026-11-24;10:42;1267,57
+254;gastos_fixos;Oi;MENSALIDADE OI;simulado;;2026-11-17;15:45;1793,34
+255;gastos_fixos;Algar Telecom;MENSALIDADE ALGAR TELECOM;simulado;;2026-11-06;22:32;1366,73
+256;gastos_fixos;Brisanet;MENSALIDADE BRISANET;simulado;;2026-11-11;08:17;733,68
+257;gastos_fixos;Desktop;MENSALIDADE DESKTOP;simulado;;2026-11-24;21:52;156,19
+258;gastos_fixos;Unifique;MENSALIDADE UNIFIQUE;simulado;;2026-11-08;16:31;107,34
+259;gastos_fixos;Nio;MENSALIDADE NIO;simulado;;2026-11-29;10:54;988,45
+260;gastos_fixos;Starlink;MENSALIDADE STARLINK;simulado;;2026-11-13;10:25;793,11
+261;gastos_fixos;Americanet;MENSALIDADE AMERICANET;simulado;;2026-11-28;14:24;1289,57
+262;gastos_fixos;Vero Internet;MENSALIDADE VERO INTERNET;simulado;;2026-11-07;10:11;1208,93
+263;gastos_fixos;Giga+ Fibra;MENSALIDADE GIGA PLUS FIBRA;simulado;;2026-11-23;15:44;651,08
+264;gastos_fixos;Alloha Fibra;MENSALIDADE ALLOHA FIBRA;simulado;;2026-11-17;19:12;249,31
+265;gastos_fixos;Nova Fibra;MENSALIDADE NOVA FIBRA;simulado;;2026-11-05;13:44;1026,54
+266;gastos_fixos;Smart Fit;SUA ACADEMIA;relato_publico;https://www.reclameaqui.com.br/smart-fit/cobranca-indevida-na-fatura-do-cartao-de-credito-e-falta-de-canais-de-atendimento-na-smartfit_Hcs544Awy3tOIiI7/;2026-11-05;15:21;956,85
+267;gastos_fixos;Bio Ritmo;MENSALIDADE BIO RITMO;simulado;;2026-11-16;21:22;454,30
+268;gastos_fixos;Bluefit;MENSALIDADE BLUEFIT;simulado;;2026-11-27;11:51;1067,32
+269;gastos_fixos;Selfit;MENSALIDADE SELFIT;simulado;;2026-11-28;07:42;85,44
+270;gastos_fixos;Bodytech;MENSALIDADE BODYTECH;simulado;;2026-11-06;22:23;266,97
+271;gastos_fixos;Competition;MENSALIDADE COMPETITION;simulado;;2026-11-18;14:34;981,11
+272;gastos_fixos;Panobianco;MENSALIDADE PANOBIANCO;simulado;;2026-11-30;12:09;1733,39
+273;gastos_fixos;Academia Gaviões;MENSALIDADE ACADEMIA GAVIOES;simulado;;2026-11-20;07:00;88,90
+274;gastos_fixos;Pratique Fitness;MENSALIDADE PRATIQUE FITNESS;simulado;;2026-11-14;07:59;1583,30
+275;gastos_fixos;Fórmula Academia;MENSALIDADE FORMULA ACADEMIA;simulado;;2026-11-19;08:22;164,11
+276;gastos_fixos;Wellhub;WELLHUB;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-03;13:08;133,56
+277;gastos_fixos;TotalPass;TOTALPASS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-08;20:14;1635,44
+278;gastos_fixos;Estácio;MENSALIDADE ESTACIO;simulado;;2026-11-10;19:30;606,06
+279;gastos_fixos;Anhanguera;MENSALIDADE ANHANGUERA;simulado;;2026-11-23;14:33;395,72
+280;gastos_fixos;UNIP;MENSALIDADE UNIP;simulado;;2026-11-19;17:17;1390,19
+281;gastos_fixos;Uninove;MENSALIDADE UNINOVE;simulado;;2026-11-01;11:41;823,57
+282;gastos_fixos;Cruzeiro do Sul Virtual;MENSALIDADE CRUZEIRO DO SUL VIRTUA;simulado;;2026-11-10;09:34;1712,20
+283;gastos_fixos;Unicesumar;MENSALIDADE UNICESUMAR;simulado;;2026-11-11;21:03;1772,66
+284;gastos_fixos;Unopar;MENSALIDADE UNOPAR;simulado;;2026-11-09;21:07;227,42
+285;gastos_fixos;Uniasselvi;MENSALIDADE UNIASSELVI;simulado;;2026-11-23;11:52;917,14
+286;gastos_fixos;PUC-SP;MENSALIDADE PUC-SP;simulado;;2026-11-17;13:18;1696,96
+287;gastos_fixos;PUC-Rio;MENSALIDADE PUC-RIO;simulado;;2026-11-25;09:33;580,87
+288;gastos_fixos;PUC-PR;MENSALIDADE PUC-PR;simulado;;2026-11-18;17:30;1874,42
+289;gastos_fixos;Insper;MENSALIDADE INSPER;simulado;;2026-11-08;22:03;1035,49
+290;gastos_fixos;FGV;MENSALIDADE FGV;simulado;;2026-11-27;22:07;1540,38
+291;gastos_fixos;Mackenzie;MENSALIDADE MACKENZIE;simulado;;2026-11-11;18:37;231,48
+292;gastos_fixos;Senac São Paulo;MENSALIDADE SENAC SAO PAULO;simulado;;2026-11-01;07:27;1635,97
+293;gastos_fixos;SENAI São Paulo;MENSALIDADE SENAI SAO PAULO;simulado;;2026-11-30;20:17;716,23
+294;gastos_fixos;Wizard;MENSALIDADE WIZARD;simulado;;2026-11-21;17:12;987,51
+295;gastos_fixos;CCAA;MENSALIDADE CCAA;simulado;;2026-11-01;19:46;906,31
+296;gastos_fixos;CNA Idiomas;MENSALIDADE CNA IDIOMAS;simulado;;2026-11-16;17:46;1278,39
+297;gastos_fixos;Cultura Inglesa;MENSALIDADE CULTURA INGLESA;simulado;;2026-11-28;17:56;1171,75
+298;gastos_fixos;Fisk;MENSALIDADE FISK;simulado;;2026-11-03;20:53;252,00
+299;gastos_fixos;Yázigi;MENSALIDADE YAZIGI;simulado;;2026-11-30;13:11;1600,75
+300;gastos_fixos;QuintoAndar;MENSALIDADE QUINTOANDAR;simulado;;2026-11-01;17:08;491,10
+301;saúde;Droga Raia;RAIA DROGASIL;relato_publico;https://www.reclameaqui.com.br/drogasil/cobrancas-indevidas-e-nao-reconhecidas-na-fatura-do-cartao-de-credito-da-rd-saude-online-e-raia-drogasil_mfLB7pqgqkbFkgQV/;2026-11-14;07:47;555,88
+302;saúde;Drogasil;RAIA DROGASIL;relato_publico;https://www.reclameaqui.com.br/drogasil/cobrancas-indevidas-e-nao-reconhecidas-na-fatura-do-cartao-de-credito-da-rd-saude-online-e-raia-drogasil_mfLB7pqgqkbFkgQV/;2026-11-16;13:43;259,11
+303;saúde;Pague Menos;PAGUE MENOS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-27;07:16;475,74
+304;saúde;Extrafarma;COMPRA EXTRAFARMA;simulado;;2026-11-26;19:48;65,80
+305;saúde;Panvel;COMPRA PANVEL;simulado;;2026-11-18;13:58;123,87
+306;saúde;Farmácias São João;COMPRA FARMACIAS SAO JOAO;simulado;;2026-11-22;21:13;601,99
+307;saúde;Nissei;COMPRA NISSEI;simulado;;2026-11-26;21:40;585,90
+308;saúde;Drogaria São Paulo;COMPRA DROGARIA SAO PAULO;simulado;;2026-11-19;16:55;675,60
+309;saúde;Drogarias Pacheco;COMPRA DROGARIAS PACHECO;simulado;;2026-11-10;13:44;292,64
+310;saúde;Ultrafarma;COMPRA ULTRAFARMA;simulado;;2026-11-19;09:00;161,81
+311;saúde;Venancio;COMPRA VENANCIO;simulado;;2026-11-21;21:12;472,98
+312;saúde;Araújo;COMPRA ARAUJO;simulado;;2026-11-26;14:28;576,18
+313;saúde;Drogaria Catarinense;COMPRA DROGARIA CATARINENSE;simulado;;2026-11-25;07:47;429,18
+314;saúde;Farmácia Indiana;COMPRA FARMACIA INDIANA;simulado;;2026-11-02;08:43;662,41
+315;saúde;Farmácia Permanente;COMPRA FARMACIA PERMANENTE;simulado;;2026-11-19;07:04;512,34
+316;saúde;Farmácias Economize;COMPRA FARMACIAS ECONOMIZE;simulado;;2026-11-01;11:43;718,39
+317;saúde;Farmácia Preço Popular;COMPRA FARMACIA PRECO POPULAR;simulado;;2026-11-05;20:11;381,68
+318;saúde;Farma Conde;COMPRA FARMA CONDE;simulado;;2026-11-19;17:44;241,60
+319;saúde;Drogaria Moderna;COMPRA DROGARIA MODERNA;simulado;;2026-11-23;18:17;723,35
+320;saúde;Drogaria Onofre;COMPRA DROGARIA ONOFRE;simulado;;2026-11-07;15:18;184,24
+321;saúde;Manipulaê;COMPRA MANIPULAE;simulado;;2026-11-24;08:29;74,20
+322;saúde;OficialFarma;COMPRA OFICIALFARMA;simulado;;2026-11-28;22:15;646,36
+323;saúde;Qualidoc;COMPRA QUALIDOC;simulado;;2026-11-07;12:05;294,39
+324;saúde;Droga Clara;COMPRA DROGA CLARA;simulado;;2026-11-14;08:38;160,14
+325;saúde;Farmácia Artesanal;COMPRA FARMACIA ARTESANAL;simulado;;2026-11-26;13:03;653,01
+326;saúde;Farmácias Associadas;COMPRA FARMACIAS ASSOCIADAS;simulado;;2026-11-07;22:27;584,77
+327;saúde;Redepharma;COMPRA REDEPHARMA;simulado;;2026-11-17;07:49;544,64
+328;saúde;Drogaria Globo;COMPRA DROGARIA GLOBO;simulado;;2026-11-07;22:01;471,47
+329;saúde;Farmácia Santa Branca;COMPRA FARMACIA SANTA BRANCA;simulado;;2026-11-15;10:56;48,00
+330;saúde;Farmácia Estrela;COMPRA FARMACIA ESTRELA;simulado;;2026-11-10;11:33;685,17
+331;saúde;Fleury;COMPRA FLEURY;simulado;;2026-11-01;14:22;465,49
+332;saúde;a+ Medicina Diagnóstica;COMPRA A PLUS MEDICINA DIAGNO;simulado;;2026-11-23;20:39;75,38
+333;saúde;Delboni Auriemo;COMPRA DELBONI AURIEMO;simulado;;2026-11-21;18:24;445,17
+334;saúde;Lavoisier;COMPRA LAVOISIER;simulado;;2026-11-19;19:24;691,72
+335;saúde;Alta Diagnósticos;COMPRA ALTA DIAGNOSTICOS;simulado;;2026-11-04;18:57;201,96
+336;saúde;Bronstein;COMPRA BRONSTEIN;simulado;;2026-11-03;20:15;656,20
+337;saúde;Sérgio Franco;COMPRA SERGIO FRANCO;simulado;;2026-11-03;15:30;108,79
+338;saúde;CDPI;COMPRA CDPI;simulado;;2026-11-06;09:35;425,46
+339;saúde;Sabin Diagnóstico e Saúde;COMPRA SABIN DIAGNOSTICO E SA;simulado;;2026-11-28;14:51;481,32
+340;saúde;Dasa;COMPRA DASA;simulado;;2026-11-30;08:11;649,79
+341;saúde;Hermes Pardini;COMPRA HERMES PARDINI;simulado;;2026-11-21;22:29;456,70
+342;saúde;São Marcos Saúde e Medicina Diagnóstica;COMPRA SAO MARCOS SAUDE E MED;simulado;;2026-11-17;10:06;158,38
+343;saúde;Laboratório São Paulo;COMPRA LABORATORIO SAO PAULO;simulado;;2026-11-11;10:32;729,74
+344;saúde;Laboratório Pasteur;COMPRA LABORATORIO PASTEUR;simulado;;2026-11-24;15:07;698,09
+345;saúde;Pretti;COMPRA PRETTI;simulado;;2026-11-03;22:45;426,64
+346;saúde;Cedilab;COMPRA CEDILAB;simulado;;2026-11-16;16:25;257,67
+347;saúde;Exame Medicina Diagnóstica;COMPRA EXAME MEDICINA DIAGNOS;simulado;;2026-11-10;11:07;467,00
+348;saúde;Unimed Laboratório;COMPRA UNIMED LABORATORIO;simulado;;2026-11-26;08:58;657,93
+349;saúde;Labchecap;COMPRA LABCHECAP;simulado;;2026-11-05;15:08;96,48
+350;saúde;Laboratório Lustosa;COMPRA LABORATORIO LUSTOSA;simulado;;2026-11-17;19:23;379,78
+351;saúde;Hospital Israelita Albert Einstein;COMPRA HOSPITAL ISRAELITA ALB;simulado;;2026-11-11;13:07;494,20
+352;saúde;Hospital Sírio-Libanês;COMPRA HOSPITAL SIRIO-LIBANES;simulado;;2026-11-07;14:48;370,24
+353;saúde;Hospital Alemão Oswaldo Cruz;COMPRA HOSPITAL ALEMAO OSWALD;simulado;;2026-11-08;07:03;643,21
+354;saúde;Hospital São Luiz;COMPRA HOSPITAL SAO LUIZ;simulado;;2026-11-13;09:01;389,42
+355;saúde;Hospital Santa Catarina;COMPRA HOSPITAL SANTA CATARIN;simulado;;2026-11-09;19:52;622,92
+356;saúde;Hospital Samaritano;COMPRA HOSPITAL SAMARITANO;simulado;;2026-11-07;21:45;651,56
+357;saúde;Hospital Nove de Julho;COMPRA HOSPITAL NOVE DE JULHO;simulado;;2026-11-27;11:29;413,51
+358;saúde;Hospital Santa Paula;COMPRA HOSPITAL SANTA PAULA;simulado;;2026-11-28;09:16;286,67
+359;saúde;Hospital Moinhos de Vento;COMPRA HOSPITAL MOINHOS DE VE;simulado;;2026-11-24;10:24;559,66
+360;saúde;Hospital Mãe de Deus;COMPRA HOSPITAL MAE DE DEUS;simulado;;2026-11-07;16:31;616,69
+361;saúde;Hospital Vera Cruz;COMPRA HOSPITAL VERA CRUZ;simulado;;2026-11-18;15:36;191,89
+362;saúde;Hospital Santa Joana;COMPRA HOSPITAL SANTA JOANA;simulado;;2026-11-11;22:40;251,12
+363;saúde;Hospital São Camilo;COMPRA HOSPITAL SAO CAMILO;simulado;;2026-11-27;20:25;71,92
+364;saúde;Hospital Vila Nova Star;COMPRA HOSPITAL VILA NOVA STA;simulado;;2026-11-27;11:09;352,17
+365;saúde;Hospital Copa Star;COMPRA HOSPITAL COPA STAR;simulado;;2026-11-28;18:47;49,26
+366;saúde;Hospital São Rafael;COMPRA HOSPITAL SAO RAFAEL;simulado;;2026-11-11;13:59;260,23
+367;saúde;Hospital Brasília;COMPRA HOSPITAL BRASILIA;simulado;;2026-11-05;17:45;709,46
+368;saúde;Hospital Santa Lúcia;COMPRA HOSPITAL SANTA LUCIA;simulado;;2026-11-05;14:49;312,30
+369;saúde;Hospital Marcelino Champagnat;COMPRA HOSPITAL MARCELINO CHA;simulado;;2026-11-01;12:21;256,94
+370;saúde;Hospital Pequeno Príncipe;COMPRA HOSPITAL PEQUENO PRINC;simulado;;2026-11-08;17:00;545,46
+371;saúde;Amil;COMPRA AMIL;simulado;;2026-11-01;11:31;716,95
+372;saúde;Bradesco Saúde;COMPRA BRADESCO SAUDE;simulado;;2026-11-16;10:04;434,72
+373;saúde;SulAmérica Saúde;COMPRA SULAMERICA SAUDE;simulado;;2026-11-09;13:47;643,76
+374;saúde;Hapvida;COMPRA HAPVIDA;simulado;;2026-11-10;19:20;235,28
+375;saúde;NotreDame Intermédica;COMPRA NOTREDAME INTERMEDICA;simulado;;2026-11-22;10:09;440,85
+376;saúde;Porto Saúde;COMPRA PORTO SAUDE;simulado;;2026-11-04;21:27;255,39
+377;saúde;Prevent Senior;COMPRA PREVENT SENIOR;simulado;;2026-11-01;22:12;116,35
+378;saúde;Unimed Nacional;COMPRA UNIMED NACIONAL;simulado;;2026-11-03;16:59;412,80
+379;saúde;Unimed São Paulo;COMPRA UNIMED SAO PAULO;simulado;;2026-11-21;18:17;493,49
+380;saúde;Unimed Campinas;COMPRA UNIMED CAMPINAS;simulado;;2026-11-14;16:47;292,58
+381;saúde;Unimed Curitiba;COMPRA UNIMED CURITIBA;simulado;;2026-11-16;12:42;303,24
+382;saúde;Unimed Belo Horizonte;COMPRA UNIMED BELO HORIZONTE;simulado;;2026-11-23;08:11;409,80
+383;saúde;Unimed Rio;COMPRA UNIMED RIO;simulado;;2026-11-10;21:49;222,64
+384;saúde;Unimed Porto Alegre;COMPRA UNIMED PORTO ALEGRE;simulado;;2026-11-20;07:57;359,24
+385;saúde;Unimed Fortaleza;COMPRA UNIMED FORTALEZA;simulado;;2026-11-10;09:59;597,09
+386;saúde;Unimed Recife;COMPRA UNIMED RECIFE;simulado;;2026-11-24;17:14;179,44
+387;saúde;Unimed Vitória;COMPRA UNIMED VITORIA;simulado;;2026-11-04;17:09;238,16
+388;saúde;Unimed Goiânia;COMPRA UNIMED GOIANIA;simulado;;2026-11-06;19:49;529,22
+389;saúde;Unimed Belém;COMPRA UNIMED BELEM;simulado;;2026-11-10;08:24;191,09
+390;saúde;Unimed Cuiabá;COMPRA UNIMED CUIABA;simulado;;2026-11-13;18:28;671,23
+391;saúde;Odontoprev;COMPRA ODONTOPREV;simulado;;2026-11-27;08:25;491,56
+392;saúde;Amil Dental;COMPRA AMIL DENTAL;simulado;;2026-11-04;10:31;249,22
+393;saúde;Bradesco Dental;COMPRA BRADESCO DENTAL;simulado;;2026-11-21;11:26;501,31
+394;saúde;SulAmérica Odonto;COMPRA SULAMERICA ODONTO;simulado;;2026-11-10;11:59;389,20
+395;saúde;Sorridents;COMPRA SORRIDENTS;simulado;;2026-11-03;09:14;547,67
+396;saúde;OdontoCompany;COMPRA ODONTOCOMPANY;simulado;;2026-11-29;13:14;197,22
+397;saúde;Oral Sin;COMPRA ORAL SIN;simulado;;2026-11-03;08:09;389,91
+398;saúde;Oral Unic;COMPRA ORAL UNIC;simulado;;2026-11-27;07:02;92,69
+399;saúde;Clínicas Odonto Excellence;COMPRA CLINICAS ODONTO EXCELL;simulado;;2026-11-04;07:02;344,78
+400;saúde;Orthodontic;COMPRA ORTHODONTIC;simulado;;2026-11-26;10:46;97,58
+401;transporte;Uber;UBER* TRIP OSASCO BR;relato_publico;https://www.reclameaqui.com.br/c6-bank/contestacao-de-cobranca-indevida-na-fatura-de-cartao-de-credito-por-viagens-de-uber-nao-realizadas_FaOLDQzM8z1-7XfE/;2026-11-05;18:43;736,25
+402;transporte;99;99APP;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-06;15:53;356,51
+403;transporte;inDrive;INDRIVE;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-11;14:15;843,02
+404;transporte;BlaBlaCar;PAGAMENTO BLABLACAR;simulado;;2026-11-29;13:48;824,67
+405;transporte;Buser;BUSER;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-19;14:08;637,66
+406;transporte;ClickBus;CLICKBUS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-27;21:10;187,17
+407;transporte;Quero Passagem;QUERO PASSAGEM;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-16;10:48;187,05
+408;transporte;Buson;PAGAMENTO BUSON;simulado;;2026-11-01;16:49;168,02
+409;transporte;DeÔnibus;PAGAMENTO DEONIBUS;simulado;;2026-11-15;22:10;16,34
+410;transporte;Embarca.ai;PAGAMENTO EMBARCA.AI;simulado;;2026-11-05;19:07;554,85
+411;transporte;Azul Linhas Aéreas;AZUL LINHAS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-11;20:36;924,26
+412;transporte;GOL Linhas Aéreas;GOL LINHAS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-26;10:16;278,79
+413;transporte;LATAM Airlines Brasil;LATAM AIRLIN*DRKOKO010;relato_publico;https://www.reclameaqui.com.br/latam-airlines-tam/nota-fiscal-de-prestacao-de-servico_qxdH_zqAqZS0jBTu/;2026-11-03;14:24;153,26
+414;transporte;JetSMART;PAGAMENTO JETSMART;simulado;;2026-11-22;09:17;892,33
+415;transporte;Air France;PAGAMENTO AIR FRANCE;simulado;;2026-11-28;12:40;489,41
+416;transporte;KLM;PAGAMENTO KLM;simulado;;2026-11-05;14:14;794,95
+417;transporte;TAP Air Portugal;PAGAMENTO TAP AIR PORTUGAL;simulado;;2026-11-30;08:08;926,84
+418;transporte;Iberia;PAGAMENTO IBERIA;simulado;;2026-11-25;22:59;904,26
+419;transporte;American Airlines;PAGAMENTO AMERICAN AIRLINES;simulado;;2026-11-05;10:12;542,40
+420;transporte;United Airlines;PAGAMENTO UNITED AIRLINES;simulado;;2026-11-14;21:24;770,98
+421;transporte;Delta Air Lines;PAGAMENTO DELTA AIR LINES;simulado;;2026-11-21;17:37;877,38
+422;transporte;Lufthansa;PAGAMENTO LUFTHANSA;simulado;;2026-11-09;17:41;684,33
+423;transporte;Emirates;PAGAMENTO EMIRATES;simulado;;2026-11-06;16:32;860,94
+424;transporte;Qatar Airways;PAGAMENTO QATAR AIRWAYS;simulado;;2026-11-14;15:14;621,33
+425;transporte;Copa Airlines;PAGAMENTO COPA AIRLINES;simulado;;2026-11-07;20:48;455,03
+426;transporte;Expresso Guanabara;PAGAMENTO EXPRESSO GUANABARA;simulado;;2026-11-02;15:14;763,36
+427;transporte;Viação Cometa;PAGAMENTO VIACAO COMETA;simulado;;2026-11-09;22:19;17,58
+428;transporte;Águia Branca;PAGAMENTO AGUIA BRANCA;simulado;;2026-11-25;07:00;570,91
+429;transporte;Gontijo;PAGAMENTO GONTIJO;simulado;;2026-11-18;08:20;814,60
+430;transporte;Itapemirim;PAGAMENTO ITAPEMIRIM;simulado;;2026-11-24;19:41;59,92
+431;transporte;Expresso Brasileiro;PAGAMENTO EXPRESSO BRASILEIRO;simulado;;2026-11-20;18:05;355,99
+432;transporte;1001;PAGAMENTO 1001;simulado;;2026-11-01;07:02;76,13
+433;transporte;Catarinense;PAGAMENTO CATARINENSE;simulado;;2026-11-27;20:26;510,97
+434;transporte;Pluma;PAGAMENTO PLUMA;simulado;;2026-11-02;18:07;314,82
+435;transporte;Penha;PAGAMENTO PENHA;simulado;;2026-11-06;13:41;111,26
+436;transporte;Expresso Nordeste;PAGAMENTO EXPRESSO NORDESTE;simulado;;2026-11-26;13:31;811,34
+437;transporte;Real Expresso;PAGAMENTO REAL EXPRESSO;simulado;;2026-11-12;14:03;81,57
+438;transporte;Nacional Expresso;PAGAMENTO NACIONAL EXPRESSO;simulado;;2026-11-10;20:21;692,27
+439;transporte;Rápido Federal;PAGAMENTO RAPIDO FEDERAL;simulado;;2026-11-19;12:18;62,31
+440;transporte;Princesa dos Campos;PAGAMENTO PRINCESA DOS CAMPOS;simulado;;2026-11-09;07:59;757,39
+441;transporte;Ouro e Prata;PAGAMENTO OURO E PRATA;simulado;;2026-11-23;10:00;838,15
+442;transporte;Viação Garcia;PAGAMENTO VIACAO GARCIA;simulado;;2026-11-17;11:04;667,08
+443;transporte;Brasil Sul;PAGAMENTO BRASIL SUL;simulado;;2026-11-15;17:24;812,61
+444;transporte;Eucatur;PAGAMENTO EUCATUR;simulado;;2026-11-13;19:37;311,95
+445;transporte;Andorinha;PAGAMENTO ANDORINHA;simulado;;2026-11-22;17:26;631,93
+446;transporte;Util;PAGAMENTO UTIL;simulado;;2026-11-28;21:18;879,13
+447;transporte;Expresso Adamantina;PAGAMENTO EXPRESSO ADAMANTINA;simulado;;2026-11-20;11:24;783,10
+448;transporte;Expresso São Luiz;PAGAMENTO EXPRESSO SAO LUIZ;simulado;;2026-11-15;14:24;637,88
+449;transporte;Viação São José;PAGAMENTO VIACAO SAO JOSE;simulado;;2026-11-28;14:05;129,29
+450;transporte;Viação Santa Cruz;PAGAMENTO VIACAO SANTA CRUZ;simulado;;2026-11-18;16:29;649,85
+451;transporte;Viação Piracicabana;PAGAMENTO VIACAO PIRACICABANA;simulado;;2026-11-17;11:37;371,99
+452;transporte;Rápido Marajó;PAGAMENTO RAPIDO MARAJO;simulado;;2026-11-23;07:51;252,43
+453;transporte;Viação Progresso;PAGAMENTO VIACAO PROGRESSO;simulado;;2026-11-17;11:03;80,52
+454;transporte;Viação São Bento;PAGAMENTO VIACAO SAO BENTO;simulado;;2026-11-28;12:13;82,83
+455;transporte;Viação Nordeste;PAGAMENTO VIACAO NORDESTE;simulado;;2026-11-28;09:17;559,99
+456;transporte;Sem Parar;CGMP;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-04;21:49;639,60
+457;transporte;ConectCar;CONECTCAR;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-13;08:34;692,56
+458;transporte;Veloe;VELOE;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-04;11:58;250,76
+459;transporte;Taggy;TAGGY;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-11;18:05;475,59
+460;transporte;Zul+;ZUL;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-02;20:41;364,51
+461;transporte;Estapar;PAGAMENTO ESTAPAR;simulado;;2026-11-08;12:18;45,99
+462;transporte;Indigo;PAGAMENTO INDIGO;simulado;;2026-11-10;20:46;384,64
+463;transporte;PareBem;PAGAMENTO PAREBEM;simulado;;2026-11-18;21:13;558,55
+464;transporte;Zona Azul Digital;PAGAMENTO ZONA AZUL DIGITAL;simulado;;2026-11-07;07:30;703,59
+465;transporte;CCR Rodovias;PAGAMENTO CCR RODOVIAS;simulado;;2026-11-06;12:57;862,14
+466;transporte;EcoRodovias;PAGAMENTO ECORODOVIAS;simulado;;2026-11-11;14:59;497,65
+467;transporte;Arteris;PAGAMENTO ARTERIS;simulado;;2026-11-15;15:41;628,12
+468;transporte;Localiza;LOCALIZA;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-30;07:55;550,47
+469;transporte;Movida;MOVIDA;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-06;09:18;604,35
+470;transporte;Unidas;UNIDAS;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-09;10:14;422,72
+471;transporte;Turbi;TURBI;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-16;09:49;840,05
+472;transporte;Foco Aluguel de Carros;PAGAMENTO FOCO ALUGUEL DE CARROS;simulado;;2026-11-30;15:16;542,19
+473;transporte;Avis;PAGAMENTO AVIS;simulado;;2026-11-10;13:43;891,57
+474;transporte;Budget;PAGAMENTO BUDGET;simulado;;2026-11-24;12:07;593,67
+475;transporte;Hertz;PAGAMENTO HERTZ;simulado;;2026-11-09;18:09;59,15
+476;transporte;Europcar;PAGAMENTO EUROPCAR;simulado;;2026-11-13;12:21;281,61
+477;transporte;Enterprise;PAGAMENTO ENTERPRISE;simulado;;2026-11-10;07:02;530,54
+478;transporte;Sixt;PAGAMENTO SIXT;simulado;;2026-11-06;09:53;395,52
+479;transporte;Shell Box;SHELL BOX;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-17;10:55;304,33
+480;transporte;Abastece Aí;ABASTECE AI;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-06;10:08;418,34
+481;transporte;Premmia;PREMMIA;diretorio_publico;https://www.usefattura.com.br/ferramentas/identificador-cobranca-fatura-cartao;2026-11-16;17:40;774,69
+482;transporte;Petrobras Premmia;PAGAMENTO PETROBRAS PREMMIA;simulado;;2026-11-30;10:02;734,14
+483;transporte;Postos Ipiranga;PAGAMENTO POSTOS IPIRANGA;simulado;;2026-11-18;15:54;770,65
+484;transporte;Postos Shell;PAGAMENTO POSTOS SHELL;simulado;;2026-11-24;13:39;70,88
+485;transporte;Postos Petrobras;PAGAMENTO POSTOS PETROBRAS;simulado;;2026-11-01;07:34;181,81
+486;transporte;Posto Ale;PAGAMENTO POSTO ALE;simulado;;2026-11-29;20:22;238,09
+487;transporte;Postos Rodoil;PAGAMENTO POSTOS RODOIL;simulado;;2026-11-18;12:27;349,87
+488;transporte;Postos SIM;PAGAMENTO POSTOS SIM;simulado;;2026-11-12;17:35;743,60
+489;transporte;Posto Rede Graal;PAGAMENTO POSTO REDE GRAAL;simulado;;2026-11-24;10:42;694,03
+490;transporte;Postos Mime;PAGAMENTO POSTOS MIME;simulado;;2026-11-20;20:45;182,99
+491;transporte;Postos Siga Bem;PAGAMENTO POSTOS SIGA BEM;simulado;;2026-11-05;20:34;154,61
+492;transporte;Postos Charrua;PAGAMENTO POSTOS CHARRUA;simulado;;2026-11-01;07:03;16,94
+493;transporte;Postos Setee;PAGAMENTO POSTOS SETEE;simulado;;2026-11-04;17:09;57,01
+494;transporte;Metrô de São Paulo;PAGAMENTO METRO DE SAO PAULO;simulado;;2026-11-04;14:37;541,69
+495;transporte;ViaQuatro;PAGAMENTO VIAQUATRO;simulado;;2026-11-05;22:38;777,55
+496;transporte;ViaMobilidade;PAGAMENTO VIAMOBILIDADE;simulado;;2026-11-13;15:53;754,31
+497;transporte;MetrôRio;PAGAMENTO METRORIO;simulado;;2026-11-01;10:32;71,02
+498;transporte;SuperVia;PAGAMENTO SUPERVIA;simulado;;2026-11-04;22:05;263,72
+499;transporte;CPTM;PAGAMENTO CPTM;simulado;;2026-11-25;22:10;166,78
+500;transporte;RioCard Mais;PAGAMENTO RIOCARD MAIS;simulado;;2026-11-25;18:18;220,90

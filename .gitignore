@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/interim/
+data/processed/
+data/private/
+data/evaluation/
+models/
+*.safetensors
+*.opdownload
+*.zip

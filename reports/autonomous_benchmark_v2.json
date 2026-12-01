@@ -1,0 +1,143 @@
+{
+  "provenance": "fictional in-memory merchants; no transaction data",
+  "python": "3.11.7",
+  "repeats": 3,
+  "per_repeat_predictions": 40,
+  "baseline_initialization": {
+    "median_ms": 6.3952,
+    "p95_ms": 6.4739,
+    "runs": 5
+  },
+  "scales": [
+    {
+      "corrections": 0,
+      "stage5": {
+        "insertion": null,
+        "sqlite_list": {
+          "median_ms": 0.57255,
+          "p95_ms": 0.6141,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0054,
+        "prediction": {
+          "median_ms": 0.9391,
+          "p95_ms": 1.0307,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 1.3907,
+        "cache_rebuilds": null,
+        "db_bytes": 12288
+      },
+      "adaptive_v2": {
+        "insertion": null,
+        "sqlite_list": {
+          "median_ms": 0.60925,
+          "p95_ms": 0.8177,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0289,
+        "prediction": {
+          "median_ms": 1.0756000000000001,
+          "p95_ms": 1.2975,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 1.901,
+        "cache_rebuilds": 1,
+        "db_bytes": 16384
+      }
+    },
+    {
+      "corrections": 10,
+      "stage5": {
+        "insertion": {
+          "median_ms": 3.8670999999999998,
+          "p95_ms": 4.358,
+          "runs": 10
+        },
+        "sqlite_list": {
+          "median_ms": 0.65065,
+          "p95_ms": 0.7181,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0055,
+        "prediction": {
+          "median_ms": 1.508,
+          "p95_ms": 2.011,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 1.7516,
+        "cache_rebuilds": null,
+        "db_bytes": 12288
+      },
+      "adaptive_v2": {
+        "insertion": {
+          "median_ms": 4.94485,
+          "p95_ms": 5.2875,
+          "runs": 10
+        },
+        "sqlite_list": {
+          "median_ms": 0.64055,
+          "p95_ms": 0.6541,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.027,
+        "prediction": {
+          "median_ms": 1.21245,
+          "p95_ms": 1.3856,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 3.067,
+        "cache_rebuilds": 1,
+        "db_bytes": 16384
+      }
+    },
+    {
+      "corrections": 100,
+      "stage5": {
+        "insertion": {
+          "median_ms": 3.92975,
+          "p95_ms": 4.5303,
+          "runs": 100
+        },
+        "sqlite_list": {
+          "median_ms": 1.0263,
+          "p95_ms": 1.1285,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0057,
+        "prediction": {
+          "median_ms": 6.08245,
+          "p95_ms": 6.7795,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 6.3541,
+        "cache_rebuilds": null,
+        "db_bytes": 28672
+      },
+      "adaptive_v2": {
+        "insertion": {
+          "median_ms": 5.24805,
+          "p95_ms": 5.8864,
+          "runs": 100
+        },
+        "sqlite_list": {
+          "median_ms": 1.06515,
+          "p95_ms": 1.1319,
+          "runs": 10
+        },
+        "classifier_startup_ms": 0.0261,
+        "prediction": {
+          "median_ms": 1.90245,
+          "p95_ms": 2.4973,
+          "runs": 120
+        },
+        "first_prediction_including_index_build_ms": 7.0824,
+        "cache_rebuilds": 1,
+        "db_bytes": 32768
+      }
+    }
+  ],
+  "python_allocations_peak_bytes": 1264644,
+  "normalization_1000_calls_ms": 2.3912,
+  "memory_note": "tracemalloc counts Python allocations only, not process RSS or NumPy native memory"
+}

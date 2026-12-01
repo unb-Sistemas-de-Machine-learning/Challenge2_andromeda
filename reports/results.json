@@ -1,0 +1,417 @@
+{
+  "source": "Bank Transactions Dataset.zip/Bank Transactions Dataset/laramee26openBankTransactionData.xlsx",
+  "protocol": "merchant-family holdout, seed 42",
+  "classes_evaluated": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "classes_unavailable": [
+    4
+  ],
+  "counts": {
+    "train": {
+      "1": 363,
+      "2": 180,
+      "3": 255,
+      "5": 192
+    },
+    "validation": {
+      "1": 411,
+      "2": 31,
+      "3": 103,
+      "5": 128
+    },
+    "test": {
+      "1": 161,
+      "2": 34,
+      "3": 124,
+      "5": 124
+    }
+  },
+  "selection": {
+    "kind": "char",
+    "alpha": 0.1,
+    "validation_macro_f1": 0.5187339699429807,
+    "score_threshold": 0.5
+  },
+  "candidates": [
+    {
+      "kind": "word",
+      "alpha": 0.001,
+      "validation_macro_f1": 0.40220725260188434,
+      "train_seconds": 0.1927819999982603
+    },
+    {
+      "kind": "word",
+      "alpha": 0.01,
+      "validation_macro_f1": 0.40096492881223794,
+      "train_seconds": 0.19011770002543926
+    },
+    {
+      "kind": "word",
+      "alpha": 0.1,
+      "validation_macro_f1": 0.42795582560404577,
+      "train_seconds": 0.18853590002981946
+    },
+    {
+      "kind": "char",
+      "alpha": 0.001,
+      "validation_macro_f1": 0.4658946296608435,
+      "train_seconds": 0.2154791000066325
+    },
+    {
+      "kind": "char",
+      "alpha": 0.01,
+      "validation_macro_f1": 0.46085778132840527,
+      "train_seconds": 0.21665260003646836
+    },
+    {
+      "kind": "char",
+      "alpha": 0.1,
+      "validation_macro_f1": 0.5187339699429807,
+      "train_seconds": 0.21836400002939627
+    },
+    {
+      "kind": "combined",
+      "alpha": 0.001,
+      "validation_macro_f1": 0.46085778132840527,
+      "train_seconds": 0.21570310002425686
+    },
+    {
+      "kind": "combined",
+      "alpha": 0.01,
+      "validation_macro_f1": 0.44273720547003736,
+      "train_seconds": 0.2153122000163421
+    },
+    {
+      "kind": "combined",
+      "alpha": 0.1,
+      "validation_macro_f1": 0.5156838341739158,
+      "train_seconds": 0.21963360003428534
+    }
+  ],
+  "validation": {
+    "accuracy": 0.7488855869242199,
+    "macro_f1": 0.5187339699429807,
+    "weighted_f1": 0.6793935289254487,
+    "per_class": {
+      "1": {
+        "precision": 0.7297794117647058,
+        "recall": 0.9659367396593674,
+        "f1": 0.831413612565445,
+        "support": 411
+      },
+      "2": {
+        "precision": 1.0,
+        "recall": 0.2903225806451613,
+        "f1": 0.45000000000000007,
+        "support": 31
+      },
+      "3": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 103
+      },
+      "5": {
+        "precision": 0.8235294117647058,
+        "recall": 0.765625,
+        "f1": 0.7935222672064778,
+        "support": 128
+      }
+    },
+    "confusion_matrix": [
+      [
+        397,
+        0,
+        0,
+        14
+      ],
+      [
+        22,
+        9,
+        0,
+        0
+      ],
+      [
+        96,
+        0,
+        0,
+        7
+      ],
+      [
+        29,
+        0,
+        1,
+        98
+      ]
+    ],
+    "class_order": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "validation_coverage": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.4294205052005943,
+      "accepted": 289,
+      "error_among_accepted": 0.020761245674740483
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.3952451708766716,
+      "accepted": 266,
+      "error_among_accepted": 0.0037593984962406013
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.01634472511144131,
+      "accepted": 11,
+      "error_among_accepted": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.98,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    }
+  ],
+  "test": {
+    "accuracy": 0.4018058690744921,
+    "macro_f1": 0.2406019656019656,
+    "weighted_f1": 0.2842979240270437,
+    "per_class": {
+      "1": {
+        "precision": 0.4035532994923858,
+        "recall": 0.9875776397515528,
+        "f1": 0.5729729729729729,
+        "support": 161
+      },
+      "2": {
+        "precision": 1.0,
+        "recall": 0.08823529411764706,
+        "f1": 0.1621621621621622,
+        "support": 34
+      },
+      "3": {
+        "precision": 0.9375,
+        "recall": 0.12096774193548387,
+        "f1": 0.21428571428571425,
+        "support": 124
+      },
+      "5": {
+        "precision": 0.03333333333333333,
+        "recall": 0.008064516129032258,
+        "f1": 0.012987012987012988,
+        "support": 124
+      }
+    },
+    "confusion_matrix": [
+      [
+        159,
+        0,
+        1,
+        1
+      ],
+      [
+        31,
+        3,
+        0,
+        0
+      ],
+      [
+        81,
+        0,
+        15,
+        28
+      ],
+      [
+        123,
+        0,
+        0,
+        1
+      ]
+    ],
+    "class_order": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "test_coverage": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.1580135440180587,
+      "accepted": 70,
+      "error_among_accepted": 0.14285714285714285
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.013544018058690745,
+      "accepted": 6,
+      "error_among_accepted": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.004514672686230248,
+      "accepted": 2,
+      "error_among_accepted": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.98,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    },
+    {
+      "threshold": 0.99,
+      "coverage": 0.0,
+      "accepted": 0,
+      "error_among_accepted": null
+    }
+  ],
+  "latency": {
+    "batch_linear_only_ms_per_row": 0.0027893904731114885,
+    "single_linear_only_median_ms": 0.00890000956133008,
+    "single_linear_only_p95_ms": 0.009220011997967957
+  },
+  "deployed_abstention": {
+    "accepted": 70,
+    "coverage": 0.1580135440180587,
+    "error_among_accepted": 0.14285714285714285,
+    "all_require_review": true
+  },
+  "end_to_end_inference_median_ms": 0.027500034775584936,
+  "end_to_end_inference_p95_ms": 0.05407000426203012,
+  "train_seconds": 0.21836400002939627,
+  "model_bytes": 82891,
+  "examples": {
+    "correct": [
+      {
+        "description": "PUB ON THE POND",
+        "true": 1,
+        "predicted": 1
+      },
+      {
+        "description": "TESCO STORE 3033",
+        "true": 1,
+        "predicted": 1
+      },
+      {
+        "description": "TESCO STORE 3033",
+        "true": 1,
+        "predicted": 1
+      },
+      {
+        "description": "TESCO STORE 2960",
+        "true": 1,
+        "predicted": 1
+      },
+      {
+        "description": "TESCO STORES 6430",
+        "true": 1,
+        "predicted": 1
+      }
+    ],
+    "errors": [
+      {
+        "description": "THE PRINCIPAL MANC",
+        "true": 1,
+        "predicted": 3
+      },
+      {
+        "description": "BAR BIGO",
+        "true": 1,
+        "predicted": 5
+      },
+      {
+        "description": "NS DELFT",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "*VANCOUVER CBC & M",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "TURKISH LTD 311058",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "TURKISH LTD 311058",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "TURKISH LTD 311058",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "ESTREL FRONT OFFIC",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "ROMA TERMINI SELF",
+        "true": 2,
+        "predicted": 1
+      },
+      {
+        "description": "BookingUK (LTD)",
+        "true": 2,
+        "predicted": 1
+      }
+    ]
+  }
+}

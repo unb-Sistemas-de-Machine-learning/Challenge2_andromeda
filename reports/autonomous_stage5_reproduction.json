@@ -1,0 +1,373 @@
+{
+  "dataset": "data\\synthetic\\stage5_cases.json",
+  "provenance": "entirely authored synthetic pt-BR examples; no observed bank transactions",
+  "fixture_version": "1.0.0",
+  "rule_version": "1.0.0",
+  "adaptation_count": 10,
+  "evaluation_count": 25,
+  "labeled_evaluation_count": 20,
+  "ambiguous_evaluation_count": 5,
+  "family_overlap": 0,
+  "description_overlap": 0,
+  "correction_store_bytes": 12288,
+  "retrieval_index_build_ms": 2.655500022228807,
+  "retrieval_policy": {
+    "minimum_similarity": 0.35,
+    "minimum_support_families": 2,
+    "minimum_shared_terms": 2,
+    "minimum_class_margin": 0.15
+  },
+  "automatic_acceptance_policy": "disabled; no real Brazilian validation",
+  "results": {
+    "current_classifier": {
+      "macro_f1": 0.22999999999999998,
+      "per_class": {
+        "1": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "3": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "4": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        },
+        "5": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 4
+        }
+      },
+      "suggestion_coverage": 0.2,
+      "suggestion_coverage_labeled": 0.25,
+      "review_rate": 1.0,
+      "automatic_coverage": 0.0,
+      "accepted_error_rate": null,
+      "suggestion_error_labeled": 0.2,
+      "unknown_suggestion_count": 0,
+      "latency_median_ms": 0.035699980799108744,
+      "predictions_by_id": {
+        "e01": 1,
+        "e02": null,
+        "e03": 1,
+        "e04": 1,
+        "e05": null,
+        "e06": null,
+        "e07": 2,
+        "e08": null,
+        "e09": null,
+        "e10": null,
+        "e11": null,
+        "e12": 1,
+        "e13": null,
+        "e14": null,
+        "e15": null,
+        "e16": null,
+        "e17": null,
+        "e18": null,
+        "e19": null,
+        "e20": null,
+        "e21": null,
+        "e22": null,
+        "e23": null,
+        "e24": null,
+        "e25": null
+      }
+    },
+    "rules_only": {
+      "macro_f1": 0.4,
+      "per_class": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        }
+      },
+      "suggestion_coverage": 0.2,
+      "suggestion_coverage_labeled": 0.25,
+      "review_rate": 1.0,
+      "automatic_coverage": 0.0,
+      "accepted_error_rate": null,
+      "suggestion_error_labeled": 0.0,
+      "unknown_suggestion_count": 0,
+      "latency_median_ms": 0.002500019036233425,
+      "predictions_by_id": {
+        "e01": null,
+        "e02": null,
+        "e03": 1,
+        "e04": null,
+        "e05": null,
+        "e06": null,
+        "e07": 2,
+        "e08": null,
+        "e09": null,
+        "e10": null,
+        "e11": 3,
+        "e12": null,
+        "e13": null,
+        "e14": null,
+        "e15": 4,
+        "e16": null,
+        "e17": null,
+        "e18": null,
+        "e19": 5,
+        "e20": null,
+        "e21": null,
+        "e22": null,
+        "e23": null,
+        "e24": null,
+        "e25": null
+      }
+    },
+    "retrieval_only_after_confirmed_corrections": {
+      "macro_f1": 0.6666666666666666,
+      "per_class": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        }
+      },
+      "suggestion_coverage": 0.4,
+      "suggestion_coverage_labeled": 0.5,
+      "review_rate": 1.0,
+      "automatic_coverage": 0.0,
+      "accepted_error_rate": null,
+      "suggestion_error_labeled": 0.0,
+      "unknown_suggestion_count": 0,
+      "latency_median_ms": 0.008300004992634058,
+      "predictions_by_id": {
+        "e01": 1,
+        "e02": 1,
+        "e03": null,
+        "e04": null,
+        "e05": 2,
+        "e06": 2,
+        "e07": null,
+        "e08": null,
+        "e09": 3,
+        "e10": 3,
+        "e11": null,
+        "e12": null,
+        "e13": 4,
+        "e14": 4,
+        "e15": null,
+        "e16": null,
+        "e17": 5,
+        "e18": 5,
+        "e19": null,
+        "e20": null,
+        "e21": null,
+        "e22": null,
+        "e23": null,
+        "e24": null,
+        "e25": null
+      }
+    },
+    "hybrid_before_corrections": {
+      "macro_f1": 0.4699999999999999,
+      "per_class": {
+        "1": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        }
+      },
+      "suggestion_coverage": 0.32,
+      "suggestion_coverage_labeled": 0.4,
+      "review_rate": 1.0,
+      "automatic_coverage": 0.0,
+      "accepted_error_rate": null,
+      "suggestion_error_labeled": 0.125,
+      "unknown_suggestion_count": 0,
+      "latency_median_ms": 0.6699999794363976,
+      "predictions_by_id": {
+        "e01": 1,
+        "e02": null,
+        "e03": 1,
+        "e04": 1,
+        "e05": null,
+        "e06": null,
+        "e07": 2,
+        "e08": null,
+        "e09": null,
+        "e10": null,
+        "e11": 3,
+        "e12": 1,
+        "e13": null,
+        "e14": null,
+        "e15": 4,
+        "e16": null,
+        "e17": null,
+        "e18": null,
+        "e19": 5,
+        "e20": null,
+        "e21": null,
+        "e22": null,
+        "e23": null,
+        "e24": null,
+        "e25": null
+      }
+    },
+    "hybrid_after_corrections": {
+      "macro_f1": 0.8634920634920634,
+      "per_class": {
+        "1": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "support": 4
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        }
+      },
+      "suggestion_coverage": 0.68,
+      "suggestion_coverage_labeled": 0.85,
+      "review_rate": 1.0,
+      "automatic_coverage": 0.0,
+      "accepted_error_rate": null,
+      "suggestion_error_labeled": 0.058823529411764705,
+      "unknown_suggestion_count": 0,
+      "latency_median_ms": 0.7592999609187245,
+      "predictions_by_id": {
+        "e01": 1,
+        "e02": 1,
+        "e03": 1,
+        "e04": 1,
+        "e05": 2,
+        "e06": 2,
+        "e07": 2,
+        "e08": null,
+        "e09": 3,
+        "e10": 3,
+        "e11": 3,
+        "e12": 1,
+        "e13": 4,
+        "e14": 4,
+        "e15": 4,
+        "e16": null,
+        "e17": 5,
+        "e18": 5,
+        "e19": 5,
+        "e20": null,
+        "e21": null,
+        "e22": null,
+        "e23": null,
+        "e24": null,
+        "e25": null
+      }
+    }
+  }
+}

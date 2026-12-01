@@ -1,0 +1,163 @@
+{
+  "natureza": "Dataset inteiramente sintético; não representa a distribuição real de transações bancárias brasileiras.",
+  "source": {
+    "path": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\output\\extrato_500_empresas_rascunho.csv",
+    "rows": 500,
+    "unique_companies": 500,
+    "categories": [
+      "alimentação",
+      "gastos_fixos",
+      "lazer",
+      "saúde",
+      "transporte"
+    ],
+    "delimiter": ";",
+    "encoding": "utf-8-sig",
+    "sha256": "3fd590d51c308563c84b8138a94f570a1e8aae1ccc452c4f4431ad54f11c57b0",
+    "invalid_rows": 0,
+    "discarded_rows": 0
+  },
+  "output": {
+    "path": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\data\\synthetic\\transacoes_bancarias_10000.csv",
+    "rows": 10000,
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "sha256": "c58e1a6bd112806013d17e4201e0536d55e760cc79f650aaff14e6c911172cad"
+  },
+  "categories": {
+    "alimentação": 2000,
+    "gastos_fixos": 2000,
+    "lazer": 2000,
+    "saúde": 2000,
+    "transporte": 2000
+  },
+  "transactions_per_company": {
+    "minimum": 20,
+    "median": 20.0,
+    "maximum": 20
+  },
+  "amount_brl": {
+    "minimum": 3.46,
+    "maximum": 2549.5,
+    "mean": 160.7,
+    "median": 66.745
+  },
+  "observed_synthetic_period": {
+    "first": "2025-12-01T06:24:09",
+    "last": "2026-11-30T23:58:54"
+  },
+  "invalid_records": 0,
+  "duplicate_records": 0,
+  "discarded_source_records": 0,
+  "seed": 42,
+  "parameters": {
+    "count": 10000,
+    "start_date": "2025-12-01",
+    "months": 12,
+    "value_ranges_centavos_path": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\config\\synthetic_transaction_ranges.json",
+    "value_ranges_centavos": {
+      "lazer": {
+        "small": [
+          800,
+          4500
+        ],
+        "medium": [
+          3000,
+          18000
+        ],
+        "large": [
+          12000,
+          65000
+        ]
+      },
+      "alimentação": {
+        "small": [
+          500,
+          5500
+        ],
+        "medium": [
+          3000,
+          22000
+        ],
+        "large": [
+          15000,
+          55000
+        ]
+      },
+      "gastos_fixos": {
+        "small": [
+          2500,
+          12000
+        ],
+        "medium": [
+          9000,
+          50000
+        ],
+        "large": [
+          35000,
+          220000
+        ]
+      },
+      "saúde": {
+        "small": [
+          1200,
+          9000
+        ],
+        "medium": [
+          5000,
+          35000
+        ],
+        "large": [
+          25000,
+          170000
+        ]
+      },
+      "transporte": {
+        "small": [
+          400,
+          6500
+        ],
+        "medium": [
+          3500,
+          25000
+        ],
+        "large": [
+          18000,
+          150000
+        ]
+      }
+    },
+    "band_weights": {
+      "small": 0.55,
+      "medium": 0.35,
+      "large": 0.1
+    },
+    "merchant_scale": "stable SHA-256-derived 0.75 to 1.25"
+  },
+  "checks": {
+    "total_exato": true,
+    "colunas_exatas": true,
+    "campos_preenchidos": true,
+    "empresas_da_origem": true,
+    "categorias_da_origem": true,
+    "associacao_empresa_categoria": true,
+    "distribuicao_equilibrada": true,
+    "todas_empresas_utilizadas": true,
+    "sem_duplicatas_integrais": true,
+    "valores_positivos_finitos_duas_casas": true,
+    "datas_horas_validas": true,
+    "releitura_colunas_exatas": true,
+    "releitura_registros_iguais": true,
+    "reprodutibilidade": true,
+    "releitura_total_exato": true,
+    "releitura_campos_preenchidos": true,
+    "releitura_empresas_da_origem": true,
+    "releitura_categorias_da_origem": true,
+    "releitura_associacao_empresa_categoria": true,
+    "releitura_distribuicao_equilibrada": true,
+    "releitura_todas_empresas_utilizadas": true,
+    "releitura_sem_duplicatas_integrais": true,
+    "releitura_valores_positivos_finitos_duas_casas": true,
+    "releitura_datas_horas_validas": true
+  }
+}

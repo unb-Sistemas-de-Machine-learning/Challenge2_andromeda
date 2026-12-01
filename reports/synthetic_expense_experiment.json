@@ -1,0 +1,2688 @@
+{
+  "natureza": "Experimento em dados sintéticos, sem evidência de desempenho bancário real.",
+  "dataset": {
+    "dataset_path": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\data\\synthetic\\transacoes_bancarias_10000.csv",
+    "dataset_sha256": "c58e1a6bd112806013d17e4201e0536d55e760cc79f650aaff14e6c911172cad",
+    "source": {
+      "path": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\output\\extrato_500_empresas_rascunho.csv",
+      "rows": 500,
+      "unique_companies": 500,
+      "categories": [
+        "alimentação",
+        "gastos_fixos",
+        "lazer",
+        "saúde",
+        "transporte"
+      ],
+      "delimiter": ";",
+      "encoding": "utf-8-sig",
+      "sha256": "3fd590d51c308563c84b8138a94f570a1e8aae1ccc452c4f4431ad54f11c57b0",
+      "invalid_rows": 0,
+      "discarded_rows": 0
+    },
+    "rows": 10000,
+    "companies": 500,
+    "categories": {
+      "alimentação": 2000,
+      "gastos_fixos": 2000,
+      "lazer": 2000,
+      "saúde": 2000,
+      "transporte": 2000
+    },
+    "invalid_rows": 0,
+    "discarded_rows": 0,
+    "companies_with_label_word_removed": 5
+  },
+  "seed": 42,
+  "classes": [
+    "alimentação",
+    "gastos_fixos",
+    "lazer",
+    "saúde",
+    "transporte"
+  ],
+  "feature_policy": "principal: destinatario apenas; adicional: valor_brl, hora, dia da semana e mês",
+  "hyperparameters": {
+    "kinds": [
+      "word",
+      "char"
+    ],
+    "alphas": [
+      0.001,
+      0.1
+    ],
+    "optimizer_seed": 42,
+    "selection": "validation macro_f1, then accuracy; test not used"
+  },
+  "dependencies": {
+    "python": "3.11.7",
+    "numpy": "2.4.6",
+    "scikit_learn": null
+  },
+  "primary_model_sha256_before": {
+    "metadata.json": "701addf77a408813bfeddfd2310c19eb6c6475836d1d29460c182d7437f839d0",
+    "weights.npz": "aeca70bd39569657fec16801a5a7a34fde07b344dc250fe951df545632550a5b"
+  },
+  "primary_comparison": "O modelo principal foi treinado em descrições do Reino Unido, usa rótulos numéricos de outro mapeamento, não cobre Saúde e pode abster-se. Não existe comparação válida de cinco categorias nos mesmos conjuntos; as métricas históricas não são tratadas como melhoria ou piora deste experimento.",
+  "experiments": {
+    "known_companies": {
+      "seed": 42,
+      "sizes": {
+        "train": 7000,
+        "validation": 1500,
+        "test": 1500
+      },
+      "percentages": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "company_counts": {
+        "train": 500,
+        "validation": 500,
+        "test": 500
+      },
+      "category_counts": {
+        "train": {
+          "alimentação": 1400,
+          "gastos_fixos": 1400,
+          "lazer": 1400,
+          "saúde": 1400,
+          "transporte": 1400
+        },
+        "validation": {
+          "alimentação": 300,
+          "gastos_fixos": 300,
+          "lazer": 300,
+          "saúde": 300,
+          "transporte": 300
+        },
+        "test": {
+          "alimentação": 300,
+          "gastos_fixos": 300,
+          "lazer": 300,
+          "saúde": 300,
+          "transporte": 300
+        }
+      },
+      "selected_text_model": "tfidf_word_logistic_alpha_0.001",
+      "selection_metric": "validation macro_f1; accuracy and fixed order break ties",
+      "baseline": {
+        "model": "classe_majoritaria",
+        "features": [],
+        "majority_class": "alimentação",
+        "validation": {
+          "n": 1500,
+          "accuracy": 0.2,
+          "macro_precision": 0.04,
+          "macro_recall": 0.2,
+          "macro_f1": 0.06666666666666668,
+          "weighted_f1": 0.06666666666666668,
+          "per_class": {
+            "alimentação": {
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "support": 300
+            },
+            "gastos_fixos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "lazer": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "saúde": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "transporte": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            }
+          },
+          "confusion_matrix": [
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "class_order": [
+            "alimentação",
+            "gastos_fixos",
+            "lazer",
+            "saúde",
+            "transporte"
+          ],
+          "true_distribution": {
+            "alimentação": 300,
+            "gastos_fixos": 300,
+            "lazer": 300,
+            "saúde": 300,
+            "transporte": 300
+          },
+          "predicted_distribution": {
+            "alimentação": 1500
+          },
+          "zero_division": 0
+        },
+        "test": {
+          "n": 1500,
+          "accuracy": 0.2,
+          "macro_precision": 0.04,
+          "macro_recall": 0.2,
+          "macro_f1": 0.06666666666666668,
+          "weighted_f1": 0.06666666666666668,
+          "per_class": {
+            "alimentação": {
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "support": 300
+            },
+            "gastos_fixos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "lazer": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "saúde": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "transporte": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            }
+          },
+          "confusion_matrix": [
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "class_order": [
+            "alimentação",
+            "gastos_fixos",
+            "lazer",
+            "saúde",
+            "transporte"
+          ],
+          "true_distribution": {
+            "alimentação": 300,
+            "gastos_fixos": 300,
+            "lazer": 300,
+            "saúde": 300,
+            "transporte": 300
+          },
+          "predicted_distribution": {
+            "alimentação": 1500
+          },
+          "zero_division": 0
+        }
+      },
+      "models": [
+        {
+          "model": "tfidf_word_logistic_alpha_0.001",
+          "kind": "word",
+          "alpha": 0.001,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_word_logistic_alpha_0.1",
+          "kind": "word",
+          "alpha": 0.1,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_char_logistic_alpha_0.001",
+          "kind": "char",
+          "alpha": 0.001,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_char_logistic_alpha_0.1",
+          "kind": "char",
+          "alpha": 0.1,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_word_logistic_alpha_0.001_plus_amount_time",
+          "kind": "word",
+          "alpha": 0.001,
+          "features": [
+            "destinatario",
+            "valor_brl",
+            "hora",
+            "dia_semana",
+            "mes"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "additional_features_experiment": true,
+          "test": {
+            "n": 1500,
+            "accuracy": 1.0,
+            "macro_precision": 1.0,
+            "macro_recall": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                300,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                300,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                300,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                300
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "zero_division": 0
+          }
+        }
+      ],
+      "test_delta_vs_majority": {
+        "accuracy": 0.8,
+        "macro_f1": 0.9333333333333333,
+        "weighted_f1": 0.9333333333333333
+      },
+      "extra_features_validation_delta_macro_f1": 0.0,
+      "extra_features_test_delta_macro_f1": 0.0
+    },
+    "unseen_companies": {
+      "seed": 42,
+      "sizes": {
+        "train": 7000,
+        "validation": 1500,
+        "test": 1500
+      },
+      "percentages": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "company_counts": {
+        "train": 350,
+        "validation": 75,
+        "test": 75
+      },
+      "category_counts": {
+        "train": {
+          "alimentação": 1400,
+          "gastos_fixos": 1400,
+          "lazer": 1400,
+          "saúde": 1400,
+          "transporte": 1400
+        },
+        "validation": {
+          "alimentação": 300,
+          "gastos_fixos": 300,
+          "lazer": 300,
+          "saúde": 300,
+          "transporte": 300
+        },
+        "test": {
+          "alimentação": 300,
+          "gastos_fixos": 300,
+          "lazer": 300,
+          "saúde": 300,
+          "transporte": 300
+        }
+      },
+      "selected_text_model": "tfidf_char_logistic_alpha_0.001",
+      "selection_metric": "validation macro_f1; accuracy and fixed order break ties",
+      "baseline": {
+        "model": "classe_majoritaria",
+        "features": [],
+        "majority_class": "alimentação",
+        "validation": {
+          "n": 1500,
+          "accuracy": 0.2,
+          "macro_precision": 0.04,
+          "macro_recall": 0.2,
+          "macro_f1": 0.06666666666666668,
+          "weighted_f1": 0.06666666666666668,
+          "per_class": {
+            "alimentação": {
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "support": 300
+            },
+            "gastos_fixos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "lazer": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "saúde": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "transporte": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            }
+          },
+          "confusion_matrix": [
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "class_order": [
+            "alimentação",
+            "gastos_fixos",
+            "lazer",
+            "saúde",
+            "transporte"
+          ],
+          "true_distribution": {
+            "alimentação": 300,
+            "gastos_fixos": 300,
+            "lazer": 300,
+            "saúde": 300,
+            "transporte": 300
+          },
+          "predicted_distribution": {
+            "alimentação": 1500
+          },
+          "zero_division": 0
+        },
+        "test": {
+          "n": 1500,
+          "accuracy": 0.2,
+          "macro_precision": 0.04,
+          "macro_recall": 0.2,
+          "macro_f1": 0.06666666666666668,
+          "weighted_f1": 0.06666666666666668,
+          "per_class": {
+            "alimentação": {
+              "precision": 0.2,
+              "recall": 1.0,
+              "f1": 0.33333333333333337,
+              "support": 300
+            },
+            "gastos_fixos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "lazer": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "saúde": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            },
+            "transporte": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 300
+            }
+          },
+          "confusion_matrix": [
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              300,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "class_order": [
+            "alimentação",
+            "gastos_fixos",
+            "lazer",
+            "saúde",
+            "transporte"
+          ],
+          "true_distribution": {
+            "alimentação": 300,
+            "gastos_fixos": 300,
+            "lazer": 300,
+            "saúde": 300,
+            "transporte": 300
+          },
+          "predicted_distribution": {
+            "alimentação": 1500
+          },
+          "zero_division": 0
+        }
+      },
+      "models": [
+        {
+          "model": "tfidf_word_logistic_alpha_0.001",
+          "kind": "word",
+          "alpha": 0.001,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 0.5066666666666667,
+            "macro_precision": 0.6933333333333334,
+            "macro_recall": 0.5066666666666667,
+            "macro_f1": 0.5113100934153566,
+            "weighted_f1": 0.5113100934153566,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.6666666666666666,
+                "recall": 0.26666666666666666,
+                "f1": 0.3809523809523809,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.2857142857142857,
+                "recall": 0.8,
+                "f1": 0.4210526315789473,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.8,
+                "recall": 0.8,
+                "f1": 0.8000000000000002,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.7142857142857143,
+                "recall": 0.3333333333333333,
+                "f1": 0.4545454545454545,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                80,
+                0,
+                200,
+                0,
+                20
+              ],
+              [
+                0,
+                100,
+                180,
+                20,
+                0
+              ],
+              [
+                40,
+                0,
+                240,
+                0,
+                20
+              ],
+              [
+                0,
+                0,
+                60,
+                240,
+                0
+              ],
+              [
+                0,
+                0,
+                160,
+                40,
+                100
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 120,
+              "gastos_fixos": 100,
+              "lazer": 840,
+              "saúde": 300,
+              "transporte": 140
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 0.41333333333333333,
+            "macro_precision": 0.6509803921568628,
+            "macro_recall": 0.41333333333333333,
+            "macro_f1": 0.4153083631344501,
+            "weighted_f1": 0.4153083631344501,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 0.4666666666666667,
+                "f1": 0.6363636363636364,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.6666666666666666,
+                "recall": 0.13333333333333333,
+                "f1": 0.2222222222222222,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.2549019607843137,
+                "recall": 0.8666666666666667,
+                "f1": 0.3939393939393939,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.5,
+                "recall": 0.26666666666666666,
+                "f1": 0.3478260869565218,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.8333333333333334,
+                "recall": 0.3333333333333333,
+                "f1": 0.47619047619047616,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                140,
+                0,
+                140,
+                0,
+                20
+              ],
+              [
+                0,
+                40,
+                220,
+                40,
+                0
+              ],
+              [
+                0,
+                20,
+                260,
+                20,
+                0
+              ],
+              [
+                0,
+                0,
+                220,
+                80,
+                0
+              ],
+              [
+                0,
+                0,
+                180,
+                20,
+                100
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 140,
+              "gastos_fixos": 60,
+              "lazer": 1020,
+              "saúde": 160,
+              "transporte": 120
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_word_logistic_alpha_0.1",
+          "kind": "word",
+          "alpha": 0.1,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 0.4533333333333333,
+            "macro_precision": 0.5479365079365079,
+            "macro_recall": 0.4533333333333333,
+            "macro_f1": 0.41404142848361913,
+            "weighted_f1": 0.4140414284836192,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.5714285714285714,
+                "recall": 0.26666666666666666,
+                "f1": 0.36363636363636365,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.3111111111111111,
+                "recall": 0.9333333333333333,
+                "f1": 0.4666666666666667,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.5,
+                "recall": 0.06666666666666667,
+                "f1": 0.11764705882352941,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.7857142857142857,
+                "recall": 0.7333333333333333,
+                "f1": 0.7586206896551724,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.5714285714285714,
+                "recall": 0.26666666666666666,
+                "f1": 0.36363636363636365,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                80,
+                200,
+                0,
+                0,
+                20
+              ],
+              [
+                0,
+                280,
+                0,
+                20,
+                0
+              ],
+              [
+                40,
+                220,
+                20,
+                0,
+                20
+              ],
+              [
+                0,
+                60,
+                0,
+                220,
+                20
+              ],
+              [
+                20,
+                140,
+                20,
+                40,
+                80
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 140,
+              "gastos_fixos": 900,
+              "lazer": 40,
+              "saúde": 280,
+              "transporte": 140
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 0.41333333333333333,
+            "macro_precision": 0.6666666666666666,
+            "macro_recall": 0.41333333333333333,
+            "macro_f1": 0.4204235146890292,
+            "weighted_f1": 0.4204235146890292,
+            "per_class": {
+              "alimentação": {
+                "precision": 1.0,
+                "recall": 0.4666666666666667,
+                "f1": 0.6363636363636364,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.25,
+                "recall": 0.8666666666666667,
+                "f1": 0.3880597014925373,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.75,
+                "recall": 0.2,
+                "f1": 0.31578947368421056,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.5,
+                "recall": 0.2,
+                "f1": 0.28571428571428575,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.8333333333333334,
+                "recall": 0.3333333333333333,
+                "f1": 0.47619047619047616,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                140,
+                140,
+                0,
+                0,
+                20
+              ],
+              [
+                0,
+                260,
+                20,
+                20,
+                0
+              ],
+              [
+                0,
+                220,
+                60,
+                20,
+                0
+              ],
+              [
+                0,
+                240,
+                0,
+                60,
+                0
+              ],
+              [
+                0,
+                180,
+                0,
+                20,
+                100
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 140,
+              "gastos_fixos": 1040,
+              "lazer": 80,
+              "saúde": 120,
+              "transporte": 120
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_char_logistic_alpha_0.001",
+          "kind": "char",
+          "alpha": 0.001,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 0.56,
+            "macro_precision": 0.558974358974359,
+            "macro_recall": 0.56,
+            "macro_f1": 0.5547089947089947,
+            "weighted_f1": 0.5547089947089947,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.6666666666666666,
+                "recall": 0.5333333333333333,
+                "f1": 0.5925925925925926,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.5333333333333333,
+                "recall": 0.5333333333333333,
+                "f1": 0.5333333333333333,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.5333333333333333,
+                "recall": 0.5333333333333333,
+                "f1": 0.5333333333333333,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.6,
+                "recall": 0.8,
+                "f1": 0.6857142857142857,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.46153846153846156,
+                "recall": 0.4,
+                "f1": 0.42857142857142855,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                160,
+                40,
+                20,
+                20,
+                60
+              ],
+              [
+                0,
+                160,
+                60,
+                60,
+                20
+              ],
+              [
+                60,
+                40,
+                160,
+                0,
+                40
+              ],
+              [
+                0,
+                20,
+                20,
+                240,
+                20
+              ],
+              [
+                20,
+                40,
+                40,
+                80,
+                120
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 240,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 400,
+              "transporte": 260
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 0.49333333333333335,
+            "macro_precision": 0.5080392156862745,
+            "macro_recall": 0.49333333333333335,
+            "macro_f1": 0.4982183908045977,
+            "weighted_f1": 0.4982183908045977,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.4666666666666667,
+                "recall": 0.4666666666666667,
+                "f1": 0.4666666666666667,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.35294117647058826,
+                "recall": 0.4,
+                "f1": 0.37500000000000006,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.47058823529411764,
+                "recall": 0.5333333333333333,
+                "f1": 0.5,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.75,
+                "recall": 0.6,
+                "f1": 0.6666666666666665,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.5,
+                "recall": 0.4666666666666667,
+                "f1": 0.4827586206896552,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                140,
+                40,
+                40,
+                20,
+                60
+              ],
+              [
+                80,
+                120,
+                40,
+                20,
+                40
+              ],
+              [
+                40,
+                60,
+                160,
+                0,
+                40
+              ],
+              [
+                0,
+                80,
+                40,
+                180,
+                0
+              ],
+              [
+                40,
+                40,
+                60,
+                20,
+                140
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 340,
+              "lazer": 340,
+              "saúde": 240,
+              "transporte": 280
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_char_logistic_alpha_0.1",
+          "kind": "char",
+          "alpha": 0.1,
+          "features": [
+            "destinatario"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 0.52,
+            "macro_precision": 0.5191763791763792,
+            "macro_recall": 0.52,
+            "macro_f1": 0.514991674991675,
+            "weighted_f1": 0.514991674991675,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.5454545454545454,
+                "recall": 0.4,
+                "f1": 0.4615384615384615,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.5333333333333333,
+                "recall": 0.5333333333333333,
+                "f1": 0.5333333333333333,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.46153846153846156,
+                "recall": 0.4,
+                "f1": 0.42857142857142855,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.6666666666666666,
+                "recall": 0.8,
+                "f1": 0.7272727272727272,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.3888888888888889,
+                "recall": 0.4666666666666667,
+                "f1": 0.42424242424242425,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                120,
+                40,
+                20,
+                40,
+                80
+              ],
+              [
+                20,
+                160,
+                60,
+                20,
+                40
+              ],
+              [
+                40,
+                80,
+                120,
+                0,
+                60
+              ],
+              [
+                0,
+                0,
+                20,
+                240,
+                40
+              ],
+              [
+                40,
+                20,
+                40,
+                60,
+                140
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 220,
+              "gastos_fixos": 300,
+              "lazer": 260,
+              "saúde": 360,
+              "transporte": 360
+            },
+            "zero_division": 0
+          },
+          "test": {
+            "n": 1500,
+            "accuracy": 0.48,
+            "macro_precision": 0.514162286988374,
+            "macro_recall": 0.48,
+            "macro_f1": 0.4857678121889819,
+            "weighted_f1": 0.4857678121889819,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.6666666666666666,
+                "recall": 0.4,
+                "f1": 0.5,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.34782608695652173,
+                "recall": 0.5333333333333333,
+                "f1": 0.4210526315789474,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.5384615384615384,
+                "recall": 0.4666666666666667,
+                "f1": 0.5,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.6428571428571429,
+                "recall": 0.6,
+                "f1": 0.6206896551724138,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.375,
+                "recall": 0.4,
+                "f1": 0.38709677419354843,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                120,
+                20,
+                40,
+                20,
+                100
+              ],
+              [
+                40,
+                160,
+                40,
+                20,
+                40
+              ],
+              [
+                20,
+                80,
+                140,
+                20,
+                40
+              ],
+              [
+                0,
+                100,
+                0,
+                180,
+                20
+              ],
+              [
+                0,
+                100,
+                40,
+                40,
+                120
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 180,
+              "gastos_fixos": 460,
+              "lazer": 260,
+              "saúde": 280,
+              "transporte": 320
+            },
+            "zero_division": 0
+          }
+        },
+        {
+          "model": "tfidf_char_logistic_alpha_0.001_plus_amount_time",
+          "kind": "char",
+          "alpha": 0.001,
+          "features": [
+            "destinatario",
+            "valor_brl",
+            "hora",
+            "dia_semana",
+            "mes"
+          ],
+          "validation": {
+            "n": 1500,
+            "accuracy": 0.5706666666666667,
+            "macro_precision": 0.5693422005561701,
+            "macro_recall": 0.5706666666666667,
+            "macro_f1": 0.566828642162218,
+            "weighted_f1": 0.566828642162218,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.6320346320346321,
+                "recall": 0.4866666666666667,
+                "f1": 0.5499058380414313,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.5828025477707006,
+                "recall": 0.61,
+                "f1": 0.5960912052117263,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.5457627118644067,
+                "recall": 0.5366666666666666,
+                "f1": 0.5411764705882351,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.6694444444444444,
+                "recall": 0.8033333333333333,
+                "f1": 0.7303030303030302,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.4166666666666667,
+                "recall": 0.4166666666666667,
+                "f1": 0.4166666666666667,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                39,
+                25,
+                9,
+                81
+              ],
+              [
+                0,
+                183,
+                57,
+                40,
+                20
+              ],
+              [
+                60,
+                39,
+                161,
+                0,
+                40
+              ],
+              [
+                0,
+                20,
+                5,
+                241,
+                34
+              ],
+              [
+                25,
+                33,
+                47,
+                70,
+                125
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 231,
+              "gastos_fixos": 314,
+              "lazer": 295,
+              "saúde": 360,
+              "transporte": 300
+            },
+            "zero_division": 0
+          },
+          "additional_features_experiment": true,
+          "test": {
+            "n": 1500,
+            "accuracy": 0.5226666666666666,
+            "macro_precision": 0.5506103827863557,
+            "macro_recall": 0.5226666666666666,
+            "macro_f1": 0.5287170994137873,
+            "weighted_f1": 0.5287170994137873,
+            "per_class": {
+              "alimentação": {
+                "precision": 0.6061946902654868,
+                "recall": 0.45666666666666667,
+                "f1": 0.5209125475285171,
+                "support": 300
+              },
+              "gastos_fixos": {
+                "precision": 0.40963855421686746,
+                "recall": 0.5666666666666667,
+                "f1": 0.4755244755244755,
+                "support": 300
+              },
+              "lazer": {
+                "precision": 0.4514285714285714,
+                "recall": 0.5266666666666666,
+                "f1": 0.4861538461538461,
+                "support": 300
+              },
+              "saúde": {
+                "precision": 0.7982456140350878,
+                "recall": 0.6066666666666667,
+                "f1": 0.6893939393939394,
+                "support": 300
+              },
+              "transporte": {
+                "precision": 0.4875444839857651,
+                "recall": 0.45666666666666667,
+                "f1": 0.47160068846815834,
+                "support": 300
+              }
+            },
+            "confusion_matrix": [
+              [
+                137,
+                39,
+                54,
+                10,
+                60
+              ],
+              [
+                33,
+                170,
+                37,
+                16,
+                44
+              ],
+              [
+                37,
+                65,
+                158,
+                0,
+                40
+              ],
+              [
+                0,
+                94,
+                24,
+                182,
+                0
+              ],
+              [
+                19,
+                47,
+                77,
+                20,
+                137
+              ]
+            ],
+            "class_order": [
+              "alimentação",
+              "gastos_fixos",
+              "lazer",
+              "saúde",
+              "transporte"
+            ],
+            "true_distribution": {
+              "alimentação": 300,
+              "gastos_fixos": 300,
+              "lazer": 300,
+              "saúde": 300,
+              "transporte": 300
+            },
+            "predicted_distribution": {
+              "alimentação": 226,
+              "gastos_fixos": 415,
+              "lazer": 350,
+              "saúde": 228,
+              "transporte": 281
+            },
+            "zero_division": 0
+          }
+        }
+      ],
+      "test_delta_vs_majority": {
+        "accuracy": 0.29333333333333333,
+        "macro_f1": 0.43155172413793097,
+        "weighted_f1": 0.43155172413793097
+      },
+      "extra_features_validation_delta_macro_f1": 0.012119647453223248,
+      "extra_features_test_delta_macro_f1": 0.03049870860918963
+    }
+  },
+  "error_count": {
+    "unseen_companies": 760
+  },
+  "error_analysis": {
+    "known_companies": {
+      "error_transactions": 0,
+      "error_companies": 0,
+      "examples": []
+    },
+    "unseen_companies": {
+      "error_transactions": 760,
+      "error_companies": 38,
+      "examples": [
+        {
+          "experimento": "unseen_companies",
+          "destinatario": "Cedae",
+          "categoria_verdadeira": "gastos_fixos",
+          "categoria_prevista": "alimentação",
+          "pontuacao_nao_calibrada": 0.2307356595993042
+        },
+        {
+          "experimento": "unseen_companies",
+          "destinatario": "FGV",
+          "categoria_verdadeira": "gastos_fixos",
+          "categoria_prevista": "alimentação",
+          "pontuacao_nao_calibrada": 0.2446553260087967
+        },
+        {
+          "experimento": "unseen_companies",
+          "destinatario": "Desktop",
+          "categoria_verdadeira": "gastos_fixos",
+          "categoria_prevista": "lazer",
+          "pontuacao_nao_calibrada": 0.3577477037906647
+        },
+        {
+          "experimento": "unseen_companies",
+          "destinatario": "Dasa",
+          "categoria_verdadeira": "saúde",
+          "categoria_prevista": "gastos_fixos",
+          "pontuacao_nao_calibrada": 0.7578825354576111
+        },
+        {
+          "experimento": "unseen_companies",
+          "destinatario": "Smart Fit",
+          "categoria_verdadeira": "gastos_fixos",
+          "categoria_prevista": "transporte",
+          "pontuacao_nao_calibrada": 0.4957994818687439
+        }
+      ]
+    }
+  },
+  "primary_model_sha256_after": {
+    "metadata.json": "701addf77a408813bfeddfd2310c19eb6c6475836d1d29460c182d7437f839d0",
+    "weights.npz": "aeca70bd39569657fec16801a5a7a34fde07b344dc250fe951df545632550a5b"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "descricao",
+  "transaction_id": "id_lancamento",
+  "date": "data",
+  "amount": "valor",
+  "source_category": "categoria_banco"
+}
