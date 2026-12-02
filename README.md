@@ -62,6 +62,25 @@ não contém scikit-learn; este experimento reutiliza as implementações NumPy
 do projeto. O dataset e seus rótulos são sintéticos e não demonstram desempenho
 em extratos bancários reais.
 
+### Etapa 2: empresas desconhecidas
+
+`scripts/improve_unseen_generalization.py` executa cinco divisões estratificadas
+por destinatário. Seleciona uma representação de texto pela validação agrupada
+e compara duas variantes finais nas mesmas partições: A usa somente
+`destinatario`; B acrescenta `valor_brl` padronizado com parâmetros do treino.
+Nenhuma data ou hora é lida para os registros de modelagem. Os modelos ficam em
+`models/unseen_generalization_stage2/seed_*/A/` e `/B/`; os resultados ficam em
+`reports/unseen_generalization_experiment.md`,
+`reports/unseen_generalization_results.json` e CSVs de métricas e erros.
+
+```powershell
+python scripts/improve_unseen_generalization.py
+python -m unittest tests.test_unseen_generalization_stage2 -v
+```
+
+Os resultados são exploratórios porque o catálogo fixa uma categoria por
+empresa e os valores foram gerados artificialmente a partir dessas categorias.
+
 ## Primeiro classificador funcional de despesas
 
 O projeto inclui um baseline treinado com o `Bank Transactions Dataset.zip` local. A [auditoria](reports/dataset_audit.md) descreve origem, licença, categorias e exclusões. O [relatório do modelo](reports/model_report.md) apresenta o teste com estabelecimentos desconhecidos. Métricas completas estão em `reports/results.json` e a seleção das configurações em `reports/results.csv`. Os resultados anteriores do ZIP sintético foram preservados em `reports/results_synthetic_benchmark.json` e `.csv`, junto com [seu relatório](reports/report.md).

@@ -1,0 +1,161 @@
+seed,destinatario,categoria_verdadeira,transacoes,erros_A,erros_B,predicao_A_mais_comum,predicao_B_mais_comum,melhoras_B,pioras_B
+101,99,transporte,20,20,20,lazer,lazer,0,0
+101,AquaRio,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+101,Bio Ritmo,gastos_fixos,20,20,18,lazer,lazer,2,0
+101,Bodytech,gastos_fixos,20,20,20,lazer,lazer,0,0
+101,Celesc,gastos_fixos,20,0,1,gastos_fixos,gastos_fixos,0,1
+101,ClickBus,transporte,20,20,20,alimentação,alimentação,0,0
+101,Deezer,lazer,20,20,20,alimentação,alimentação,0,0
+101,Gontijo,transporte,20,20,20,saúde,saúde,0,0
+101,Hokben,alimentação,20,20,20,lazer,lazer,0,0
+101,Lavoisier,saúde,20,20,20,gastos_fixos,lazer,0,0
+101,MASP,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+101,Mackenzie,gastos_fixos,20,20,20,alimentação,alimentação,0,0
+101,Metrô de São Paulo,transporte,20,20,20,gastos_fixos,gastos_fixos,0,0
+101,MetrôRio,transporte,20,0,2,transporte,transporte,0,2
+101,Oakberry,alimentação,20,20,20,transporte,transporte,0,0
+101,Ofner,alimentação,20,20,20,gastos_fixos,gastos_fixos,0,0
+101,Panobianco,gastos_fixos,20,20,20,saúde,saúde,0,0
+101,Panvel,saúde,20,20,18,gastos_fixos,gastos_fixos,2,0
+101,Pecorino,alimentação,20,20,20,transporte,transporte,0,0
+101,Roblox,lazer,20,20,20,transporte,transporte,0,0
+101,Subway,alimentação,20,20,20,lazer,lazer,0,0
+101,Taggy,transporte,20,20,20,gastos_fixos,alimentação,0,0
+101,Temakeria e Cia,alimentação,20,20,20,transporte,transporte,0,0
+101,Thermas dos Laranjais,lazer,20,20,20,transporte,transporte,0,0
+101,TotalPass,gastos_fixos,20,20,20,lazer,lazer,0,0
+101,Turbi,transporte,20,20,20,lazer,lazer,0,0
+101,Vero Internet,gastos_fixos,20,20,17,lazer,lazer,3,0
+101,Viação Santa Cruz,transporte,20,0,3,transporte,transporte,0,3
+101,Zona Azul Digital,transporte,20,20,20,lazer,lazer,0,0
+211,1001,transporte,20,20,20,alimentação,alimentação,0,0
+211,Academia Gaviões,gastos_fixos,20,0,1,gastos_fixos,gastos_fixos,0,1
+211,Agaxtur,lazer,20,20,20,transporte,transporte,0,0
+211,American Airlines,transporte,20,0,1,transporte,transporte,0,1
+211,Amil,saúde,20,0,2,saúde,saúde,0,2
+211,Angeloni,alimentação,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Anhanguera,gastos_fixos,20,20,19,transporte,transporte,1,0
+211,BlaBlaCar,transporte,20,20,20,lazer,lazer,0,0
+211,CDPI,saúde,20,0,2,saúde,saúde,0,2
+211,Claro tv+,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Copel,gastos_fixos,20,20,18,alimentação,alimentação,2,0
+211,Disney+,lazer,20,0,2,lazer,lazer,0,2
+211,Divino Fogão,alimentação,20,20,20,lazer,lazer,0,0
+211,EDP Espírito Santo,gastos_fixos,20,0,1,gastos_fixos,gastos_fixos,0,1
+211,Europcar,transporte,20,20,12,saúde,saúde,8,0
+211,FGV,gastos_fixos,20,20,10,alimentação,gastos_fixos,10,0
+211,Ingresso.com,lazer,20,20,5,transporte,lazer,15,0
+211,Labchecap,saúde,20,20,19,alimentação,alimentação,1,0
+211,Localiza,transporte,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Lufthansa,transporte,20,20,20,alimentação,alimentação,0,0
+211,Manipulaê,saúde,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Oi,gastos_fixos,20,20,6,transporte,gastos_fixos,14,0
+211,Pizza Hut,alimentação,20,0,2,alimentação,alimentação,0,2
+211,Pretti,saúde,20,20,20,transporte,transporte,0,0
+211,Prezunic,alimentação,20,20,20,transporte,transporte,0,0
+211,Pullman,lazer,20,20,20,transporte,transporte,0,0
+211,Quero Passagem,transporte,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Smart Fit,gastos_fixos,20,0,4,gastos_fixos,gastos_fixos,0,4
+211,Sodiê Doces,alimentação,20,20,20,saúde,saúde,0,0
+211,Starbucks,alimentação,20,20,16,transporte,transporte,4,0
+211,Super Nosso,alimentação,20,20,20,transporte,transporte,0,0
+211,Sérgio Franco,saúde,20,20,20,transporte,transporte,0,0
+211,Tidal,lazer,20,20,20,transporte,transporte,0,0
+211,Total Acesso,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Twitch,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+211,Unopar,gastos_fixos,20,20,20,lazer,lazer,0,0
+211,Venancio,saúde,20,20,20,alimentação,alimentação,0,0
+211,Zona Azul Digital,transporte,20,20,20,lazer,lazer,0,0
+211,iFood,alimentação,20,20,20,lazer,lazer,0,0
+307,Angeloni,alimentação,20,20,20,gastos_fixos,gastos_fixos,0,0
+307,BioParque do Rio,lazer,20,20,9,gastos_fixos,lazer,11,0
+307,Brasil Sul,transporte,20,20,20,alimentação,alimentação,0,0
+307,CDPI,saúde,20,20,20,gastos_fixos,gastos_fixos,0,0
+307,Chiquinho Sorvetes,alimentação,20,20,20,lazer,lazer,0,0
+307,Cruzeiro do Sul Virtual,gastos_fixos,20,20,20,transporte,transporte,0,0
+307,Delboni Auriemo,saúde,20,20,20,lazer,lazer,0,0
+307,FGV,gastos_fixos,20,20,12,alimentação,alimentação,8,0
+307,Fasano,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+307,Foco Aluguel de Carros,transporte,20,20,20,alimentação,alimentação,0,0
+307,Griletto,alimentação,20,20,20,lazer,lazer,0,0
+307,Hertz,transporte,20,20,20,lazer,lazer,0,0
+307,Ingresso.com,lazer,20,20,20,transporte,transporte,0,0
+307,Lindt,alimentação,20,20,20,transporte,transporte,0,0
+307,Lufthansa,transporte,20,20,20,gastos_fixos,gastos_fixos,0,0
+307,Movida,transporte,20,20,20,lazer,lazer,0,0
+307,Museu do Amanhã,lazer,20,20,20,alimentação,alimentação,0,0
+307,Netflix,lazer,20,0,5,lazer,lazer,0,5
+307,Nintendo eShop,lazer,20,20,20,alimentação,alimentação,0,0
+307,Oggi Sorvetes,alimentação,20,20,20,gastos_fixos,transporte,0,0
+307,Outback Steakhouse,alimentação,20,20,20,lazer,lazer,0,0
+307,PareBem,transporte,20,20,20,alimentação,alimentação,0,0
+307,Prevent Senior,saúde,20,0,4,saúde,saúde,0,4
+307,RioCard Mais,transporte,20,20,20,saúde,saúde,0,0
+307,Spoleto,alimentação,20,20,20,lazer,lazer,0,0
+307,Vivo,gastos_fixos,20,20,20,lazer,lazer,0,0
+307,Águia Branca,transporte,20,20,20,saúde,saúde,0,0
+401,Air France,transporte,20,0,8,transporte,transporte,0,8
+401,Brasil Cacau,alimentação,20,20,20,transporte,transporte,0,0
+401,CNA Idiomas,gastos_fixos,20,20,19,lazer,lazer,1,0
+401,CPFL Santa Cruz,gastos_fixos,20,0,1,gastos_fixos,gastos_fixos,0,1
+401,Casa Bauducco,alimentação,20,20,19,gastos_fixos,gastos_fixos,1,0
+401,ClickBus,transporte,20,20,20,alimentação,alimentação,0,0
+401,Competition,gastos_fixos,20,0,3,gastos_fixos,gastos_fixos,0,3
+401,EcoRodovias,transporte,20,0,1,transporte,transporte,0,1
+401,Enterprise,transporte,20,0,2,transporte,transporte,0,2
+401,Fasano,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+401,Grand Hyatt,lazer,20,0,8,lazer,lazer,0,8
+401,Guanabara,alimentação,20,20,20,transporte,transporte,0,0
+401,Hopi Hari,lazer,20,20,20,alimentação,alimentação,0,0
+401,Kinoplex,lazer,20,0,2,lazer,lazer,0,2
+401,Lavoisier,saúde,20,20,20,lazer,lazer,0,0
+401,Madero,alimentação,20,20,18,saúde,saúde,2,0
+401,McDonald's,alimentação,20,20,11,saúde,saúde,9,0
+401,Museu do Amanhã,lazer,20,20,20,alimentação,alimentação,0,0
+401,Naturgy,gastos_fixos,20,20,20,transporte,transporte,0,0
+401,NotreDame Intermédica,saúde,20,0,5,saúde,saúde,0,5
+401,Panvel,saúde,20,20,20,gastos_fixos,gastos_fixos,0,0
+401,Porto Saúde,saúde,20,20,19,transporte,transporte,1,0
+401,Prevent Senior,saúde,20,20,12,gastos_fixos,gastos_fixos,8,0
+401,Prime Video,lazer,20,20,20,saúde,saúde,0,0
+401,Qualidoc,saúde,20,20,20,transporte,transporte,0,0
+401,Sem Parar,transporte,20,0,11,transporte,transporte,0,11
+401,Skeelo,lazer,20,0,2,lazer,lazer,0,2
+401,Starbucks,alimentação,20,20,20,transporte,transporte,0,0
+401,TIM,gastos_fixos,20,20,20,saúde,saúde,0,0
+401,Temakeria e Cia,alimentação,20,20,20,lazer,lazer,0,0
+401,Ticketmaster Brasil,lazer,20,20,20,transporte,transporte,0,0
+401,Unicesumar,gastos_fixos,20,20,12,alimentação,alimentação,8,0
+401,Wellhub,gastos_fixos,20,20,20,lazer,lazer,0,0
+401,Águas do Rio,gastos_fixos,20,20,20,lazer,lazer,0,0
+503,Amazon Music,lazer,20,0,1,lazer,lazer,0,1
+503,Angeloni,alimentação,20,20,20,gastos_fixos,gastos_fixos,0,0
+503,Applebee's,alimentação,20,20,14,lazer,lazer,6,0
+503,Bio Ritmo,gastos_fixos,20,20,20,lazer,lazer,0,0
+503,Brasil Cacau,alimentação,20,20,20,transporte,transporte,0,0
+503,Bronstein,saúde,20,0,9,saúde,saúde,0,9
+503,Cacau Show,alimentação,20,20,20,lazer,lazer,0,0
+503,Cedae,gastos_fixos,20,0,5,gastos_fixos,gastos_fixos,0,5
+503,ConectCar,transporte,20,20,20,alimentação,alimentação,0,0
+503,Enterprise,transporte,20,20,20,gastos_fixos,lazer,0,0
+503,Estapar,transporte,20,20,20,alimentação,alimentação,0,0
+503,Eventim,lazer,20,20,20,saúde,saúde,0,0
+503,FGV,gastos_fixos,20,20,10,lazer,gastos_fixos,10,0
+503,Guanabara,alimentação,20,20,20,transporte,transporte,0,0
+503,Hermes Pardini,saúde,20,20,20,alimentação,alimentação,0,0
+503,Kindle Unlimited,lazer,20,0,1,lazer,lazer,0,1
+503,Kopenhagen,alimentação,20,20,20,transporte,transporte,0,0
+503,Metrô de São Paulo,transporte,20,20,20,gastos_fixos,gastos_fixos,0,0
+503,MetrôRio,transporte,20,20,20,lazer,lazer,0,0
+503,Nio,gastos_fixos,20,20,20,saúde,saúde,0,0
+503,OdontoCompany,saúde,20,0,7,saúde,saúde,0,7
+503,Ouro e Prata,transporte,20,20,20,saúde,lazer,0,0
+503,Pretti,saúde,20,20,20,alimentação,alimentação,0,0
+503,Princesa dos Campos,transporte,20,20,20,alimentação,alimentação,0,0
+503,RGE,gastos_fixos,20,20,11,alimentação,alimentação,9,0
+503,Skeelo,lazer,20,20,20,gastos_fixos,gastos_fixos,0,0
+503,St. Marche,alimentação,20,20,20,transporte,transporte,0,0
+503,Storytel,lazer,20,20,17,gastos_fixos,gastos_fixos,3,0
+503,Thermas dos Laranjais,lazer,20,20,20,transporte,transporte,0,0
+503,Unidas,transporte,20,20,20,saúde,saúde,0,0
+503,YouTube Premium,lazer,20,20,20,transporte,transporte,0,0
