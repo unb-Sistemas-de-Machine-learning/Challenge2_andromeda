@@ -1,12 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 import ApiStatus from "@/components/ApiStatus";
 import {
   loginUser,
   registerUser,
   getCurrentUser,
+  logoutUser,
   UserResponse,
 } from "@/lib/api";
 
@@ -19,15 +20,40 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [consentTraining, setConsentTraining] = useState(false);
 
-  const [session, setSession] = useState<{
-    token: string;
-    user: UserResponse;
-  } | null>(null);
+  const [session, setSession] = useState<UserResponse | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // Verifica se existe uma sessão válida ao abrir a aplicação.
+  useEffect(() => {
+    let cancelled = false;
+
+    getCurrentUser()
+      .then((user) => {
+        if (!cancelled) {
+          setSession(user);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSession(null);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setCheckingSession(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Cadastro e login.
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -45,21 +71,20 @@ export default function Home() {
 
         setEmail(user.email);
         setPassword("");
+        setConsentTraining(false);
         setMode("login");
+
         setSuccess("Cadastro realizado! Faça login para continuar.");
       } else {
-        const response = await loginUser({
+        await loginUser({
           email,
           password,
         });
 
-        const user = await getCurrentUser(response.access_token);
+        // Confirma a sessão utilizando o cookie recebido no login.
+        const user = await getCurrentUser();
 
-        setSession({
-          token: response.access_token,
-          user,
-        });
-
+        setSession(user);
         setPassword("");
       }
     } catch (err) {
@@ -73,13 +98,53 @@ export default function Home() {
     }
   }
 
-  function handleLogout() {
-    setSession(null);
-    setPassword("");
-    setSuccess("Você saiu da sua conta.");
+  // Logout.
+  async function handleLogout() {
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
+    try {
+      await logoutUser();
+
+      setSession(null);
+      setPassword("");
+      setSuccess("Você saiu da sua conta.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Não foi possível encerrar a sessão."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
-  // Área autenticada
+  // Verificação inicial da sessão.
+  if (checkingSession) {
+    return (
+      <main className="app-shell">
+        <section className="auth-card">
+          <div className="brand">
+            <h1>FinApp</h1>
+            <p>Gestão e análise financeira pessoal.</p>
+          </div>
+
+          <div className="auth-heading">
+            <h2>Verificando sessão</h2>
+            <p>Aguarde enquanto verificamos sua autenticação.</p>
+          </div>
+
+          <div className="api-status">
+            <ApiStatus />
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  // Área autenticada.
   if (session) {
     return (
       <main className="app-shell">
@@ -92,24 +157,33 @@ export default function Home() {
 
           <div className="user-info">
             <span>Usuário autenticado</span>
-            <strong>{session.user.email}</strong>
+            <strong>{session.email}</strong>
           </div>
 
-          <ApiStatus />
+          {error && (
+            <p className="message error-message" role="alert">
+              {error}
+            </p>
+          )}
+
+          <div className="api-status">
+            <ApiStatus />
+          </div>
 
           <button
             type="button"
             className="secondary-button"
             onClick={handleLogout}
+            disabled={loading}
           >
-            Sair da conta
+            {loading ? "Saindo..." : "Sair da conta"}
           </button>
         </section>
       </main>
     );
   }
 
-  // Tela de login e cadastro
+  // Tela de login e cadastro.
   return (
     <main className="app-shell">
       <section className="auth-card">

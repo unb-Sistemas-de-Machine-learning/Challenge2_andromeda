@@ -22,11 +22,6 @@ export interface UserResponse {
   created_at: string;
 }
 
-export interface TokenResponse {
-  access_token: string;
-  token_type: string;
-}
-
 export interface HealthResponse {
   status: string;
 }
@@ -34,6 +29,10 @@ export interface HealthResponse {
 // Tratamento padronizado das respostas HTTP
 
 async function handleResponse<T>(response: Response): Promise<T> {
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
@@ -80,30 +79,38 @@ export async function registerUser(
 
 export async function loginUser(
   payload: LoginRequest
-): Promise<TokenResponse> {
+): Promise<UserResponse> {
   const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
     body: JSON.stringify(payload),
   });
 
-  return handleResponse<TokenResponse>(response);
+  return handleResponse<UserResponse>(response);
 }
 
 // Consultar usuário autenticado
 
-export async function getCurrentUser(
-  token: string
-): Promise<UserResponse> {
+export async function getCurrentUser(): Promise<UserResponse> {
   const response = await fetch(`${API_BASE_URL}/auth/me`, {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    credentials: "include",
     cache: "no-store",
   });
 
   return handleResponse<UserResponse>(response);
+}
+
+// Encerrar sessão
+
+export async function logoutUser(): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+    method: "POST",
+    credentials: "include",
+  });
+
+  return handleResponse<void>(response);
 }

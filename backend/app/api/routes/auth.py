@@ -1,6 +1,7 @@
+import os
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_db, get_current_user
@@ -9,7 +10,6 @@ from app.schemas.auth import (
     RegisterRequest,
     LoginRequest,
     UserResponse,
-    TokenResponse,
 )
 from app.services.auth import (
     register_user,
@@ -23,6 +23,13 @@ from app.services.auth import (
 router = APIRouter(
     prefix="/auth",
     tags=["Authentication"],
+)
+
+ACCESS_TOKEN_COOKIE = "finapp_access_token"
+ACCESS_TOKEN_EXPIRE_SECONDS = 30 * 60
+
+COOKIE_SECURE = (
+    os.getenv("COOKIE_SECURE", "false").lower() == "true"
 )
 
 
@@ -56,10 +63,11 @@ def register(
 # Login
 @router.post(
     "/login",
-    response_model=TokenResponse,
+    response_model=UserResponse,
 )
 def login(
     payload: LoginRequest,
+    response: Response,
     db: Annotated[Session, Depends(get_db)],
 ):
     try:
@@ -69,9 +77,17 @@ def login(
             password=payload.password,
         )
 
-        return TokenResponse(
-            access_token=access_token,
+        response.set_cookie(
+            key=ACCESS_TOKEN_COOKIE,
+            value=access_token,
+            max_age=ACCESS_TOKEN_EXPIRE_SECONDS,
+            httponly=True,
+            secure=COOKIE_SECURE,
+            samesite="lax",
+            path="/",
         )
+
+        return user
 
     except InvalidCredentials:
         raise HTTPException(
@@ -85,6 +101,18 @@ def login(
             status_code=status.HTTP_423_LOCKED,
             detail="Account temporarily locked. Try again later.",
         )
+
+
+# Logout
+@router.post(
+    "/logout",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def logout(response: Response):
+    response.delete_cookie(
+        key=ACCESS_TOKEN_COOKIE,
+        path="/",
+    )
 
 
 # Usuário autenticado
