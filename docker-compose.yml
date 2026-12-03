@@ -25,7 +25,29 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  migrator:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
 
+    volumes:
+      - ./backend:/app
+
+    command: alembic
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      MIGRATION_DB_USER: ${POSTGRES_USER}
+      MIGRATION_DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    profiles:
+      - migrations
   # Frontend - Next.js
   frontend:
     build:
