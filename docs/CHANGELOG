@@ -1,0 +1,32 @@
+# Changelog
+
+As alterações relevantes do projeto são registradas neste arquivo.
+
+## 1. Othavio — 2026-12-03
+
+### Adicionado
+
+- Docker Compose modularizado em infraestrutura, backend e frontend, com orquestração pelo `Makefile`.
+- Imagem de desenvolvimento do Apache Airflow 2.10.5 com `LocalExecutor`, Scheduler, Webserver e inicialização idempotente do banco/usuário administrativo.
+- Imagem do MLflow 2.20.3 com PostgreSQL como backend de metadados e SILO como armazenamento S3 de artefatos.
+- Serviço SILO S3-compatível e inicializador idempotente dos buckets `bronze`, `quarantine`, `datasets` e `mlflow`.
+- Diretórios base para DAGs, plugins, código compartilhado, treinamento e avaliação de modelos.
+- DAG `00_smoke_test` para validar PostgreSQL/permissões, buckets S3 e Tracking/artefatos do MLflow.
+- Helpers de armazenamento S3 no backend para upload, leitura, verificação e exclusão de objetos.
+- Alvos do Makefile para build, inicialização, parada, logs, status, validação do Compose, acesso ao PostgreSQL, migrações e geração de chaves.
+- Variáveis de ambiente de exemplo para Airflow e armazenamento S3.
+
+### Validado
+
+- PostgreSQL 16 com databases `finapp`, `airflow` e `mlflow`.
+- Permissões de `backend_app` e `pipeline` nos schemas da aplicação, incluindo restrições sobre `gold` e `ops.users`.
+- Comunicação do backend com SILO usando boto3.
+- Inicialização e healthcheck do MLflow.
+- Inicialização do banco e Scheduler do Airflow com `LocalExecutor`.
+- Duas execuções bem-sucedidas da DAG `00_smoke_test`, incluindo upload e download de artefato do MLflow.
+
+### Observações
+
+- O serviço Compose chamado `minio` utiliza a imagem SILO (`pgsty/silo`); não é o servidor MinIO original.
+- O endpoint HTTP de importação de extratos e os pipelines de processamento/treinamento ainda não fazem parte desta etapa.
+- A configuração é voltada a desenvolvimento local; não constitui implantação de produção.
