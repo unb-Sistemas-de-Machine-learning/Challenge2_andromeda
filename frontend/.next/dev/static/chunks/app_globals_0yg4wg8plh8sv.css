@@ -1,0 +1,42 @@
+/* [project]/app/globals.css [app-client] (css) */
+:root {
+  --background: #f8fafc;
+  --foreground: #172033;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --surface: #fff;
+  --border: #e2e8f0;
+  --text-secondary: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*# sourceMappingURL=app_globals_0yg4wg8plh8sv.css.map*/

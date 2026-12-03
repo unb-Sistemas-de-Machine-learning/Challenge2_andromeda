@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///app/app/globals.css"],"sourcesContent":["/* Variáveis globais de identidade visual */\r\n:root {\r\n  --background: #f8fafc;\r\n  --foreground: #172033;\r\n\r\n  --primary: #2563eb;\r\n  --primary-hover: #1d4ed8;\r\n\r\n  --surface: #ffffff;\r\n  --border: #e2e8f0;\r\n\r\n  --text-secondary: #64748b;\r\n}\r\n\r\n/* Reset básico */\r\n* {\r\n  box-sizing: border-box;\r\n  margin: 0;\r\n  padding: 0;\r\n}\r\n\r\n/* Estilos gerais */\r\nhtml,\r\nbody {\r\n  min-height: 100%;\r\n}\r\n\r\nbody {\r\n  background-color: var(--background);\r\n  color: var(--foreground);\r\n\r\n  font-family: Arial, Helvetica, sans-serif;\r\n  line-height: 1.5;\r\n}\r\n\r\n/* Elementos interativos */\r\nbutton,\r\ninput,\r\nselect,\r\ntextarea {\r\n  font: inherit;\r\n}\r\n\r\nbutton {\r\n  cursor: pointer;\r\n}\r\n\r\na {\r\n  color: inherit;\r\n  text-decoration: none;\r\n}"],"names":[],"mappings":"AACA;;;;;;;;;;AAcA;;;;;;AAOA;;;;AAKA;;;;;;;AASA;;;;AAOA;;;;AAIA"}}]
+}
