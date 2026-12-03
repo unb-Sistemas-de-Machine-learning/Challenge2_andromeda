@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Importar extrato · Andrômeda</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand">ANDRÔMEDA <span>FINANÇAS</span></span
+        ><span class="badge">Importação de extratos</span>
+      </header>
+      <section class="intro">
+        <p class="eyebrow">SEUS LANÇAMENTOS, ORGANIZADOS</p>
+        <h1>Do PDF para suas transações.</h1>
+        <p>
+          Envie um extrato ou uma fatura, confira os lançamentos e salve no
+          banco de dados.
+        </p>
+      </section>
+      <ol class="steps">
+        <li>1 <span>Enviar PDF</span></li>
+        <li>2 <span>Revisar lançamentos</span></li>
+        <li>3 <span>Salvar</span></li>
+      </ol>
+      <section class="card">
+        <h2>Selecione seu documento</h2>
+        <p>
+          O PDF precisa ter texto selecionável. Fotos e documentos escaneados
+          ainda não são aceitos.
+        </p>
+        <form id="upload-form">
+          <label class="file-zone" for="arquivo"
+            ><strong>Escolher extrato em PDF</strong
+            ><span>Data, descrição ou destinatário e valor</span
+            ><input
+              id="arquivo"
+              name="arquivo"
+              type="file"
+              accept="application/pdf,.pdf"
+              required
+          /></label>
+          <div class="form-bottom">
+            <div>
+              <label for="ano"
+                >Ano das datas incompletas
+                <span class="muted">(opcional)</span></label
+              ><input
+                id="ano"
+                type="number"
+                min="1900"
+                max="2100"
+                placeholder="Ex.: 2026"
+              /><small>Preencha se o extrato mostrar apenas dia e mês.</small>
+            </div>
+            <button type="submit" id="extract">
+              Extrair transações <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="review" class="card" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">ANTES DE SALVAR</p>
+            <h2>Revise os lançamentos</h2>
+          </div>
+          <span id="count" class="badge"></span>
+        </div>
+        <div class="notice">
+          <strong>Compare com o PDF original</strong>
+          <ul id="warnings"></ul>
+          <p>
+            Valores negativos são mantidos. Sufixo D vira negativo; C, positivo.
+            Ajuste aqui qualquer leitura incorreta.
+          </p>
+        </div>
+        <form id="save-form">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Destinatário / descrição</th>
+                  <th scope="col">Valor (R$)</th>
+                  <th scope="col"><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <button id="add-row" type="button" class="secondary">
+            + Adicionar lançamento
+          </button>
+          <label class="confirmation"
+            ><input id="confirmed" type="checkbox" required /> Conferi todas as
+            páginas e revisei os lançamentos, inclusive os avisos.</label
+          >
+          <button id="save" type="submit">Salvar transações</button>
+        </form>
+      </section>
+      <section id="success" class="card success" hidden>
+        <h2>Transações salvas</h2>
+        <p id="saved-summary"></p>
+        <a id="saved-link" href="#">Consultar registros salvos</a>
+      </section>
+      <footer>
+        O PDF não é arquivado pela aplicação. Apenas os lançamentos revisados e
+        a identificação da importação são salvos.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+const $ = (id) => document.getElementById(id);
+let preview = null;
+let busy = false;
+
+function status(message, error = false) {
+  $("status").textContent = message;
+  $("status").className = error ? "error" : "";
+}
+
+async function responseData(response) {
+  const body = await response.json();
+  if (!response.ok) {
+    const detail = Array.isArray(body.detail)
+      ? body.detail.map((e) => `${e.campo}: ${e.mensagem}`).join("; ")
+      : body.detail;
+    throw new Error(detail || "Não foi possível concluir a operação.");
+  }
+  return body;
+}
+
+function changed() {
+  $("confirmed").checked = false;
+  $("count").textContent = `${$("rows").children.length} lançamentos`;
+  $("save").disabled = busy || $("rows").children.length === 0;
+}
+
+function addRow(item = { data: "", destinatario: "", valor: "" }) {
+  const tr = document.createElement("tr");
+  for (const [name, type, label] of [
+    ["data", "date", "Data"],
+    ["destinatario", "text", "Destinatário"],
+    ["valor", "text", "Valor"],
+  ]) {
+    const td = document.createElement("td");
+    const input = document.createElement("input");
+    input.type = type;
+    input.dataset.field = name;
+    input.setAttribute("aria-label", label);
+    input.required = true;
+    input.value = name === "valor" ? item[name].replace(".", ",") : item[name];
+    if (name === "destinatario") input.maxLength = 255;
+    if (name === "data") {
+      input.min = "1900-01-01";
+      input.max = "2100-12-31";
+    }
+    if (name === "valor") {
+      input.inputMode = "decimal";
+      input.pattern = "[+-]?[0-9]+([,.][0-9]{1,2})?";
+      input.title = "Sem separador de milhar. Ex.: 1234,56 ou -20,00";
+    }
+    input.addEventListener("input", changed);
+    td.append(input);
+    tr.append(td);
+  }
+  const td = document.createElement("td");
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remover";
+  remove.addEventListener("click", () => {
+    tr.remove();
+    changed();
+  });
+  td.append(remove);
+  tr.append(td);
+  $("rows").append(tr);
+  changed();
+}
+
+function lock(value) {
+  busy = value;
+  for (const element of document.querySelectorAll("button, input"))
+    element.disabled = value;
+  if (!value) $("save").disabled = $("rows").children.length === 0;
+}
+
+$("arquivo").addEventListener("change", () => {
+  preview = null;
+  $("review").hidden = true;
+  $("success").hidden = true;
+  status("");
+});
+
+$("upload-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const form = new FormData();
+  form.append("arquivo", $("arquivo").files[0]);
+  if ($("ano").value) form.append("ano_referencia", $("ano").value);
+  preview = null;
+  $("review").hidden = true;
+  $("success").hidden = true;
+  lock(true);
+  status("Lendo o PDF…");
+  try {
+    preview = await responseData(
+      await fetch("/api/extratos/preview", { method: "POST", body: form }),
+    );
+    $("rows").replaceChildren();
+    preview.transacoes.forEach(addRow);
+    $("warnings").replaceChildren();
+    for (const message of preview.avisos) {
+      const li = document.createElement("li");
+      li.textContent = message;
+      $("warnings").append(li);
+    }
+    $("review").hidden = false;
+    status(
+      `${preview.paginas} página(s) lida(s). Revise os lançamentos antes de salvar.`,
+    );
+    $("review").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    status(error.message || "Falha ao enviar o PDF.", true);
+  } finally {
+    lock(false);
+  }
+});
+
+$("add-row").addEventListener("click", () => addRow());
+$("save-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!preview || busy || !$("confirmed").checked) return;
+  const transactions = [...$("rows").children].map((tr) =>
+    Object.fromEntries(
+      [...tr.querySelectorAll("input")].map((input) => [
+        input.dataset.field,
+        input.dataset.field === "valor"
+          ? input.value.trim().replace(",", ".")
+          : input.value.trim(),
+      ]),
+    ),
+  );
+  lock(true);
+  status("Salvando transações…");
+  try {
+    const result = await responseData(
+      await fetch("/api/extratos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          arquivo_sha256: preview.arquivo_sha256,
+          transacoes: transactions,
+          revisado: true,
+        }),
+      }),
+    );
+    $("saved-summary").textContent =
+      `${result.transacoes.length} lançamento(s) salvo(s) na importação #${result.id}.`;
+    $("saved-link").href = `/api/extratos/${result.id}`;
+    $("success").hidden = false;
+    $("review").hidden = true;
+    preview = null;
+    status("Importação concluída.");
+    $("success").scrollIntoView({ behavior: "smooth" });
+  } catch (error) {
+    status(
+      error.message || "Falha ao salvar. Suas alterações continuam na tela.",
+      true,
+    );
+  } finally {
+    lock(false);
+  }
+});
