@@ -1,0 +1,178 @@
+
+from datetime import date, datetime
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Text,
+    UniqueConstraint,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB, UUID as PG_UUID
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = {"schema": "ops"}
+
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    email: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    consent_training: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
+    failed_attempts: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0")
+    )
+    locked_until: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
+class Profile(Base):
+    __tablename__ = "profiles"
+    __table_args__ = {"schema": "ops"}
+
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    data: Mapped[Any] = mapped_column(JSONB, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
+class ImportRecord(Base):
+    __tablename__ = "imports"
+    __table_args__ = (
+        CheckConstraint(
+            "source IN ('csv', 'ofx', 'open_finance')",
+            name="imports_source_check",
+        ),
+        CheckConstraint(
+            """
+            status IN (
+                'received',
+                'validated',
+                'processing',
+                'classified',
+                'done',
+                'failed',
+                'rejected'
+            )
+            """,
+            name="imports_status_check",
+        ),
+        UniqueConstraint(
+            "user_id",
+            "file_sha256",
+            name="imports_user_id_file_sha256_key",
+        ),
+        {"schema": "ops"},
+    )
+
+    import_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    source: Mapped[str] = mapped_column(Text, nullable=False)
+    file_sha256: Mapped[str] = mapped_column(Text, nullable=False)
+    bronze_key: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(
+        Text, nullable=False, server_default=text("'received'")
+    )
+    error_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    rows_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rows_inserted: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rows_duplicate: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    rows_invalid: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    period_start: Mapped[date | None] = mapped_column(Date, nullable=True)
+    period_end: Mapped[date | None] = mapped_column(Date, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
+class CategoryCorrection(Base):
+    __tablename__ = "category_corrections"
+    __table_args__ = (
+        Index(
+            "idx_category_corrections_transaction",
+            "transaction_id",
+            text("corrected_at DESC"),
+        ),
+        {"schema": "ops"},
+    )
+
+    correction_id: Mapped[int] = mapped_column(
+        BigInteger, primary_key=True, autoincrement=True
+    )
+    transaction_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), nullable=False
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    old_category: Mapped[str | None] = mapped_column(Text, nullable=True)
+    new_category: Mapped[str] = mapped_column(Text, nullable=False)
+    model_version: Mapped[str | None] = mapped_column(Text, nullable=True)
+    corrected_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
+class AlertState(Base):
+    __tablename__ = "alert_state"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'expected', 'resolved')",
+            name="alert_state_status_check",
+        ),
+        {"schema": "ops"},
+    )
+
+    alert_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    status: Mapped[str] = mapped_column(
+        Text, nullable=False, server_default=text("'pending'")
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )

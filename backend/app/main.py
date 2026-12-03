@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # Instância principal da aplicação
 app = FastAPI(
@@ -8,7 +10,19 @@ app = FastAPI(
 )
 
 
-# Endpoint para verificar a saúde da aplicação
+# Configuração de CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Endpoint de verificação
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
