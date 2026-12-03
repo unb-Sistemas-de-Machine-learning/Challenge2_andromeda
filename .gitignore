@@ -44,6 +44,12 @@ pnpm-debug.log*
 # LOGS
 *.log
 logs/
+airflow/logs/
+
+# Local datasets and model artifacts
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/artifacts/
 
 # IDEs AND EDITORS
 .idea/
