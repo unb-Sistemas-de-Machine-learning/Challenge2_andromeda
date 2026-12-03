@@ -1,3 +1,5 @@
+import ApiStatus from "@/components/ApiStatus";
+
 export default function Home() {
   return (
     <main
@@ -9,13 +11,13 @@ export default function Home() {
         alignItems: "center",
         padding: "24px",
         textAlign: "center",
+        gap: "16px",
       }}
     >
       <h1
         style={{
           fontSize: "40px",
           color: "var(--primary)",
-          marginBottom: "12px",
         }}
       >
         FinApp
@@ -30,15 +32,7 @@ export default function Home() {
         Gestão e análise financeira pessoal.
       </p>
 
-      <p
-        style={{
-          marginTop: "24px",
-          fontSize: "14px",
-          color: "var(--text-secondary)",
-        }}
-      >
-        Frontend inicializado com sucesso.
-      </p>
+      <ApiStatus />
     </main>
   );
 }
