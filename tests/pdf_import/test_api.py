@@ -67,4 +67,5 @@ def test_file_validation_year_limit_and_unavailable_db(client, valid_pdf):
     assert client.get("/api/extratos/12345").status_code == 404
     assert client.get("/").status_code == 200
     assert client.get("/static/app.js").status_code == 200
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/health").json() == {"status": "ok", "service": "andromeda-extratos"}
+    assert client.get("/api/status").json() == {"banco_disponivel": True}

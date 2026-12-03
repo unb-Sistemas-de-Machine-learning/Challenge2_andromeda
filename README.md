@@ -4,17 +4,37 @@ Challenge 2 - Equipe Andrômeda - Sistemas de Machine Learning 2026/02
 ## Importação de extratos PDF para MySQL
 
 Envie um **extrato bancário ou fatura de cartão** com texto selecionável. O sistema extrai
-**destinatário, valor e data**, apresenta os lançamentos para revisão e grava os registros
-confirmados em MySQL. A tela permite corrigir, adicionar e remover lançamentos antes de salvar.
+**destinatário, valor e data**. Para o layout de extrato de conta Nubank reconhecido, confere
+os totais de cada grupo, as entradas/saídas do período e os saldos, e **grava automaticamente
+no MySQL**. A tela mostra os registros persistidos; reenviar o mesmo PDF recupera a importação
+existente sem duplicar. Outros layouts reconhecidos pelo leitor genérico exigem revisão;
+nesses casos, a tela permite corrigir, adicionar e remover lançamentos antes de salvar.
 Esta funcionalidade não classifica despesas nem implementa autenticação.
 
 ### Executar localmente (PowerShell)
 
+**Para abrir a aplicação no Windows, dê dois cliques em `Iniciar Andromeda.cmd`.**
+Ele prepara as tabelas, inicia o servidor em segundo plano e abre `http://127.0.0.1:8000`.
+Não abra `src/backend/app/static/index.html` para operar o sistema: o upload depende da API.
+Se MySQL Server já estiver instalado e não existir `.env` nem `DATABASE_URL` no ambiente,
+o iniciador cria uma instância exclusiva do projeto em `127.0.0.1`, na primeira porta
+disponível de 3307 a 3327, e o banco `andromeda_pdf`. A senha é gerada localmente e a conexão
+é escrita no `.env` (ignorado pelo Git). O MySQL existente na porta 3306 não é alterado.
+Os dados persistem em `data/private/local-mysql/data`; não apague essa pasta para reiniciar.
+Os dados e as credenciais não devem ser enviados ao GitHub nem compartilhados.
+Uma configuração própria em `.env` ou `DATABASE_URL` tem prioridade: use os passos abaixo
+para conectar a outro servidor ou ao Docker. Sem conexão com o banco, a gravação retorna erro;
+a aplicação não informa sucesso sem persistir os dados.
+O iniciador exige `uv` instalado, registra logs em `artifacts/local-server/server.log` e
+reutiliza o servidor se já estiver ativo na porta 8000. O comando de terminal abaixo
+continua disponível para executar em primeiro plano e encerrar com Ctrl+C.
+
 Requisitos: Python 3.12+, [uv](https://docs.astral.sh/uv/) e MySQL 8.4 (instalado ou Docker).
+Para configurar manualmente, copie o exemplo **somente se ainda não existir `.env`**:
 
 ```powershell
 uv sync --locked
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Edite DATABASE_URL no .env para seu banco/usuário/senha.
 ```
 
@@ -47,6 +67,13 @@ o saldo não deve aparecer como transação. Para regenerar o exemplo: `uv run p
 ### Formatos suportados e limites
 
 - PDF com texto selecionável, até 10 MiB e 50 páginas por padrão; configurável no `.env`.
+- **Extrato de conta Nubank:** data herdada do grupo diário, colunas posicionadas, descrição
+  e operação em múltiplas linhas, destinatário continuado na página seguinte. Entradas são
+  positivas e saídas negativas. CPF/CNPJ e dados bancários após o nome são retirados.
+  Só há gravação automática quando todos os grupos, os totais e o saldo final conferem.
+  Se houver divergência, nenhum registro é gravado. Esse adaptador não é de fatura de cartão Nubank.
+- **Leitor genérico (com revisão):** os formatos a seguir são reconhecidos sem garantir
+  cobertura completa de um extrato ou fatura de outro banco.
 - Tabelas com bordas, cabeçalhos Data, Destinatário/Descrição/Histórico/Estabelecimento/Favorecido
   e Valor. Uma coluna separada de saldo é ignorada. Descrições quebradas dentro da célula são unidas.
 - Linhas textuais no formato `02/12/2026 Mercado Central 1.234,56`, com data no início e
@@ -58,20 +85,23 @@ o saldo não deve aparecer como transação. Para regenerar o exemplo: `uv run p
   D é negativo, C é positivo; sem marcador, o sinal original é preservado.
   O sistema não presume que todo valor positivo seja receita ou despesa.
 - Saldo, total, subtotal e limite são excluídos quando identificados como resumo.
-- Até 5.000 lançamentos por lote. A revisão é necessária, pois layouts bancários variam:
-  não há garantia de reconhecer todo lançamento de qualquer banco.
+- Até 5.000 lançamentos por lote. Layouts bancários variam: não há garantia de reconhecer
+  todo lançamento de qualquer banco. Novos bancos precisam de amostras para adaptar e validar a leitura.
 - PDFs de imagem, protegidos por senha, colunas de débito/crédito separadas, múltiplas moedas
-  e descrições em várias linhas fora de tabelas não têm adaptadores específicos nesta versão.
+  e descrições em várias linhas fora de tabelas (exceto o layout Nubank acima) não têm
+  adaptadores específicos nesta versão.
   OCR não está implementado. Nenhum modelo externo recebe o PDF.
 
 ### API
 
 | Método | Rota | Comportamento |
 |---|---|---|
+| POST | `/api/extratos/importar` | Multipart `arquivo` e `ano_referencia` opcional. Extrai, concilia e grava layouts com adaptador validado. Retorna `importado` (201), `ja_importado` (200) ou `revisao_necessaria` (200, sem gravação). |
 | POST | `/api/extratos/preview` | Multipart `arquivo` e `ano_referencia` opcional. Retorna SHA-256, páginas, lançamentos e avisos; não grava no banco. |
 | POST | `/api/extratos` | Recebe os lançamentos revisados em JSON e salva o lote completo. |
 | GET | `/api/extratos/{id}` | Consulta a importação e suas transações persistidas. |
 | GET | `/health` | Verifica o processo HTTP, sem testar o banco. |
+| GET | `/api/status` | Informa se a conexão e as duas tabelas estão disponíveis para gravação. |
 
 Exemplo de confirmação (use o hash retornado pelo preview):
 
@@ -85,9 +115,13 @@ Exemplo de confirmação (use o hash retornado pelo preview):
 }
 ```
 
+`/importar` retorna `extracao` (incluindo `parser` e `conciliado`) e `importacao` com os IDs
+e registros persistidos, ou `null` quando é necessária revisão. A decisão de conciliar vem
+do leitor no servidor; o cliente não pode solicitar gravação automática afirmando que conferiu os totais.
+
 Valores no JSON são **strings decimais com ponto**, para preservar centavos sem usar float.
 Na tela, pode-se usar vírgula, sem separador de milhar. `201` indica gravação, `409` indica
-PDF já importado, `413` excesso de tamanho, `422` entrada inválida ou extração impossível,
+PDF já importado na confirmação manual, `413` excesso de tamanho, `422` entrada inválida ou extração impossível,
 `503` indisponibilidade/configuração do banco. Falhas na gravação revertem todo o lote.
 
 ### Banco e integração com as demais branches
@@ -96,6 +130,14 @@ PDF já importado, `413` excesso de tamanho, `422` entrada inválida ou extraç�
 **`valor DECIMAL(15,2)`** e **`data DATE`**. `importacoes_extrato` contém o hash único do
 arquivo e a data de criação. As tabelas usam InnoDB e utf8mb4. O PDF original e seu nome
 não são arquivados pela aplicação; o upload pode passar pelo spool temporário do framework.
+
+Para consultar em um cliente MySQL, use host/porta/banco/usuário do `.env` local:
+
+```sql
+SELECT data, destinatario, valor
+FROM transacoes
+ORDER BY importacao_id, ordem;
+```
 
 O hash bloqueia a reimportação dos mesmos bytes, inclusive requisições concorrentes.
 Não elimina compras legítimas iguais dentro de um extrato. PDFs diferentes com períodos
@@ -119,8 +161,8 @@ escopo. Não publique este protótipo sem esse isolamento: os endpoints atuais n
 
 ```powershell
 uv run pytest -q
-uv run ruff check src/backend scripts/generate_pdf_example.py tests/pdf_import
-uv run ruff format --check src/backend scripts/generate_pdf_example.py tests/pdf_import
+uv run ruff check src/backend scripts tests/pdf_import
+uv run ruff format --check src/backend scripts tests/pdf_import
 ```
 
 Os testes comuns usam SQLite em memória apenas para o contrato HTTP. Os testes MySQL
@@ -134,9 +176,12 @@ uv run pytest -q
 Remove-Item Env:TEST_MYSQL_URL
 ```
 
-Sem essa variável, apenas os três testes de integração MySQL são marcados como não executados.
-Os PDFs dos testes são fictícios. Validação com um PDF real anonimizado do banco/cartão
-alvo ainda é necessária antes de afirmar compatibilidade com seu layout.
+Sem essa variável, os quatro testes de integração MySQL são marcados como não executados.
+Os PDFs dos testes são fictícios, incluindo grupos Nubank, quebras de página e divergências
+de totais. O fluxo também foi validado localmente com um extrato real de conta Nubank de
+10 páginas: 71 lançamentos conciliados, gravados e consultados no MySQL, incluindo reenvio
+sem duplicação. O documento real, seus dados e as credenciais não fazem parte do repositório.
+Outros bancos/cartões ainda precisam de PDFs de exemplo para validação específica.
 
 Referências de implementação: [UploadFile / FastAPI](https://fastapi.tiangolo.com/tutorial/request-files/),
 [extração com pdfplumber](https://github.com/jsvine/pdfplumber) e

@@ -32,6 +32,8 @@ class PreviewOut(BaseModel):
     paginas: int
     transacoes: list[TransacaoIn]
     avisos: list[str]
+    parser: str = "generico"
+    conciliado: bool = False
 
 
 class ImportacaoIn(BaseModel):
@@ -53,3 +55,9 @@ class ImportacaoOut(BaseModel):
     arquivo_sha256: str
     criado_em: datetime
     transacoes: list[TransacaoOut]
+
+
+class ResultadoImportacao(BaseModel):
+    status: Literal["importado", "ja_importado", "revisao_necessaria"]
+    extracao: PreviewOut
+    importacao: ImportacaoOut | None = None

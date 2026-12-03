@@ -1,4 +1,4 @@
-"""Conservative extraction of selectable-text statements; no OCR or bank-specific guesses."""
+"""Selectable-text statements: reconciled bank adapters and a generic review fallback."""
 
 import hashlib
 import re
@@ -12,6 +12,7 @@ from pdfminer.pdfdocument import PDFPasswordIncorrect
 from pdfplumber.utils.exceptions import PdfminerException
 from pydantic import ValidationError
 
+from . import nubank
 from .schemas import PreviewOut, TransacaoIn
 
 DATE = r"(?:\d{4}-\d{2}-\d{2}|\d{2}/\d{2}(?:/\d{4})?)"
@@ -103,6 +104,8 @@ def extract_pdf(content: bytes, *, max_pages=50, reference_year=None) -> Preview
             pages = len(document.pages)
             if not pages or pages > max_pages:
                 raise ExtractionError(f"O PDF deve ter entre 1 e {max_pages} páginas.")
+            if nubank.matches(document.pages[0].extract_text() or ""):
+                return nubank.extract(document, content)
             for page_number, page in enumerate(document.pages, 1):
                 text = page.extract_text() or ""
                 if not text.strip():
@@ -179,6 +182,8 @@ def extract_pdf(content: bytes, *, max_pages=50, reference_year=None) -> Preview
                 page.close()
     except ExtractionError:
         raise
+    except nubank.NubankError as error:
+        raise ExtractionError(str(error)) from None
     except PDFPasswordIncorrect:
         raise ExtractionError("PDF protegido por senha. Exporte uma cópia desbloqueada.") from None
     except PdfminerException as error:
@@ -199,7 +204,9 @@ def extract_pdf(content: bytes, *, max_pages=50, reference_year=None) -> Preview
         raise ExtractionError("Há datas sem ano. Informe o ano de referência e envie novamente.")
     if not rows:
         raise ExtractionError(
-            "Nenhuma transação reconhecida. Use um PDF com texto selecionável e colunas Data, Descrição/Destinatário e Valor. PDF digitalizado exige OCR, ainda não disponível."
+            "O layout deste PDF ainda não foi reconhecido. Nenhum registro foi gravado. "
+            "Será necessário adaptar o leitor ao formato deste banco. "
+            "Se o PDF for uma imagem digitalizada, também será necessário OCR, ainda não disponível."
         )
     if len(rows) > 5000:
         raise ExtractionError("Limite de 5.000 transações por importação excedido.")

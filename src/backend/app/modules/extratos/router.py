@@ -1,11 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile
 from sqlalchemy.orm import Session
 
 from .parser import ExtractionError, extract_pdf
-from .schemas import ImportacaoIn, ImportacaoOut, PreviewOut
-from .service import DuplicateImport, get_import, save_import
+from .schemas import ImportacaoIn, ImportacaoOut, PreviewOut, ResultadoImportacao
+from .service import DuplicateImport, get_import, save_extracted, save_import
 
 router = APIRouter(prefix="/api/extratos", tags=["extratos"])
 
@@ -32,6 +32,27 @@ def preview(
         return extract_pdf(content, max_pages=settings.max_pdf_pages, reference_year=ano_referencia)
     except ExtractionError as error:
         raise HTTPException(422, str(error)) from None
+
+
+@router.post("/importar", response_model=ResultadoImportacao)
+def import_pdf(
+    request: Request,
+    response: Response,
+    arquivo: UploadFile,
+    ano_referencia: Annotated[int | None, Form(ge=1900, le=2100)] = None,
+    db: Session = Depends(get_db),
+):
+    extraction = preview(request, arquivo, ano_referencia)
+    if not extraction.conciliado:
+        return ResultadoImportacao(status="revisao_necessaria", extracao=extraction)
+    try:
+        batch = save_extracted(db, extraction)
+    except DuplicateImport as error:
+        return ResultadoImportacao(
+            status="ja_importado", extracao=extraction, importacao=get_import(db, error.import_id)
+        )
+    response.status_code = 201
+    return ResultadoImportacao(status="importado", extracao=extraction, importacao=batch)
 
 
 @router.post("", response_model=ImportacaoOut, status_code=201)

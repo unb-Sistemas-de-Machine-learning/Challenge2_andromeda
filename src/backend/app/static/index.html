@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Importar extrato · Andrômeda</title>
-    <link rel="stylesheet" href="/static/style.css" />
-    <script src="/static/app.js" defer></script>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <main>
@@ -17,20 +17,26 @@
         <p class="eyebrow">SEUS LANÇAMENTOS, ORGANIZADOS</p>
         <h1>Do PDF para suas transações.</h1>
         <p>
-          Envie um extrato ou uma fatura, confira os lançamentos e salve no
-          banco de dados.
+          Envie seu extrato em PDF. O sistema identifica data, destinatário e
+          valor e grava os lançamentos no MySQL.
         </p>
       </section>
       <ol class="steps">
         <li>1 <span>Enviar PDF</span></li>
-        <li>2 <span>Revisar lançamentos</span></li>
-        <li>3 <span>Salvar</span></li>
+        <li>2 <span>Analisar transações</span></li>
+        <li>3 <span>Gravar no MySQL</span></li>
       </ol>
+      <aside id="connection-notice" class="notice" role="status" hidden></aside>
       <section class="card">
         <h2>Selecione seu documento</h2>
         <p>
           O PDF precisa ter texto selecionável. Fotos e documentos escaneados
           ainda não são aceitos.
+        </p>
+        <p class="muted">
+          Extratos de conta Nubank são importados automaticamente após conferir
+          os totais. Outros layouts reconhecidos passam por revisão antes da
+          gravação.
         </p>
         <form id="upload-form">
           <label class="file-zone" for="arquivo"
@@ -57,7 +63,7 @@
               /><small>Preencha se o extrato mostrar apenas dia e mês.</small>
             </div>
             <button type="submit" id="extract">
-              Extrair transações <span aria-hidden="true">→</span>
+              Importar para MySQL <span aria-hidden="true">→</span>
             </button>
           </div>
         </form>
@@ -107,10 +113,22 @@
         <h2>Transações salvas</h2>
         <p id="saved-summary"></p>
         <a id="saved-link" href="#">Consultar registros salvos</a>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Destinatário / descrição</th>
+                <th scope="col">Valor (R$)</th>
+              </tr>
+            </thead>
+            <tbody id="saved-rows"></tbody>
+          </table>
+        </div>
       </section>
       <footer>
-        O PDF não é arquivado pela aplicação. Apenas os lançamentos revisados e
-        a identificação da importação são salvos.
+        O PDF não é arquivado pela aplicação. Apenas os lançamentos e a
+        identificação da importação são salvos.
       </footer>
     </main>
   </body>

@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event, func, inspect, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
+from test_nubank import nubank_pdf
 
 pytestmark = pytest.mark.mysql
 
@@ -107,3 +108,18 @@ def test_mysql_concurrent_duplicate_and_utf8(mysql_engine):
         first = db.scalar(select(Transacao).where(Transacao.ordem == 1))
         assert first.destinatario == "Ônibus São João 🚍"
         assert first.valor == Decimal("-1234.56")
+
+
+def test_mysql_automatic_pdf_import(mysql_engine):
+    pdf = nubank_pdf()
+    with TestClient(create_app(Settings(_env_file=None), mysql_engine)) as client:
+        response = client.post("/api/extratos/importar", files={"arquivo": ("fake.pdf", pdf)})
+        assert response.status_code == 201
+        assert response.json()["status"] == "importado"
+        repeat = client.post("/api/extratos/importar", files={"arquivo": ("fake.pdf", pdf)})
+        assert repeat.json()["status"] == "ja_importado"
+        assert repeat.json()["importacao"] == response.json()["importacao"]
+    with make_session_factory(mysql_engine)() as db:
+        assert db.scalar(select(func.count()).select_from(ImportacaoExtrato)) == 1
+        assert db.scalar(select(func.count()).select_from(Transacao)) == 5
+        assert db.scalar(select(func.sum(Transacao.valor))) == Decimal("50.00")
