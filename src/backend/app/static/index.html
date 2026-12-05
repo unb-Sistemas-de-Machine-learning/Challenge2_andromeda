@@ -15,14 +15,14 @@
       </header>
       <section class="intro">
         <p class="eyebrow">SEUS LANÇAMENTOS, ORGANIZADOS</p>
-        <h1>Do PDF para suas transações.</h1>
+        <h1>Do extrato para suas transações.</h1>
         <p>
-          Envie seu extrato em PDF. O sistema identifica data, destinatário e
-          valor e grava os lançamentos no MySQL.
+          Envie seu extrato em PDF, OFX ou CSV. O sistema identifica data,
+          destinatário e valor e grava os lançamentos no MySQL.
         </p>
       </section>
       <ol class="steps">
-        <li>1 <span>Enviar PDF</span></li>
+        <li>1 <span>Enviar arquivo</span></li>
         <li>2 <span>Analisar transações</span></li>
         <li>3 <span>Gravar no MySQL</span></li>
       </ol>
@@ -34,19 +34,23 @@
           ainda não são aceitos.
         </p>
         <p class="muted">
-          Extratos de conta Nubank são importados automaticamente após conferir
-          os totais. Outros layouts reconhecidos passam por revisão antes da
-          gravação.
+          OFX e CSV com campos reconhecidos são importados automaticamente. PDFs
+          de conta Nubank passam pela conferência dos totais; outros layouts PDF
+          reconhecidos exigem revisão antes da gravação.
+        </p>
+        <p class="muted">
+          No CSV, use cabeçalhos Data, Descrição (ou Destinatário) e Valor.
+          Também são aceitas colunas separadas de Débito e Crédito.
         </p>
         <form id="upload-form">
           <label class="file-zone" for="arquivo"
-            ><strong>Escolher extrato em PDF</strong
-            ><span>Data, descrição ou destinatário e valor</span
+            ><strong>Escolher extrato</strong
+            ><span>PDF, OFX ou CSV • até 10 MB</span
             ><input
               id="arquivo"
               name="arquivo"
               type="file"
-              accept="application/pdf,.pdf"
+              accept="application/pdf,application/x-ofx,text/csv,.pdf,.ofx,.csv"
               required
           /></label>
           <div class="form-bottom">
@@ -78,7 +82,7 @@
           <span id="count" class="badge"></span>
         </div>
         <div class="notice">
-          <strong>Compare com o PDF original</strong>
+          <strong>Compare com o arquivo original</strong>
           <ul id="warnings"></ul>
           <p>
             Valores negativos são mantidos. Sufixo D vira negativo; C, positivo.
@@ -127,7 +131,7 @@
         </div>
       </section>
       <footer>
-        O PDF não é arquivado pela aplicação. Apenas os lançamentos e a
+        O arquivo não é arquivado pela aplicação. Apenas os lançamentos e a
         identificação da importação são salvos.
       </footer>
     </main>

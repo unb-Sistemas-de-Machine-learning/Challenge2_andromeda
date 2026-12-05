@@ -78,7 +78,7 @@ function lock(value) {
 
 function showSaved(result, alreadyImported = false) {
   $("saved-summary").textContent = alreadyImported
-    ? `Este PDF já está no MySQL: ${result.transacoes.length} lançamentos na importação #${result.id}. Nenhum registro foi duplicado.`
+    ? `Este arquivo já está no MySQL: ${result.transacoes.length} lançamentos na importação #${result.id}. Nenhum registro foi duplicado.`
     : `${result.transacoes.length} lançamentos gravados no MySQL. Importação #${result.id}.`;
   $("saved-link").href = `/api/extratos/${result.id}`;
   $("saved-rows").replaceChildren();
@@ -98,7 +98,7 @@ function showSaved(result, alreadyImported = false) {
   $("success").hidden = false;
   $("review").hidden = true;
   preview = null;
-  status(alreadyImported ? "PDF já importado." : "Importação concluída.");
+  status(alreadyImported ? "Arquivo já importado." : "Importação concluída.");
   $("success").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -119,7 +119,7 @@ $("upload-form").addEventListener("submit", async (event) => {
   $("review").hidden = true;
   $("success").hidden = true;
   lock(true);
-  status("Analisando o PDF, conferindo os totais e importando…");
+  status("Analisando o arquivo e importando transações…");
   try {
     const result = await responseData(
       await fetch("/api/extratos/importar", { method: "POST", body: form }),
@@ -143,7 +143,7 @@ $("upload-form").addEventListener("submit", async (event) => {
     );
     $("review").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
-    status(error.message || "Falha ao enviar o PDF.", true);
+    status(error.message || "Falha ao enviar o arquivo.", true);
   } finally {
     lock(false);
   }

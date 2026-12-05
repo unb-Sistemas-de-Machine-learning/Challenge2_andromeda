@@ -3,9 +3,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response, UploadFile
 from sqlalchemy.orm import Session
 
-from .parser import ExtractionError, extract_pdf
+from .parser import ExtractionError
 from .schemas import ImportacaoIn, ImportacaoOut, PreviewOut, ResultadoImportacao
 from .service import DuplicateImport, get_import, save_extracted, save_import
+from .structured import extract_file
 
 router = APIRouter(prefix="/api/extratos", tags=["extratos"])
 
@@ -27,15 +28,20 @@ def preview(
     finally:
         arquivo.file.close()
     if len(content) > settings.max_upload_bytes:
-        raise HTTPException(413, "PDF excede o limite de upload configurado.")
+        raise HTTPException(413, "Arquivo excede o limite de upload configurado.")
     try:
-        return extract_pdf(content, max_pages=settings.max_pdf_pages, reference_year=ano_referencia)
+        return extract_file(
+            content,
+            arquivo.filename,
+            max_pages=settings.max_pdf_pages,
+            reference_year=ano_referencia,
+        )
     except ExtractionError as error:
         raise HTTPException(422, str(error)) from None
 
 
 @router.post("/importar", response_model=ResultadoImportacao)
-def import_pdf(
+def import_file(
     request: Request,
     response: Response,
     arquivo: UploadFile,
@@ -43,7 +49,7 @@ def import_pdf(
     db: Session = Depends(get_db),
 ):
     extraction = preview(request, arquivo, ano_referencia)
-    if not extraction.conciliado:
+    if not extraction.importacao_automatica:
         return ResultadoImportacao(status="revisao_necessaria", extracao=extraction)
     try:
         batch = save_extracted(db, extraction)
@@ -61,7 +67,7 @@ def confirm(payload: ImportacaoIn, db: Session = Depends(get_db)):
         return save_import(db, payload)
     except DuplicateImport:
         raise HTTPException(
-            409, "Este PDF já foi importado. Nenhuma transação foi duplicada."
+            409, "Este arquivo já foi importado. Nenhuma transação foi duplicada."
         ) from None
 
 

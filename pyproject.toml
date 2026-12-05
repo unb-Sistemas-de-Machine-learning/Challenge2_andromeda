@@ -1,7 +1,7 @@
 [project]
 name = "andromeda-extratos"
 version = "0.1.0"
-description = "Importação revisada de transações de PDF para MySQL"
+description = "Importação de transações de PDF, OFX e CSV para MySQL"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
@@ -11,6 +11,7 @@ dependencies = [
   "pydantic-settings>=2.8,<3",
   "python-multipart>=0.0.20,<1",
   "pdfplumber>=0.11,<1",
+  "ofxparse>=0.21,<0.22",
 ]
 
 [dependency-groups]

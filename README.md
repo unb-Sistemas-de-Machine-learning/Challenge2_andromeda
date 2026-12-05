@@ -1,13 +1,14 @@
 # Challenge2_andromeda
 Challenge 2 - Equipe Andrômeda - Sistemas de Machine Learning 2026/02
 
-## Importação de extratos PDF para MySQL
+## Importação de extratos PDF, OFX e CSV para MySQL
 
-Envie um **extrato bancário ou fatura de cartão** com texto selecionável. O sistema extrai
-**destinatário, valor e data**. Para o layout de extrato de conta Nubank reconhecido, confere
+Envie um **extrato bancário ou fatura de cartão em PDF, OFX ou CSV**. O sistema extrai
+**destinatário, valor e data**. OFX e CSV com campos reconhecidos são validados e gravados
+automaticamente em MySQL. Para o layout PDF de extrato de conta Nubank reconhecido, confere
 os totais de cada grupo, as entradas/saídas do período e os saldos, e **grava automaticamente
-no MySQL**. A tela mostra os registros persistidos; reenviar o mesmo PDF recupera a importação
-existente sem duplicar. Outros layouts reconhecidos pelo leitor genérico exigem revisão;
+no MySQL**. A tela mostra os registros persistidos; reenviar o mesmo arquivo recupera a importação
+existente sem duplicar. Outros layouts PDF reconhecidos pelo leitor genérico exigem revisão;
 nesses casos, a tela permite corrigir, adicionar e remover lançamentos antes de salvar.
 Esta funcionalidade não classifica despesas nem implementa autenticação.
 
@@ -66,14 +67,34 @@ o saldo não deve aparecer como transação. Para regenerar o exemplo: `uv run p
 
 ### Formatos suportados e limites
 
-- PDF com texto selecionável, até 10 MiB e 50 páginas por padrão; configurável no `.env`.
+- Todos os formatos: até 10 MiB e 5.000 transações. Para PDF, texto selecionável e até
+  50 páginas por padrão. Limites de bytes e páginas configuráveis no `.env`.
+- **OFX:** formatos 1.x (SGML) e 2.x (XML) de conta bancária ou cartão em BRL. Lê
+  `DTPOSTED`, `TRNAMT` e `NAME` (ou `MEMO` quando não há nome). Preserva a data do banco,
+  sem converter o dia pelo fuso, e o sinal de `TRNAMT`. Saldos não viram transações.
+  `FITID` é obrigatório; repetição dentro da conta no mesmo extrato é rejeitada.
+  OFX de investimentos, correções de transações e conversões de moeda não são suportados.
+- **CSV:** cabeçalho na primeira linha não vazia (ou após `sep=;`, `sep=,` ou `sep=` + tab).
+  Aceita UTF-8 com/sem BOM, Windows-1252 e UTF-16 com BOM; separadores vírgula, ponto e
+  vírgula ou tabulação, campos entre aspas e descrições em várias linhas.
+  Cabeçalhos reconhecidos incluem `Data`, `Descrição`/`Destinatário`/`Histórico`/`Favorecido`
+  e `Valor`, além de `date`, `title`/`description`/`payee` e `amount`.
+  Também aceita `Débito` e `Crédito` separados (magnitudes não negativas; somente um
+  valor diferente de zero por linha). Uma coluna `Saldo` não substitui `Valor`.
+  Valores como `-1.234,56`, `-1234.56`, `12,30 D`, `12.30 C` e `(12,30)` são aceitos.
+  `Tipo` opcional aceita C/D, Crédito/Débito ou credit/debit; sem indicador, preserva o sinal.
+  Os valores são tratados como reais; se houver coluna `Moeda`/`Currency`, deve ser BRL ou R$.
+  Cabeçalhos duplicados, datas inválidas, centavos fracionários, campos ausentes e linhas
+  inconsistentes interrompem o arquivo inteiro, sem gravação parcial.
+- CSV com metadados antes do cabeçalho ou nomes de coluna diferentes pode exigir adaptação.
+  OFX/CSV validam os campos estruturados, mas não fazem conciliação de saldo como o PDF Nubank.
 - **Extrato de conta Nubank:** data herdada do grupo diário, colunas posicionadas, descrição
   e operação em múltiplas linhas, destinatário continuado na página seguinte. Entradas são
   positivas e saídas negativas. CPF/CNPJ e dados bancários após o nome são retirados.
   Só há gravação automática quando todos os grupos, os totais e o saldo final conferem.
   Se houver divergência, nenhum registro é gravado. Esse adaptador não é de fatura de cartão Nubank.
 - **Leitor genérico (com revisão):** os formatos a seguir são reconhecidos sem garantir
-  cobertura completa de um extrato ou fatura de outro banco.
+  cobertura completa de um PDF de extrato ou fatura de outro banco.
 - Tabelas com bordas, cabeçalhos Data, Destinatário/Descrição/Histórico/Estabelecimento/Favorecido
   e Valor. Uma coluna separada de saldo é ignorada. Descrições quebradas dentro da célula são unidas.
 - Linhas textuais no formato `02/12/2026 Mercado Central 1.234,56`, com data no início e
@@ -92,11 +113,22 @@ o saldo não deve aparecer como transação. Para regenerar o exemplo: `uv run p
   adaptadores específicos nesta versão.
   OCR não está implementado. Nenhum modelo externo recebe o PDF.
 
+Exemplo CSV (duas transações, valores em reais):
+
+```csv
+Data;Descrição;Valor
+04/12/2026;Mercado fictício;-89,90
+05/12/2026;Pix recebido;200,00
+```
+
+Em CSV separado por vírgula, coloque valores com vírgula decimal entre aspas ou use
+ponto decimal. Datas aceitam `DD/MM/AAAA`, `AAAA-MM-DD` e `DD/MM` com ano informado na tela.
+
 ### API
 
 | Método | Rota | Comportamento |
 |---|---|---|
-| POST | `/api/extratos/importar` | Multipart `arquivo` e `ano_referencia` opcional. Extrai, concilia e grava layouts com adaptador validado. Retorna `importado` (201), `ja_importado` (200) ou `revisao_necessaria` (200, sem gravação). |
+| POST | `/api/extratos/importar` | Multipart `arquivo` PDF/OFX/CSV e `ano_referencia` opcional. Grava OFX/CSV validados e PDF Nubank conciliado. Retorna `importado` (201), `ja_importado` (200) ou `revisao_necessaria` (200, PDF genérico sem gravação). |
 | POST | `/api/extratos/preview` | Multipart `arquivo` e `ano_referencia` opcional. Retorna SHA-256, páginas, lançamentos e avisos; não grava no banco. |
 | POST | `/api/extratos` | Recebe os lançamentos revisados em JSON e salva o lote completo. |
 | GET | `/api/extratos/{id}` | Consulta a importação e suas transações persistidas. |
@@ -115,20 +147,23 @@ Exemplo de confirmação (use o hash retornado pelo preview):
 }
 ```
 
-`/importar` retorna `extracao` (incluindo `parser` e `conciliado`) e `importacao` com os IDs
-e registros persistidos, ou `null` quando é necessária revisão. A decisão de conciliar vem
-do leitor no servidor; o cliente não pode solicitar gravação automática afirmando que conferiu os totais.
+`/importar` retorna `extracao` (incluindo `parser`, `conciliado` e `importacao_automatica`)
+e `importacao` com os IDs e registros persistidos, ou `null` quando é necessária revisão.
+OFX/CSV têm `paginas: 0`, `importacao_automatica: true` e `conciliado: false`; conciliação
+se refere à conferência dos totais do PDF Nubank. A decisão de gravar automaticamente vem
+do leitor no servidor, não de um campo enviado pelo cliente. O arquivo deve ter extensão
+`.ofx` ou `.csv`; PDF é reconhecido também pela assinatura do conteúdo.
 
 Valores no JSON são **strings decimais com ponto**, para preservar centavos sem usar float.
 Na tela, pode-se usar vírgula, sem separador de milhar. `201` indica gravação, `409` indica
-PDF já importado na confirmação manual, `413` excesso de tamanho, `422` entrada inválida ou extração impossível,
+arquivo já importado na confirmação manual, `413` excesso de tamanho, `422` entrada inválida ou extração impossível,
 `503` indisponibilidade/configuração do banco. Falhas na gravação revertem todo o lote.
 
 ### Banco e integração com as demais branches
 
 `transacoes` contém `id`, `importacao_id`, `ordem`, **`destinatario VARCHAR(255)`**,
 **`valor DECIMAL(15,2)`** e **`data DATE`**. `importacoes_extrato` contém o hash único do
-arquivo e a data de criação. As tabelas usam InnoDB e utf8mb4. O PDF original e seu nome
+arquivo e a data de criação. As tabelas usam InnoDB e utf8mb4. O arquivo original e seu nome
 não são arquivados pela aplicação; o upload pode passar pelo spool temporário do framework.
 
 Para consultar em um cliente MySQL, use host/porta/banco/usuário do `.env` local:
@@ -140,8 +175,9 @@ ORDER BY importacao_id, ordem;
 ```
 
 O hash bloqueia a reimportação dos mesmos bytes, inclusive requisições concorrentes.
-Não elimina compras legítimas iguais dentro de um extrato. PDFs diferentes com períodos
-sobrepostos exigem revisão: não existe deduplicação por transação entre documentos.
+Não elimina compras legítimas iguais dentro de um extrato. Arquivos diferentes com períodos
+sobrepostos podem duplicar transações, inclusive exportações do mesmo extrato em PDF e OFX/CSV.
+Não existe deduplicação por transação entre documentos; `FITID` não é persistido nesta versão.
 O hash enviado na confirmação identifica o lote informado pelo cliente; não é assinatura
 nem comprovação de origem. A API aceita registros corrigidos/adicionados manualmente.
 
@@ -176,13 +212,17 @@ uv run pytest -q
 Remove-Item Env:TEST_MYSQL_URL
 ```
 
-Sem essa variável, os quatro testes de integração MySQL são marcados como não executados.
+Sem essa variável, os sete testes de integração MySQL são marcados como não executados.
 Os PDFs dos testes são fictícios, incluindo grupos Nubank, quebras de página e divergências
 de totais. O fluxo também foi validado localmente com um extrato real de conta Nubank de
 10 páginas: 71 lançamentos conciliados, gravados e consultados no MySQL, incluindo reenvio
 sem duplicação. O documento real, seus dados e as credenciais não fazem parte do repositório.
 Outros bancos/cartões ainda precisam de PDFs de exemplo para validação específica.
+OFX e CSV foram testados com arquivos fictícios, incluindo encodings, datas, centavos,
+erros de linha e limites. O fluxo pela tela foi verificado com gravação/consulta em MySQL
+descartável, proteção contra reenvio e preservação do fluxo PDF.
 
 Referências de implementação: [UploadFile / FastAPI](https://fastapi.tiangolo.com/tutorial/request-files/),
-[extração com pdfplumber](https://github.com/jsvine/pdfplumber) e
+[extração com pdfplumber](https://github.com/jsvine/pdfplumber),
+[leitura OFX com ofxparse](https://github.com/jseutter/ofxparse) e
 [dialeto MySQL do SQLAlchemy](https://docs.sqlalchemy.org/en/20/dialects/mysql.html).

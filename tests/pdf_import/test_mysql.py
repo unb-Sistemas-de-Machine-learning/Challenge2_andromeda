@@ -16,6 +16,7 @@ from sqlalchemy import create_engine, event, func, inspect, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 from test_nubank import nubank_pdf
+from test_structured import CSV, expected_rows, ofx_sample
 
 pytestmark = pytest.mark.mysql
 
@@ -123,3 +124,34 @@ def test_mysql_automatic_pdf_import(mysql_engine):
         assert db.scalar(select(func.count()).select_from(ImportacaoExtrato)) == 1
         assert db.scalar(select(func.count()).select_from(Transacao)) == 5
         assert db.scalar(select(func.sum(Transacao.valor))) == Decimal("50.00")
+
+
+@pytest.mark.parametrize(
+    "filename,content",
+    [("fake.csv", CSV.encode()), ("fake.ofx", ofx_sample()), ("fake.ofx", ofx_sample(sgml=True))],
+)
+def test_mysql_structured_import(mysql_engine, filename, content):
+    with TestClient(create_app(Settings(_env_file=None), mysql_engine)) as client:
+        upload = {"arquivo": (filename, content)}
+        response = client.post("/api/extratos/importar", files=upload)
+        assert response.status_code == 201, response.text
+        repeat = client.post("/api/extratos/importar", files=upload)
+        assert repeat.json()["status"] == "ja_importado"
+        invalid = CSV + "06/12/2026;Não gravar;inválido;0\n"
+        assert (
+            client.post(
+                "/api/extratos/importar", files={"arquivo": ("bad.csv", invalid.encode())}
+            ).status_code
+            == 422
+        )
+    with make_session_factory(mysql_engine)() as db:
+        rows = list(db.scalars(select(Transacao).order_by(Transacao.ordem)))
+        assert len(rows) == 2
+        assert [
+            {
+                "data": row.data.isoformat(),
+                "destinatario": row.destinatario,
+                "valor": str(row.valor),
+            }
+            for row in rows
+        ] == expected_rows()

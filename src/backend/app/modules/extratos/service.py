@@ -10,7 +10,7 @@ from .schemas import ImportacaoIn, PreviewOut
 class DuplicateImport(Exception):
     def __init__(self, import_id):
         self.import_id = import_id
-        super().__init__("Este PDF já foi importado.")
+        super().__init__("Este arquivo já foi importado.")
 
 
 def save_import(db: Session, payload: ImportacaoIn) -> ImportacaoExtrato:
@@ -18,7 +18,7 @@ def save_import(db: Session, payload: ImportacaoIn) -> ImportacaoExtrato:
 
 
 def save_extracted(db: Session, extraction: PreviewOut) -> ImportacaoExtrato:
-    if not extraction.conciliado:
+    if not extraction.importacao_automatica:
         raise ValueError("A extração exige revisão antes de salvar.")
     return _save(db, extraction.arquivo_sha256, extraction.transacoes)
 

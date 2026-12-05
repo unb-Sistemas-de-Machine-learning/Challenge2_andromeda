@@ -212,4 +212,5 @@ def extract(document, content):
         avisos=[],
         parser="nubank_conta",
         conciliado=True,
+        importacao_automatica=True,
     )

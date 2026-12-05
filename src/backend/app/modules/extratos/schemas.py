@@ -34,6 +34,7 @@ class PreviewOut(BaseModel):
     avisos: list[str]
     parser: str = "generico"
     conciliado: bool = False
+    importacao_automatica: bool = False
 
 
 class ImportacaoIn(BaseModel):
