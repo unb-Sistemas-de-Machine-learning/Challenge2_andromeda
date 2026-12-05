@@ -1,6 +1,8 @@
 # Challenge2_andromeda
 Challenge 2 - Equipe Andrômeda - Sistemas de Machine Learning 2026/02
 
+Documentação: [como funciona a importação de PDF, OFX e CSV](docs/funcionamento-importacao-extratos.md).
+
 ## Importação de extratos PDF, OFX e CSV para MySQL
 
 Envie um **extrato bancário ou fatura de cartão em PDF, OFX ou CSV**. O sistema extrai
