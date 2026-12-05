@@ -21,6 +21,7 @@ services:
 
     environment:
       NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}
 
     restart: unless-stopped
 

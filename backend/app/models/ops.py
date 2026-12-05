@@ -1,8 +1,8 @@
-
 from datetime import date, datetime
 from typing import Any
 from uuid import UUID
 
+from app.database import Base
 from sqlalchemy import (
     BigInteger,
     Boolean,
@@ -16,10 +16,9 @@ from sqlalchemy import (
     UniqueConstraint,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PG_UUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
-
-from app.database import Base
 
 
 class User(Base):
@@ -36,12 +35,8 @@ class User(Base):
     consent_training: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("false")
     )
-    failed_attempts: Mapped[int] = mapped_column(
-        Integer, nullable=False, server_default=text("0")
-    )
-    locked_until: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    failed_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )
@@ -66,7 +61,7 @@ class ImportRecord(Base):
     __tablename__ = "imports"
     __table_args__ = (
         CheckConstraint(
-            "source IN ('csv', 'ofx', 'open_finance')",
+            "source IN ('csv', 'ofx', 'pdf', 'open_finance')",
             name="imports_source_check",
         ),
         CheckConstraint(
@@ -75,6 +70,7 @@ class ImportRecord(Base):
                 'received',
                 'validated',
                 'processing',
+                'silver_ready',
                 'classified',
                 'done',
                 'failed',
@@ -104,9 +100,14 @@ class ImportRecord(Base):
     source: Mapped[str] = mapped_column(Text, nullable=False)
     file_sha256: Mapped[str] = mapped_column(Text, nullable=False)
     bronze_key: Mapped[str] = mapped_column(Text, nullable=False)
-    status: Mapped[str] = mapped_column(
-        Text, nullable=False, server_default=text("'received'")
+    account_key: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'legacy'"))
+    reference_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    quarantine_key: Mapped[str | None] = mapped_column(Text, nullable=True)
+    silver_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
     )
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'received'"))
     error_code: Mapped[str | None] = mapped_column(Text, nullable=True)
     rows_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
     rows_inserted: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -133,12 +134,8 @@ class CategoryCorrection(Base):
         {"schema": "ops"},
     )
 
-    correction_id: Mapped[int] = mapped_column(
-        BigInteger, primary_key=True, autoincrement=True
-    )
-    transaction_id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), nullable=False
-    )
+    correction_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    transaction_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), nullable=False)
     user_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True),
         ForeignKey("ops.users.user_id", ondelete="CASCADE"),
@@ -162,17 +159,13 @@ class AlertState(Base):
         {"schema": "ops"},
     )
 
-    alert_id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), primary_key=True
-    )
+    alert_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
     user_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True),
         ForeignKey("ops.users.user_id", ondelete="CASCADE"),
         nullable=False,
     )
-    status: Mapped[str] = mapped_column(
-        Text, nullable=False, server_default=text("'pending'")
-    )
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'pending'"))
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )
