@@ -1,6 +1,9 @@
 # Challenge2_andromeda
 Challenge 2 - Equipe Andrômeda - Sistemas de Machine Learning 2026/02
 
+Consulte a [documentação detalhada da arquitetura](docs/arquitetura.md) para
+entender os componentes, os fluxos de dados e o estado atual das integrações.
+
 ## Transações brasileiras sintéticas
 
 `scripts/generate_synthetic_transactions.py` lê `empresa` e `categoria` de
