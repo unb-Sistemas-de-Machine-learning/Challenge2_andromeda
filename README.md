@@ -1,12 +1,5 @@
 # Universidade de Brasília – UnB <br>Faculdade de Ciências e Tecnologias em Engenharia – FCTE <br> Tópicos Especiais de Engenharia de Software (FGA0134)<br> Semestre 2026.2 <br> <br> <div align="center">Challenge 2 - Equipe Andromeda</div>
 
-<div align="center">
-
-# FinApp – Gestão e Análise Financeira Pessoal
-
-**Equipe Andromeda**
-
-</div>
 
 ## 1. Resumo
 
