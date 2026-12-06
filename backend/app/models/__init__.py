@@ -1,3 +1,7 @@
+from app.models.gold import (
+    ModelMonitoring,
+    TransactionCategory,
+)
 from app.models.ops import (
     AlertState,
     CategoryCorrection,
@@ -5,13 +9,7 @@ from app.models.ops import (
     Profile,
     User,
 )
-
-from app.models.silver import Transaction
-
-from app.models.gold import (
-    ModelMonitoring,
-    TransactionCategory,
-)
+from app.models.silver import ImportTransaction, Transaction
 
 __all__ = [
     "User",
@@ -20,6 +18,7 @@ __all__ = [
     "CategoryCorrection",
     "AlertState",
     "Transaction",
+    "ImportTransaction",
     "TransactionCategory",
     "ModelMonitoring",
 ]

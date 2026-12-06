@@ -1,0 +1,28 @@
+[project]
+name = "finapp-ingestion"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "finapp-common", "fastapi==0.165.0", "uvicorn==0.55.0",
+  "SQLAlchemy>=2.0,<3", "psycopg[binary]>=3.2,<4", "alembic>=1.14,<2",
+  "pwdlib[argon2]>=0.2,<1", "PyJWT>=2.10,<3", "email-validator>=2.2,<3",
+  "python-multipart>=0.0.20,<1", "httpx>=0.28,<1",
+]
+
+[tool.uv.sources]
+finapp-common = { path = "shared", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "reportlab>=4,<5", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "shared"]
+testpaths = ["tests"]
+markers = ["integration: requires disposable PostgreSQL and S3 services"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -143,7 +143,9 @@ a {
   background: #fff;
   color: var(--foreground);
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .form-group input::placeholder {
@@ -278,13 +280,53 @@ a {
 
 .dashboard-card {
   width: 100%;
-  max-width: 520px;
+  max-width: 1000px;
   padding: 40px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
   text-align: center;
+}
+
+.statement-importer {
+  text-align: left;
+  margin-top: 28px;
+}
+.statement-importer > p,
+.statement-importer small {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.statement-importer h3 {
+  margin: 24px 0 12px;
+}
+.import-list {
+  list-style: none;
+  padding: 0;
+}
+.import-list li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.import-list p {
+  margin: 8px 0;
+}
+.transaction-table {
+  overflow-x: auto;
+}
+.transaction-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+.transaction-table th,
+.transaction-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
 }
 
 .dashboard-subtitle {

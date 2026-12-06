@@ -1,10 +1,12 @@
-
 from datetime import date
 from decimal import Decimal
 from uuid import UUID
 
+from app.database import Base
 from sqlalchemy import (
+    CheckConstraint,
     Date,
+    ForeignKey,
     Index,
     Integer,
     Numeric,
@@ -14,8 +16,6 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
-
-from app.database import Base
 
 
 class Transaction(Base):
@@ -64,6 +64,8 @@ class Transaction(Base):
         Numeric(14, 2),
         nullable=False,
     )
+    account_key: Mapped[str] = mapped_column(Text, nullable=False, server_default=text("'legacy'"))
+    source_transaction_id: Mapped[str | None] = mapped_column(Text, nullable=True)
     tx_hash: Mapped[str] = mapped_column(
         Text,
         nullable=False,
@@ -72,4 +74,25 @@ class Transaction(Base):
         Integer,
         nullable=False,
         server_default=text("1"),
+    )
+
+
+class ImportTransaction(Base):
+    __tablename__ = "import_transactions"
+    __table_args__ = (
+        CheckConstraint("row_number > 0", name="import_transactions_row_number_check"),
+        Index("idx_import_transactions_transaction", "transaction_id"),
+        {"schema": "silver"},
+    )
+
+    import_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.imports.import_id"),
+        primary_key=True,
+    )
+    row_number: Mapped[int] = mapped_column(Integer, primary_key=True)
+    transaction_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("silver.transactions.transaction_id"),
+        nullable=False,
     )
