@@ -1,0 +1,113 @@
+[2026-12-05T14:39:51.522+0000] {processor.py:186} INFO - Started process (PID=52) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:39:51.523+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:39:51.526+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:51.525+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:39:57.353+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:39:57.604+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.603+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG:00_smoke_test
+[2026-12-05T14:39:57.619+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.619+0000] {override.py:1912} INFO - Created Permission View: can read on DAG:00_smoke_test
+[2026-12-05T14:39:57.647+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.646+0000] {override.py:1912} INFO - Created Permission View: can edit on DAG:00_smoke_test
+[2026-12-05T14:39:57.671+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.670+0000] {override.py:1912} INFO - Created Permission View: can delete on DAG Run:00_smoke_test
+[2026-12-05T14:39:57.682+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.682+0000] {override.py:1912} INFO - Created Permission View: can create on DAG Run:00_smoke_test
+[2026-12-05T14:39:57.693+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.693+0000] {override.py:1912} INFO - Created Permission View: can read on DAG Run:00_smoke_test
+[2026-12-05T14:39:57.706+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.706+0000] {override.py:1912} INFO - Created Permission View: menu access on DAG Run:00_smoke_test
+[2026-12-05T14:39:57.707+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.707+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:39:57.720+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.719+0000] {dag.py:3262} INFO - Creating ORM DAG for 00_smoke_test
+[2026-12-05T14:39:57.721+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:39:57.721+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:39:57.747+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 6.233 seconds
+[2026-12-05T14:40:28.108+0000] {processor.py:186} INFO - Started process (PID=58) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:40:28.110+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:40:28.112+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:40:28.112+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:40:30.117+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:40:30.148+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:40:30.147+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:40:30.162+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:40:30.162+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:40:30.183+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.082 seconds
+[2026-12-05T14:41:00.744+0000] {processor.py:186} INFO - Started process (PID=64) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:00.746+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:41:00.749+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:00.748+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:02.789+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:02.820+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:02.819+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:41:02.833+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:02.833+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:41:02.874+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.136 seconds
+[2026-12-05T14:41:33.346+0000] {processor.py:186} INFO - Started process (PID=70) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:33.347+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:41:33.350+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:33.349+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:35.343+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:41:35.372+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:35.372+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:41:35.387+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:41:35.387+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:41:35.411+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.071 seconds
+[2026-12-05T14:42:05.949+0000] {processor.py:186} INFO - Started process (PID=76) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:05.950+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:42:05.953+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:05.953+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:07.883+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:07.912+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:07.912+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:42:07.924+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:07.924+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:42:07.947+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.006 seconds
+[2026-12-05T14:42:38.759+0000] {processor.py:186} INFO - Started process (PID=82) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:38.761+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:42:38.763+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:38.763+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:40.643+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:42:40.672+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:40.671+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:42:40.687+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:42:40.687+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:42:40.708+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 1.955 seconds
+[2026-12-05T14:43:11.132+0000] {processor.py:186} INFO - Started process (PID=88) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:11.133+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:43:11.136+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:11.135+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:13.097+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:13.128+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:13.127+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:43:13.142+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:13.141+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:43:13.166+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.041 seconds
+[2026-12-05T14:43:43.710+0000] {processor.py:186} INFO - Started process (PID=94) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:43.712+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:43:43.715+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:43.714+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:45.672+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:43:45.702+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:45.702+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:43:45.717+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:43:45.716+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:43:45.740+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.037 seconds
+[2026-12-05T14:44:16.124+0000] {processor.py:186} INFO - Started process (PID=100) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:16.125+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:44:16.128+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:16.128+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:18.094+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:18.122+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:18.121+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:44:18.136+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:18.135+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:44:18.252+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.134 seconds
+[2026-12-05T14:44:48.696+0000] {processor.py:186} INFO - Started process (PID=106) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:48.697+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:44:48.700+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:48.700+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:50.666+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:44:50.701+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:50.701+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:44:50.719+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:44:50.719+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:44:50.744+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.056 seconds
+[2026-12-05T14:45:21.255+0000] {processor.py:186} INFO - Started process (PID=112) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:21.256+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:45:21.259+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:21.259+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:23.179+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:23.208+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:23.208+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:45:23.220+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:23.220+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:45:23.264+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.016 seconds
+[2026-12-05T14:45:53.695+0000] {processor.py:186} INFO - Started process (PID=132) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:53.697+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:45:53.699+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:53.699+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:55.645+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:45:55.674+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:55.674+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:45:55.687+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:45:55.686+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:45:55.706+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.018 seconds
+[2026-12-05T14:46:26.036+0000] {processor.py:186} INFO - Started process (PID=138) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:46:26.037+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:46:26.040+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:46:26.039+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:46:28.023+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:46:28.054+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:46:28.054+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:46:28.068+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:46:28.068+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:46:28.094+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 2.064 seconds
+[2026-12-05T14:46:58.640+0000] {processor.py:186} INFO - Started process (PID=144) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:46:58.641+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:46:58.643+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:46:58.643+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:47:00.487+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:47:00.515+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:47:00.515+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:47:00.529+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:47:00.528+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:47:00.550+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 1.916 seconds
+[2026-12-05T14:47:31.023+0000] {processor.py:186} INFO - Started process (PID=150) to work on /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:47:31.024+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/00_smoke_test.py for tasks to queue
+[2026-12-05T14:47:31.027+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:47:31.026+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:47:32.901+0000] {processor.py:925} INFO - DAG(s) '00_smoke_test' retrieved from /opt/airflow/dags/00_smoke_test.py
+[2026-12-05T14:47:32.930+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:47:32.929+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-05T14:47:32.942+0000] {logging_mixin.py:190} INFO - [2026-12-05T14:47:32.942+0000] {dag.py:4180} INFO - Setting next_dagrun for 00_smoke_test to None, run_after=None
+[2026-12-05T14:47:32.964+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/00_smoke_test.py took 1.948 seconds
