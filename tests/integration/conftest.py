@@ -47,6 +47,11 @@ def stack():
         )
         conn.exec_driver_sql(migration)
         conn.exec_driver_sql(migration)  # A fresh DB and an existing installation share this SQL.
+        catalog = (
+            ROOT / "shared/finapp_common/sql/category_catalog_v1.sql"
+        ).read_text(encoding="utf-8")
+
+        conn.exec_driver_sql(catalog)
     user_ids = []
 
     def user():

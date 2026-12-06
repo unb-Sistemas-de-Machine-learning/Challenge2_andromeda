@@ -169,3 +169,53 @@ class AlertState(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )
+
+class Category(Base):
+    __tablename__ = "categories"
+    __table_args__ = {"schema": "ops"}
+
+    code: Mapped[str] = mapped_column(Text, primary_key=True)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    display_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("true")
+    )
+
+
+class MovementType(Base):
+    __tablename__ = "movement_types"
+    __table_args__ = {"schema": "ops"}
+
+    code: Mapped[str] = mapped_column(Text, primary_key=True)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    display_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_active: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("true")
+    )
+
+
+class CategoryMovementType(Base):
+    __tablename__ = "category_movement_types"
+    __table_args__ = {"schema": "ops"}
+
+    category_code: Mapped[str] = mapped_column(
+        Text,
+        ForeignKey(
+            "ops.categories.code",
+            onupdate="CASCADE",
+            ondelete="RESTRICT",
+        ),
+        primary_key=True,
+    )
+
+    movement_type_code: Mapped[str] = mapped_column(
+        Text,
+        ForeignKey(
+            "ops.movement_types.code",
+            onupdate="CASCADE",
+            ondelete="RESTRICT",
+        ),
+        primary_key=True,
+    )

@@ -1,4 +1,5 @@
 from app.api.routes.auth import router as auth_router
+from app.api.routes.catalog import router as catalog_router
 from app.api.routes.imports import router as imports_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,7 +29,7 @@ app.add_middleware(
 # Registro das rotas
 app.include_router(auth_router)
 app.include_router(imports_router)
-
+app.include_router(catalog_router)
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request, error):

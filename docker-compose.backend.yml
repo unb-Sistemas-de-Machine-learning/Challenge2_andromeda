@@ -52,6 +52,10 @@ services:
   # DATABASE MIGRATIONS - ALEMBIC
   # ==========================================
 
+  # ==========================================
+  # DATABASE MIGRATIONS - ALEMBIC
+  # ==========================================
+
   migrator:
     build:
       context: .
@@ -59,6 +63,7 @@ services:
 
     volumes:
       - ./backend:/app
+      - ./shared:/shared:ro
 
     command: alembic upgrade head
 
@@ -68,6 +73,7 @@ services:
       DB_NAME: ${POSTGRES_DB}
       MIGRATION_DB_USER: ${POSTGRES_USER}
       MIGRATION_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PYTHONPATH: /shared
 
     depends_on:
       db:
