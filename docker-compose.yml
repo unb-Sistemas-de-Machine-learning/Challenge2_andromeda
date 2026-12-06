@@ -1,0 +1,296 @@
+
+x-airflow-common: &airflow-common
+  image: finapp-airflow:2.10.5
+
+  build:
+    context: ./docker/airflow
+    dockerfile: Dockerfile
+
+  user: "${AIRFLOW_UID:-50000}:0"
+
+  environment: &airflow-environment
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@db:5432/airflow
+
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY}
+
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__PARALLELISM: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__WEBSERVER__BASE_URL: http://localhost:8080
+
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+
+    AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:-admin}
+    AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:-admin@example.com}
+    AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
+
+    PIPELINE_DB_URL: postgresql+psycopg2://pipeline:${PIPELINE_DB_PASSWORD}@db:5432/finapp
+
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+
+    S3_ENDPOINT_URL: http://minio:9000
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+    S3_SECRET_KEY: ${S3_SECRET_KEY}
+    S3_REGION: us-east-1
+
+    AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+    AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+    AWS_DEFAULT_REGION: us-east-1
+    AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+    AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+    PYTHONPATH: /opt/airflow/shared
+
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/logs:/opt/airflow/logs
+    - ./airflow/plugins:/opt/airflow/plugins
+    - ./airflow/config:/opt/airflow/config
+    - ./shared:/opt/airflow/shared:ro
+
+
+services:
+
+  # ==========================================
+  # POSTGRESQL
+  # ==========================================
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      MLFLOW_DB_PASSWORD: ${MLFLOW_DB_PASSWORD}
+      BACKEND_DB_PASSWORD: ${BACKEND_DB_PASSWORD}
+      PIPELINE_DB_PASSWORD: ${PIPELINE_DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  # ==========================================
+  # PGADMIN
+  # ==========================================
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+
+    ports:
+      - "5050:80"
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  # ==========================================
+  # OBJECT STORAGE - SILO
+  # ==========================================
+
+  minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    restart: unless-stopped
+
+    command: server /data --console-address ":9001"
+
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+
+    volumes:
+      - minio_data:/data
+
+
+  # ==========================================
+  # SILO - BUCKET INITIALIZATION
+  # ==========================================
+
+  silo-init:
+    image: finapp-airflow:2.10.5
+    restart: "no"
+
+    entrypoint:
+      - python
+      - /opt/airflow/init_buckets.py
+
+    volumes:
+      - ./docker/silo/init_buckets.py:/opt/airflow/init_buckets.py:ro
+
+    environment:
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      S3_REGION: us-east-1
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+    depends_on:
+      - minio
+
+
+  # ==========================================
+  # MLFLOW
+  # ==========================================
+
+  mlflow:
+    image: finapp-mlflow:2.20.3
+
+    build:
+      context: ./docker/mlflow
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - postgresql+psycopg2://mlflow:${MLFLOW_DB_PASSWORD}@db:5432/mlflow
+      - --serve-artifacts
+      - --artifacts-destination
+      - s3://mlflow
+
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
+
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+      silo-init:
+        condition: service_completed_successfully
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=5)"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  # ==========================================
+  # AIRFLOW - METADATA INITIALIZATION
+  # ==========================================
+
+  airflow-init:
+    <<: *airflow-common
+
+    restart: "no"
+
+    command:
+      - bash
+      - /opt/airflow/init.sh
+
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./airflow/config:/opt/airflow/config
+      - ./shared:/opt/airflow/shared:ro
+      - ./docker/airflow/init.sh:/opt/airflow/init.sh:ro
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  # ==========================================
+  # AIRFLOW - WEBSERVER
+  # ==========================================
+
+  airflow-webserver:
+    <<: *airflow-common
+
+    command: airflow webserver
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    restart: unless-stopped
+
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+
+  # ==========================================
+  # AIRFLOW - SCHEDULER
+  # ==========================================
+
+  airflow-scheduler:
+    <<: *airflow-common
+
+    command: airflow scheduler
+
+    restart: unless-stopped
+
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      silo-init:
+        condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
+
+
+# ==========================================
+# PERSISTENT VOLUMES
+# ==========================================
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  minio_data:
