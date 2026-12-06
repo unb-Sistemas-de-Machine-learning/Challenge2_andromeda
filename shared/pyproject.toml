@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finapp-common"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.10,<3", "pdfplumber>=0.11,<0.12", "ofxparse==0.21",
+  "SQLAlchemy>=1.4,<3", "boto3>=1.35,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["finapp_common*"]
+
+[tool.setuptools.package-data]
+finapp_common = ["sql/*.sql"]

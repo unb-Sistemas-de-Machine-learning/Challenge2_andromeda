@@ -18,22 +18,22 @@ Qual problema resolve? O que foi implementado ou alterado? -->
 <!-- Descreva as principais alterações, organizadas por componente ou funcionalidade. -->
 
 ### Backend
-- [ ] 
+- [ ]
 
 ### Frontend
-- [ ] 
+- [ ]
 
 ### Banco de dados
-- [ ] 
+- [ ]
 
 ### Infraestrutura / DevOps
-- [ ] 
+- [ ]
 
 ### Machine Learning / Pipelines
-- [ ] 
+- [ ]
 
 ### Documentação
-- [ ] 
+- [ ]
 
 ## 3. Testes e validações
 
@@ -65,9 +65,9 @@ Caso não existam alterações arquiteturais, informe: Não se aplica.
 
 <!-- Descreva os passos necessários para reproduzir e validar as alterações. -->
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## 6. Evidências visuais
 

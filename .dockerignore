@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.venv
+**/__pycache__
+**/*.egg-info
+**/build
+**/node_modules
+**/.next
+artifacts
+data/private
+airflow/logs
+.pytest_cache
+.ruff_cache

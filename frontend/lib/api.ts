@@ -1,6 +1,5 @@
 // Endereço base da API
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 // Tipos de autenticação
 
@@ -40,12 +39,80 @@ async function handleResponse<T>(response: Response): Promise<T> {
 
     const message = Array.isArray(detail)
       ? detail.map((error) => error.msg).join(", ")
-      : detail ?? `Erro na API: ${response.status}`;
+      : (detail ?? `Erro na API: ${response.status}`);
 
     throw new Error(message);
   }
 
   return data as T;
+}
+
+export interface ImportResponse {
+  import_id: string;
+  source: string;
+  account_key: string;
+  status: string;
+  error_code: string | null;
+  reference_year: number | null;
+  rows_total: number | null;
+  rows_inserted: number | null;
+  rows_duplicate: number | null;
+  dispatch: string;
+}
+
+export interface SilverTransaction {
+  transaction_id: string;
+  data: string;
+  nome: string;
+  valor: string;
+  categoria: null;
+}
+
+export async function uploadStatement(
+  file: File,
+  account: string,
+  year: string,
+) {
+  const body = new FormData();
+  body.append("arquivo", file);
+  body.append("account_key", account);
+  if (year) body.append("reference_year", year);
+  return handleResponse<ImportResponse>(
+    await fetch(`${API_BASE_URL}/imports`, {
+      method: "POST",
+      credentials: "include",
+      body,
+    }),
+  );
+}
+
+export async function listImports() {
+  return handleResponse<ImportResponse[]>(
+    await fetch(`${API_BASE_URL}/imports`, {
+      credentials: "include",
+      cache: "no-store",
+    }),
+  );
+}
+
+export async function getImportTransactions(id: string) {
+  return handleResponse<SilverTransaction[]>(
+    await fetch(`${API_BASE_URL}/imports/${id}/transactions`, {
+      credentials: "include",
+      cache: "no-store",
+    }),
+  );
+}
+
+export async function retryImport(id: string, year?: string) {
+  return handleResponse<ImportResponse>(
+    await fetch(`${API_BASE_URL}/imports/${id}/retry`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(year ? { reference_year: Number(year) } : {}),
+    }),
+  );
 }
 
 // Verificar saúde do backend
@@ -62,7 +129,7 @@ export async function getHealth(): Promise<HealthResponse> {
 // Cadastrar usuário
 
 export async function registerUser(
-  payload: RegisterRequest
+  payload: RegisterRequest,
 ): Promise<UserResponse> {
   const response = await fetch(`${API_BASE_URL}/auth/register`, {
     method: "POST",
@@ -77,9 +144,7 @@ export async function registerUser(
 
 // Realizar login
 
-export async function loginUser(
-  payload: LoginRequest
-): Promise<UserResponse> {
+export async function loginUser(payload: LoginRequest): Promise<UserResponse> {
   const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: "POST",
     headers: {
