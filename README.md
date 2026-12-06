@@ -1,6 +1,9 @@
 # Universidade de Brasília – UnB <br>Faculdade de Ciências e Tecnologias em Engenharia – FCTE <br> Tópicos Especiais de Engenharia de Software (FGA0134)<br> Semestre 2026.2 <br> <br> <div align="center">Challenge 2 - Equipe Andromeda</div>
 
 
+Consulte a [documentação detalhada da arquitetura](docs/arquitetura.md) para
+entender os componentes, os fluxos de dados e o estado atual das integrações.
+
 ## 1. Resumo
 
 O **FinApp** é uma aplicação web acadêmica para gestão e análise financeira pessoal. O sistema foi projetado para receber extratos bancários em CSV, padronizar as transações, classificá-las por regras e técnicas de Machine Learning e apresentar informações financeiras em dashboards.

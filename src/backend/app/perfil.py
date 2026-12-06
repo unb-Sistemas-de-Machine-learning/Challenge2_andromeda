@@ -1,4 +1,9 @@
 
+from typing import Any
+
+
+QUESTIONNAIRE_VERSION = "v1"
+
 PERFIS = {
     "Construtor": 0,
     "Camaleão": 0,
@@ -214,7 +219,7 @@ PERGUNTAS = [
 ]
 
 
-def aplicar_questionario():
+def aplicar_questionario() -> list[int | None]:
     respostas = []
 
     print("=" * 60)
@@ -248,22 +253,35 @@ def aplicar_questionario():
         if escolha == 0:
             respostas.append(None)
         else:
-            respostas.append(
-                questao["opcoes"][escolha - 1][1]
-            )
+            respostas.append(escolha)
 
     return respostas
 
 
-def classificar_respostas(respostas):
+def classificar_respostas(respostas: list[int | None]) -> dict[str, Any]:
+    if len(respostas) != len(PERGUNTAS):
+        raise ValueError(f"Informe exatamente {len(PERGUNTAS)} respostas.")
+
     pontuacao = PERFIS.copy()
     respostas_validas = 0
 
-    for resposta in respostas:
-        if resposta is None:
+    for indice_pergunta, escolha in enumerate(respostas):
+        if escolha is None:
             continue
 
+        if isinstance(escolha, bool) or not isinstance(escolha, int):
+            raise ValueError("Cada resposta deve ser um número inteiro ou nula.")
+        if escolha == 0:
+            continue
+
+        opcoes = PERGUNTAS[indice_pergunta]["opcoes"]
+        if not 1 <= escolha <= len(opcoes):
+            raise ValueError(
+                f"Resposta da pergunta {indice_pergunta + 1} fora do intervalo."
+            )
+
         respostas_validas += 1
+        resposta = opcoes[escolha - 1][1]
 
         for perfil, pontos in resposta.items():
             pontuacao[perfil] += pontos
