@@ -1,4 +1,4 @@
-// Regras de apresentação das telas de Login e Cadastro.
+// Regras de apresentação das telas de Login e Cadastro e da sessão.
 // Não faz chamadas à API: as requisições continuam em lib/api.ts.
 
 import type { FormAlertTone } from "@/components/ui/forms";
@@ -124,3 +124,60 @@ export const registerSuccessAlert: AuthAlert = {
   title: "Conta criada.",
   description: "Entre com seu e-mail e senha para continuar.",
 };
+
+// Sessão
+
+export const authRoutes = {
+  login: "/login",
+  cadastro: "/cadastro",
+} as const;
+
+// Resposta 401 de get_current_user (backend/app/api/dependencies.py): cookie
+// ausente, JWT expirado ou inválido. lib/api.ts só repassa a mensagem.
+const EXPIRED_SESSION_MESSAGE = "Invalid or expired authentication token.";
+
+export function isUnauthorizedError(error: unknown) {
+  return error instanceof Error && error.message === EXPIRED_SESSION_MESSAGE;
+}
+
+// Motivo exibido no login ao chegar por redirecionamento (?sessao=).
+export type SessionNotice = "expirada" | "encerrada";
+
+export const sessionNoticeAlerts: Record<SessionNotice, AuthAlert> = {
+  expirada: {
+    tone: "warning",
+    title: "Sua sessão expirou.",
+    description: "Entre novamente para continuar de onde parou.",
+  },
+  encerrada: {
+    tone: "success",
+    title: "Você saiu da sua conta.",
+  },
+};
+
+export function parseSessionNotice(value: string | undefined): SessionNotice | null {
+  return value === "expirada" || value === "encerrada" ? value : null;
+}
+
+// Destino após o login (?proximo=). Só caminhos internos, para não virar
+// redirecionamento aberto para outro site.
+export function safeNextPath(value: string | undefined, fallback = "/dashboard") {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
+    return fallback;
+  }
+  const path = value.split("?")[0];
+  if (path === authRoutes.login || path === authRoutes.cadastro) return fallback;
+  return value;
+}
+
+// Link de login que volta para a página atual depois da autenticação.
+export function loginUrl(next: string, notice?: SessionNotice) {
+  const params = new URLSearchParams({ proximo: next });
+  if (notice) params.set("sessao", notice);
+  return `${authRoutes.login}?${params}`;
+}
+
+// A API não retorna nome (C22): o avatar usa a inicial do e-mail.
+export function emailInitial(email: string) {
+  return (email.trim().charAt(0) || "?").toUpperCase();
+}

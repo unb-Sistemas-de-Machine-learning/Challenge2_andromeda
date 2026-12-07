@@ -156,6 +156,7 @@ a.navItemActive:hover {
 
 .logout {
   display: inline-flex;
+  flex-shrink: 0;
   padding: 0;
   background: transparent;
   border: 0;
@@ -163,8 +164,26 @@ a.navItemActive:hover {
 }
 
 .logout:disabled {
-  cursor: not-allowed;
-  opacity: 1;
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.logout:not(:disabled) {
+  cursor: pointer;
+}
+
+.logout:not(:disabled):hover {
+  color: var(--color-text-primary);
+}
+
+.userText > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoutError {
+  padding: 0 var(--space-4);
+  color: var(--color-status-danger-fg);
 }
 
 .secondary {

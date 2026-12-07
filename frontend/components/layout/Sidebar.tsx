@@ -5,12 +5,14 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
+import { useSession } from "@/components/auth/SessionProvider";
 import { ButtonLink } from "@/components/ui/Button";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/primitives";
+import { emailInitial } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { routes } from "@/lib/routes";
-import { currentUser, getSidebarMock } from "@/mocks/session";
+import { getSidebarMock } from "@/mocks/session";
 
 import styles from "./Sidebar.module.css";
 
@@ -65,6 +67,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
+  const { user, logout, loggingOut, logoutError } = useSession();
 
   const estado = searchParams.get("estado");
   const sidebar = getSidebarMock(estado);
@@ -152,25 +155,37 @@ export default function Sidebar() {
           </p>
         </section>
 
+        {/* A API não retorna nome (C22): mostra só o e-mail da conta. */}
         <div className={styles.user}>
-          <Avatar initials={currentUser.initials} />
+          <Avatar initials={emailInitial(user.email)} />
           <div className={styles.userText}>
-            <span className="t-small-strong">{currentUser.name}</span>
-            <span className={`t-caption ${styles.tertiary}`}>
-              {currentUser.subtitle}
+            <span className="t-small-strong" title={user.email}>
+              {user.email}
+            </span>
+            <span
+              className={`t-caption ${styles.tertiary}`}
+              title={`Conta criada em ${new Date(user.created_at).toLocaleDateString("pt-BR")}`}
+            >
+              Desde {new Date(user.created_at).toLocaleDateString("pt-BR")}
             </span>
           </div>
-          {/* Sem integração com a sessão nesta etapa: a autenticação não é alterada. */}
           <button
             type="button"
             className={styles.logout}
-            disabled
-            title="Sair (disponível após a integração com a sessão)"
+            onClick={() => void logout()}
+            disabled={loggingOut}
+            aria-busy={loggingOut || undefined}
+            title="Sair"
           >
             <Icon name="log-out" size={20} />
-            <span className="sr-only">Sair</span>
+            <span className="sr-only">{loggingOut ? "Saindo…" : "Sair"}</span>
           </button>
         </div>
+        {logoutError && (
+          <p className={`t-caption ${styles.logoutError}`} role="alert">
+            {logoutError}
+          </p>
+        )}
       </div>
     </aside>
   );

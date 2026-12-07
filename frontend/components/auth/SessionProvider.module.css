@@ -1,0 +1,16 @@
+/* Tela intermediária enquanto a sessão é confirmada em /auth/me */
+
+.gate {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-32) var(--space-16);
+  background: var(--color-bg-canvas);
+}
+
+.loading {
+  color: var(--color-text-secondary);
+  text-align: center;
+}
