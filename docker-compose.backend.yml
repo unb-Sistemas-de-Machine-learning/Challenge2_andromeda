@@ -52,10 +52,6 @@ services:
   # DATABASE MIGRATIONS - ALEMBIC
   # ==========================================
 
-  # ==========================================
-  # DATABASE MIGRATIONS - ALEMBIC
-  # ==========================================
-
   migrator:
     build:
       context: .
