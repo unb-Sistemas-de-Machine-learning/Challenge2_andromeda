@@ -13,12 +13,15 @@ import unicodedata
 import numpy as np
 import pandas as pd
 from scipy.sparse import hstack
-from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin, clone
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import Pipeline
+from sklearn.svm import LinearSVC
+
+from finapp_common.ml.families import normalize_name
 
 
 REQUIRED_INPUT_COLUMNS = ("description_norm",)
@@ -200,13 +203,45 @@ def build_model(spec: dict, random_state: int = 42) -> Pipeline:
         )
     elif algorithm == "complement_nb":
         classifier = ComplementNB(alpha=float(spec["alpha"]))
+    elif algorithm == "linear_svm":
+        classifier = LinearSVC(C=float(spec["C"]), random_state=random_state)
     else:
         raise ValueError(f"Algoritmo desconhecido: {algorithm}")
 
     features = TransactionTextFeatures(
         representation=spec["representation"],
+        min_df=int(spec.get("min_df", 2)),
     )
     return Pipeline([("features", features), ("classifier", classifier)])
+
+
+class KnownNameHybrid(BaseEstimator, ClassifierMixin):
+    """Exact normalized-name lookup backed by a recipient-only classifier."""
+
+    def __init__(self, fallback):
+        self.fallback = fallback
+
+    def fit(self, X: pd.DataFrame, y):
+        frame = _validate_frame(X)
+        labels = list(y)
+        if len(frame) != len(labels):
+            raise ValueError("Rótulos e destinatários têm tamanhos diferentes.")
+        self.lookup_ = {}
+        for name, label in zip(frame["description_norm"], labels):
+            key = normalize_name(name)
+            if key in self.lookup_ and self.lookup_[key] != label:
+                raise ValueError(f"Rótulos conflitantes para {name!r}")
+            self.lookup_[key] = label
+        self.fallback_ = clone(self.fallback).fit(frame, labels)
+        return self
+
+    def predict(self, X: pd.DataFrame):
+        frame = _validate_frame(X)
+        predicted = self.fallback_.predict(frame).tolist()
+        return np.asarray([
+            self.lookup_.get(normalize_name(name), candidate)
+            for name, candidate in zip(frame["description_norm"], predicted)
+        ])
 
 
 def calculate_metrics(y_true, y_pred, labels: list[str]) -> dict:

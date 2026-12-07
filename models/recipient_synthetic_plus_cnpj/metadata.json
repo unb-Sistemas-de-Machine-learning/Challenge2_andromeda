@@ -1,0 +1,44 @@
+{
+  "source_version": "v3-7e3c17df7421",
+  "source_sha256": "e047262e69ffa4600668c44b8d4feb92ed9c78420cad92ea7a6030e3ebd99ae4",
+  "model_spec": {
+    "name": "svm_combined_c1_min_df1",
+    "algorithm": "linear_svm",
+    "representation": "combined",
+    "C": 1.0,
+    "min_df": 1
+  },
+  "synthetic_development_names": 595,
+  "cnpj_initial_names": 558,
+  "cnpj_added_names": 210,
+  "cnpj_added_by_category": {
+    "LAZER": 30,
+    "SAUDE": 30,
+    "ALIMENTACAO": 30,
+    "OUTRAS_DESPESAS": 30,
+    "EDUCACAO": 30,
+    "CASA_SERVIÇOS": 30,
+    "TRANSPORTE": 30
+  },
+  "cnpj_excluded_due_to_synthetic_or_real_family": 2,
+  "cnpj_excluded_by_class_cap": 346,
+  "real_evaluation_status": "exploratory_previously_inspected",
+  "baseline_retrained": {
+    "rows": 232,
+    "accuracy": 0.34051724137931033,
+    "macro_f1": 0.2624131442551387,
+    "macro_f1_present": 0.3061486682976618,
+    "unique_accuracy": 0.31343283582089554,
+    "unique_macro_f1_present": 0.34208401950337436
+  },
+  "candidate": {
+    "rows": 232,
+    "accuracy": 0.44396551724137934,
+    "macro_f1": 0.29375771057337285,
+    "macro_f1_present": 0.3427173290022683,
+    "unique_accuracy": 0.4626865671641791,
+    "unique_macro_f1_present": 0.45516130280895645
+  },
+  "historical_registered_accuracy": 0.34051724137931033,
+  "historical_registered_macro_f1_present_classes": 0.3061486682976618
+}
