@@ -9,6 +9,7 @@ requires-python = ">=3.12"
 dependencies = [
   "pydantic>=2.10,<3", "pdfplumber>=0.11,<0.12", "ofxparse==0.21",
   "SQLAlchemy>=1.4,<3", "boto3>=1.35,<2",
+  "numpy>=2,<3", "scikit-learn>=1.5,<2",
 ]
 
 [tool.setuptools.packages.find]
