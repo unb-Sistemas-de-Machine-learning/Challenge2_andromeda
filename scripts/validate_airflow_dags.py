@@ -27,7 +27,7 @@ def main() -> int:
         failures.append(f"Expected DAGs were not loaded: {sorted(missing)}")
 
     for dag_id in AUTOMATIC_DAGS & dag_ids:
-        dag = dag_bag.get_dag(dag_id)
+        dag = dag_bag.dags.get(dag_id)
         if dag is not None and dag.is_paused_upon_creation:
             failures.append(f"{dag_id} is configured to start paused.")
 
