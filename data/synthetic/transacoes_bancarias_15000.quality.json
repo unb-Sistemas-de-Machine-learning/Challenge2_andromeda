@@ -1,0 +1,166 @@
+{
+  "synthetic_data_notice": "Dados fictícios; não representam transações bancárias observadas nem sua distribuição real.",
+  "source": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\data\\reference\\7categorias_base_de_nomes.csv",
+  "source_sha256": "9c17b0830190ed3969e1de4997f6b952d16ae2f6876553f203ee7db6fafb3802",
+  "source_rows": 700,
+  "source_categories": [
+    "ALIMENTACAO",
+    "CASA_SERVIÇOS",
+    "EDUCACAO",
+    "LAZER",
+    "OUTRAS_DESPESAS",
+    "SAUDE",
+    "TRANSPORTE"
+  ],
+  "output": "C:\\Users\\dvmrn\\Repositórios\\Challenge2_andromeda\\data\\synthetic\\transacoes_bancarias_15000.csv",
+  "output_sha256": "e047262e69ffa4600668c44b8d4feb92ed9c78420cad92ea7a6030e3ebd99ae4",
+  "output_rows": 15000,
+  "seed": 42,
+  "start_date": "2025-12-01",
+  "months": 12,
+  "ranges_cents": {
+    "ALIMENTACAO": [
+      [
+        800,
+        9000
+      ],
+      [
+        4000,
+        30000
+      ],
+      [
+        15000,
+        100000
+      ]
+    ],
+    "TRANSPORTE": [
+      [
+        700,
+        9000
+      ],
+      [
+        4000,
+        35000
+      ],
+      [
+        17000,
+        120000
+      ]
+    ],
+    "CASA_SERVIÇOS": [
+      [
+        1000,
+        10000
+      ],
+      [
+        5000,
+        45000
+      ],
+      [
+        20000,
+        150000
+      ]
+    ],
+    "LAZER": [
+      [
+        900,
+        10000
+      ],
+      [
+        4000,
+        35000
+      ],
+      [
+        18000,
+        120000
+      ]
+    ],
+    "EDUCACAO": [
+      [
+        1000,
+        11000
+      ],
+      [
+        5000,
+        45000
+      ],
+      [
+        20000,
+        150000
+      ]
+    ],
+    "SAUDE": [
+      [
+        900,
+        11000
+      ],
+      [
+        4000,
+        40000
+      ],
+      [
+        18000,
+        140000
+      ]
+    ],
+    "OUTRAS_DESPESAS": [
+      [
+        900,
+        11000
+      ],
+      [
+        4000,
+        40000
+      ],
+      [
+        18000,
+        140000
+      ]
+    ]
+  },
+  "range_weights": [
+    55,
+    35,
+    10
+  ],
+  "checks": [
+    "count",
+    "required_fields",
+    "source_membership",
+    "category_mapping",
+    "category_balance",
+    "entity_coverage",
+    "positive_cents",
+    "valid_datetimes",
+    "no_duplicate_rows",
+    "four_columns",
+    "csv_reread",
+    "reproducibility"
+  ],
+  "categories": {
+    "OUTRAS_DESPESAS": 2143,
+    "ALIMENTACAO": 2143,
+    "EDUCACAO": 2143,
+    "CASA_SERVIÇOS": 2143,
+    "TRANSPORTE": 2142,
+    "SAUDE": 2143,
+    "LAZER": 2143
+  },
+  "entities": 700,
+  "transactions_per_entity": {
+    "min": 21,
+    "median": 21.0,
+    "max": 22
+  },
+  "amount_brl": {
+    "min": "6.26",
+    "mean": "179.18",
+    "median": "84.455",
+    "max": "1822.64"
+  },
+  "first_transaction": "2025-12-01T06:10:37",
+  "last_transaction": "2026-11-30T23:59:13",
+  "invalid_rows": 0,
+  "duplicate_rows": 0,
+  "discarded_rows": 0
+}
