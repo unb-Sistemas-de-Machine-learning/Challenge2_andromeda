@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
 import { DisclaimerFooter } from "@/components/ui/primitives";
 import {
   addMonths,
@@ -36,6 +37,8 @@ export default function DashboardView({ data }: { data: PopulatedDashboard }) {
     to: data.currentMonth,
   });
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  // Contador da Central de alertas: cai quando um alerta é tratado em T13.
+  const pendingAlerts = usePendingAlertsCount(data.state);
 
   const selectedMonths = periodWindow(period, data.currentMonth, custom);
   const summary = summarizePeriod(data.monthlyTotals, selectedMonths);
@@ -123,7 +126,7 @@ export default function DashboardView({ data }: { data: PopulatedDashboard }) {
         />
         <AlertsCard
           items={alertsInWindow(data.alerts.items, selectedMonths)}
-          pendingCount={data.alerts.pendingCount}
+          pendingCount={pendingAlerts}
           pendingAnalyses={data.alerts.pendingAnalyses}
         />
       </div>

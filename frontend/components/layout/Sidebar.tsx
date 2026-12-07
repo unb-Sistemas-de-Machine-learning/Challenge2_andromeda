@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
 import { ButtonLink } from "@/components/ui/Button";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/primitives";
@@ -65,7 +66,10 @@ export default function Sidebar() {
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
 
-  const sidebar = getSidebarMock(searchParams.get("estado"));
+  const estado = searchParams.get("estado");
+  const sidebar = getSidebarMock(estado);
+  // Pendentes da Central de alertas, já descontando o que foi tratado na sessão.
+  const alertsPending = usePendingAlertsCount(estado);
 
   const menu: NavItem[] = [
     { label: "Dashboard", icon: "dashboard", href: routes.dashboard },
@@ -75,7 +79,7 @@ export default function Sidebar() {
       label: "Alertas",
       icon: "bell",
       href: routes.alertas,
-      counter: sidebar.alertsPending,
+      counter: alertsPending,
     },
     { label: "Economia", icon: "wallet", href: routes.economia },
     { label: "Objetivos", icon: "target", href: routes.objetivos },

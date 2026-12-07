@@ -1,0 +1,385 @@
+/* Central de alertas (Figma 116:343: T13, sete estados) */
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Totals (Figma 116:464) */
+
+.totals {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.statLabel {
+  color: var(--color-text-secondary);
+}
+
+.level-danger {
+  color: var(--color-status-danger-fg);
+}
+
+.level-warning {
+  color: var(--color-status-warning-fg);
+}
+
+.level-info {
+  color: var(--color-status-info-fg);
+}
+
+/* Card / Filtros (Figma 116:477) */
+
+.filtersCard {
+  gap: var(--space-12);
+}
+
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-16);
+}
+
+.statusFilter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.filterLabel {
+  color: var(--color-text-primary);
+}
+
+.typeFilter {
+  flex: 0 1 300px;
+  min-width: 220px;
+}
+
+.period {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+  padding-bottom: 10px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.period > :first-child {
+  color: var(--color-icon-default);
+}
+
+/* Lista */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* Alert Detail Card (Figma 115:512) */
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.iconTile {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
+.iconTile-danger {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.iconTile-warning {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
+}
+
+.iconTile-info {
+  background: var(--color-status-info-bg);
+  color: var(--color-status-info-fg);
+}
+
+.titleColumn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.right {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-6);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+
+.evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+/* Evidência: comparação com a mediana */
+
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.compareRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.compareLabel {
+  flex: 0 0 200px;
+  color: var(--color-text-secondary);
+}
+
+.compareTrack {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.bar {
+  flex-shrink: 0;
+  width: calc(var(--ratio) * min(560px, 100% - 110px));
+  height: 10px;
+  border-radius: 4px;
+}
+
+.barCurrent {
+  background: var(--color-status-danger-solid);
+}
+
+.barBaseline {
+  background: var(--color-border-strong);
+}
+
+/* Evidência: características da compra incomum */
+
+.characteristics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.characteristics > li {
+  padding: var(--space-6) 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+/* Evidência: cobranças lado a lado */
+
+.sideBySide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.charge {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-12) 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.gap {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Evidência: série mensal */
+
+.series {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seriesItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.seriesBar {
+  width: 36px;
+  border-radius: 4px;
+  background: var(--color-border-strong);
+}
+
+.seriesBarHighlight {
+  background: var(--color-status-info-solid);
+}
+
+.method {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  color: var(--color-text-tertiary);
+}
+
+.method > :first-child {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Responsividade */
+
+@media (max-width: 899px) {
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .period {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+
+  .sideBySide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gap {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .compareRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .compareLabel {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 599px) {
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .right {
+    flex-basis: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .typeFilter {
+    flex: 1 1 100%;
+  }
+
+  .statusFilter {
+    max-width: 100%;
+  }
+
+  .statusFilter > :last-child {
+    overflow-x: auto;
+  }
+
+  /* Valores sem quebra; a série rola dentro da evidência se faltar espaço. */
+  .series {
+    gap: var(--space-8);
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+
+  .seriesItem {
+    white-space: nowrap;
+  }
+
+  .seriesBar {
+    width: 28px;
+  }
+}
