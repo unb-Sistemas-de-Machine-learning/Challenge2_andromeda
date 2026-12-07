@@ -427,3 +427,185 @@ a.textLink:hover {
   background: var(--color-bg-brand-subtle);
   color: var(--color-text-brand);
 }
+
+/* Skeleton (carregamento) */
+
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* State Panel (Figma 103:322): vazio, sem resultados ou erro */
+
+.statePanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-40) var(--space-24);
+  text-align: center;
+}
+
+.statePanelIcon {
+  display: inline-flex;
+  padding: var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.statePanelIcon-danger {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.statePanelTitle {
+  color: var(--color-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+}
+
+.statePanelText {
+  max-width: 480px;
+  color: var(--color-text-secondary);
+}
+
+.statePanelActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+/* Toast (Figma 101:446): fixado no canto inferior direito */
+
+.toast {
+  position: fixed;
+  right: var(--space-32);
+  bottom: var(--space-32);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: min(440px, calc(100vw - 2 * var(--space-16)));
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-raised);
+}
+
+.toastIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+.toastIcon-error {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.toastText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.toastText > :last-child {
+  color: var(--color-text-secondary);
+}
+
+.toastClose {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-icon-default);
+}
+
+.toastClose:hover {
+  background: var(--color-bg-subtle);
+}
+
+@media (max-width: 599px) {
+  .toast {
+    right: var(--space-16);
+    bottom: var(--space-16);
+  }
+}
+
+/* Pagination (Figma 101:404) */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-16);
+}
+
+.paginationRange {
+  color: var(--color-text-secondary);
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: var(--space-6) 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.page:hover:not(:disabled):not([aria-current="page"]) {
+  background: var(--color-bg-subtle);
+}
+
+.page[aria-current="page"] {
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.page:disabled {
+  opacity: 0.4;
+}
+
+.pageGap {
+  padding: var(--space-6) 10px;
+  color: var(--color-text-tertiary);
+}

@@ -8,7 +8,7 @@ export const routes = {
   // A importação de extratos existe hoje na área logada da página inicial
   // (StatementImporter). A tela dedicada (T6) fica a cargo de outra frente.
   importar: "/",
-  transacoes: null,
+  transacoes: "/transacoes",
   recorrentes: null,
   alertas: null,
   economia: null,

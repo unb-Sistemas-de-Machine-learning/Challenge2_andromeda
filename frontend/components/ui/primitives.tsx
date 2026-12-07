@@ -194,3 +194,22 @@ export function IconTile({
     </span>
   );
 }
+
+// Bloco de carregamento (Skeleton do Figma).
+export function Skeleton({
+  width,
+  height = 12,
+  radius,
+}: {
+  width: number | string;
+  height?: number;
+  radius?: number;
+}) {
+  return (
+    <span
+      className={styles.skeleton}
+      style={{ width, height, ...(radius !== undefined ? { borderRadius: radius } : {}) }}
+      aria-hidden="true"
+    />
+  );
+}

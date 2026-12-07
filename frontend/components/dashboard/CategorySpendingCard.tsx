@@ -5,12 +5,19 @@ import Icon from "@/components/ui/Icon";
 import { ProgressBar } from "@/components/ui/primitives";
 import { rankCategories } from "@/lib/dashboard";
 import { formatCurrency, formatPercent } from "@/lib/format";
+import { routes } from "@/lib/routes";
 import type { CategorySpending } from "@/mocks/dashboard/types";
 
-import { TRANSACTIONS_ANCHOR } from "./RecentTransactionsCard";
 import styles from "./dashboard.module.css";
 
 const OTHER = "Outros";
+
+// Tela de Transações (T11), já filtrada pela categoria selecionada (US04.02).
+function transactionsHref(category: string | null) {
+  if (!category) return routes.transacoes;
+  const query = new URLSearchParams({ categoria: category, origem: "dashboard" });
+  return `${routes.transacoes}?${query}`;
+}
 
 // Paleta das categorias por posição; "Outros" usa sempre o tom neutro.
 function categoryColors(names: string[]) {
@@ -45,7 +52,7 @@ export default function CategorySpendingCard({
       <CardHeader
         title="Gastos por categoria"
         subtitle={subtitle}
-        action={{ label: "Ver transações", href: `#${TRANSACTIONS_ANCHOR}` }}
+        action={{ label: "Ver transações", href: transactionsHref(selected) }}
       />
 
       {ranked.length > 0 ? (
