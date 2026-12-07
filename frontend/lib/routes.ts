@@ -11,6 +11,6 @@ export const routes = {
   transacoes: "/transacoes",
   recorrentes: "/recorrentes",
   alertas: "/alertas",
-  economia: null,
+  economia: "/economia",
   objetivos: null,
 } as const satisfies Record<string, string | null>;
