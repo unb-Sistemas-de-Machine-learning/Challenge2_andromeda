@@ -1,0 +1,106 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: 400px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.stepNext,
+.securityNote {
+  color: var(--color-text-tertiary);
+}
+
+.title {
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.link:hover:not([aria-disabled="true"]) {
+  text-decoration: underline;
+}
+
+.link[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+.securityNote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+@media (max-width: 1023px) {
+  .form {
+    gap: var(--space-20);
+    margin: 0 auto;
+  }
+
+  .heading {
+    gap: var(--space-6);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  /* No mobile o texto de apoio do cadastro é mais curto. */
+  .desktopOnly,
+  .divider {
+    display: none;
+  }
+}

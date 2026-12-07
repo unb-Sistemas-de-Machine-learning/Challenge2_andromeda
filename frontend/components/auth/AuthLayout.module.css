@@ -1,0 +1,251 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-surface);
+}
+
+/* Logo (Figma 91:259, Dark) */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.logoMark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-brand);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.logoName {
+  color: var(--color-text-on-brand);
+}
+
+.logoTagline,
+.onBrandMuted {
+  color: var(--color-text-on-brand-muted);
+}
+
+/* Painel de produto (desktop) */
+
+.productPanel {
+  display: flex;
+  flex: 1 1 736px;
+  flex-direction: column;
+  gap: var(--space-40);
+  min-width: 0;
+  padding: var(--space-40) 56px;
+  background: var(--color-bg-brand-strong);
+}
+
+.pitch {
+  display: flex;
+  margin-block: auto;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: 624px;
+}
+
+.headline {
+  color: var(--color-text-on-brand);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -0.8px;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  color: var(--color-text-on-brand);
+}
+
+.check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-brand-hover);
+  color: var(--color-icon-on-brand);
+}
+
+/* Prévia do produto */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.previewLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-on-brand-muted);
+}
+
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.kpiHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.kpiLabel {
+  flex: 1;
+  color: var(--color-text-secondary);
+}
+
+.kpiComparison {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.alertItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.alertContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.alertTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.alertTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.alertDescription {
+  color: var(--color-text-secondary);
+}
+
+.alertMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-4);
+  color: var(--color-text-tertiary);
+}
+
+/* Painel do formulário */
+
+.formPanel {
+  display: flex;
+  flex: 1 1 704px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-40);
+}
+
+/* Cabeçalho compacto (mobile) */
+
+.mobileHeader {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .productPanel {
+    display: none;
+  }
+
+  .mobileHeader {
+    display: block;
+    padding: 48px var(--space-20) var(--space-24);
+    background: var(--color-bg-brand-strong);
+  }
+
+  .mobileHeaderInner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .mobileHeadline {
+    color: var(--color-text-on-brand);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: -0.2px;
+  }
+
+  .formPanel {
+    flex: none;
+    align-items: flex-start;
+    padding: var(--space-24) var(--space-20);
+  }
+}
