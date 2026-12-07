@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 
 import ApiStatus from "@/components/ApiStatus";
+import ProfileQuestionnaire from "@/components/ProfileQuestionnaire";
 import StatementImporter from "@/components/StatementImporter";
 import {
   loginUser,
@@ -161,6 +162,7 @@ export default function Home() {
             <strong>{session.email}</strong>
           </div>
 
+          <ProfileQuestionnaire userId={session.user_id} />
           <StatementImporter />
 
           {error && (

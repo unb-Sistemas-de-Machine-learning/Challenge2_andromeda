@@ -5,6 +5,7 @@ import json
 import unicodedata
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -25,6 +26,18 @@ class GoldInput(BaseModel):
     nome: str = Field(min_length=1)
     valor: Decimal = Field(max_digits=14, decimal_places=2, allow_inf_nan=False)
     categoria: None = None
+
+
+class GoldPrediction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    transaction_id: UUID
+    category: str = Field(pattern=r"^[A-Z][A-Z0-9_]*$")
+    confidence: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False)
+    model_name: str = Field(min_length=1, max_length=255)
+    model_version: str = Field(min_length=1, max_length=255)
+    label_source: Literal["model", "rule"] = "model"
+    pipeline_run_id: str = Field(min_length=1, max_length=255)
 
 
 def normalized_name(value):

@@ -4,7 +4,8 @@ COMPOSE = docker compose \
 	-f docker-compose.backend.yml \
 	-f docker-compose.frontend.yml
 
-.PHONY: up down build config ps logs logs-airflow logs-mlflow psql migrate keys
+.PHONY: up down build config ps logs logs-airflow logs-mlflow psql migrate keys \
+	test test-python test-integration test-frontend test-dags dags-unpause-classifier
 
 # Sobe toda a infraestrutura e aplicação
 up:
@@ -54,3 +55,30 @@ keys:
 	@openssl rand -hex 32
 	@printf 'JWT_SECRET='
 	@openssl rand -hex 32
+
+# Testes unitários e verificação de tipos do frontend, sem serviços externos.
+test: test-python test-frontend
+
+test-python:
+	uv run --frozen pytest -q tests --ignore=tests/integration
+
+# Requer PostgreSQL e SILO descartáveis e as variáveis TEST_* / S3_*.
+test-integration:
+	@test -n "$$TEST_ADMIN_URL" || { echo "TEST_ADMIN_URL is required"; exit 1; }
+	@test -n "$$TEST_BACKEND_PASSWORD" || { echo "TEST_BACKEND_PASSWORD is required"; exit 1; }
+	@test -n "$$TEST_PIPELINE_PASSWORD" || { echo "TEST_PIPELINE_PASSWORD is required"; exit 1; }
+	@test -n "$$S3_ENDPOINT_URL" || { echo "S3_ENDPOINT_URL is required"; exit 1; }
+	@test -n "$$S3_ACCESS_KEY" || { echo "S3_ACCESS_KEY is required"; exit 1; }
+	@test -n "$$S3_SECRET_KEY" || { echo "S3_SECRET_KEY is required"; exit 1; }
+	uv run --frozen pytest -q tests/integration
+
+test-frontend:
+	cd frontend && npm ci && npm run typecheck
+
+# Requer o airflow-scheduler iniciado com `make up`.
+test-dags:
+	$(COMPOSE) exec -T airflow-scheduler python /opt/airflow/scripts/validate_airflow_dags.py
+
+# Só necessário em instalações existentes que já tinham silver_to_gold pausada.
+dags-unpause-classifier:
+	$(COMPOSE) exec airflow-scheduler airflow dags unpause silver_to_gold

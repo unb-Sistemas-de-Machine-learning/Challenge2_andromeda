@@ -52,6 +52,10 @@ def stack():
         ).read_text(encoding="utf-8")
 
         conn.exec_driver_sql(catalog)
+        profile_and_gold_keys = (
+            ROOT / "shared/finapp_common/sql/profile_and_gold_keys_v1.sql"
+        ).read_text(encoding="utf-8")
+        conn.exec_driver_sql(profile_and_gold_keys)
     user_ids = []
 
     def user():
