@@ -21,6 +21,8 @@ env/
 .ruff_cache/
 *.egg-info/
 artifacts/
+experiments/anomalies/output/
+experiments/anomalies/output-v2/
 data/private/
 .coverage
 .coverage.*

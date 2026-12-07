@@ -15,7 +15,7 @@ iniciar.
 | Catálogos de categorias e naturezas | Persistidos por migration e consultados pela API. |
 | Classificação Silver → Gold | DAG e contrato implementados; eventos Silver disparam a DAG automaticamente, que ignora a execução sem modelo configurado. |
 | Perfil financeiro | Questionário legado adaptado à API autenticada, com estado atual em `ops.profiles`, histórico em `ops.profile_assessments` e interface integrada. |
-| Monitoramento, dashboards e alertas de produto | Modelo parcialmente preparado; fluxos de consulta/geração ainda futuros. |
+| Monitoramento, dashboards e alertas de produto | Motor reutilizável de detecção estatística e ML implementado em `shared/finapp_common/anomalies.py`; execução no pipeline, persistência de alertas e consulta pela API ainda futuros. |
 
 O documento descreve o código e o DDL versionados, não o estado de um banco
 em execução. Para conhecer o estado aplicado em um ambiente, verifique o
@@ -58,7 +58,7 @@ armazenamento de objetos compatível com S3, incluindo os buckets `bronze`,
 | `backend/migrations/` | Migrations Alembic do database `finapp`. |
 | `frontend/` | Interface Next.js de autenticação e envio de extratos; outras áreas ainda serão construídas. |
 | `airflow/dags/` | DAGs de verificação e processamento Bronze → Silver. |
-| `shared/finapp_common/` | Contratos, parsers, utilitários e SQL compartilhados com API e pipelines. |
+| `shared/finapp_common/` | Contratos, parsers, utilitários, regras estatísticas/ML de detecção e SQL compartilhados com API e pipelines. |
 | `docker/postgres/init/` | DDL inicial e configuração de schemas/roles para ambiente novo. |
 | `tests/` | Testes de integração e dos parsers. |
 | `scripts/` | Inicialização e verificação de contratos/pipelines. |
@@ -170,6 +170,92 @@ escrita da aplicação.
 - `transaction_category_current`: view que combina a Silver, a predição mais
   recente e a correção mais recente do usuário.
 
+No caminho de produção, a detecção de anomalias ainda não persiste resultados
+no Gold nem em `ops.alert_state`; esse último guarda somente o estado de
+interação. O motor compartilhado implementa os métodos abaixo; todos os
+resultados são calculados em memória.
+
+Separadamente, `experiments/anomalies/` contém um laboratório sintético
+isolado, documentado em seu README. A execução de referência v1 registrou 48
+runs no MLflow. A implementação metodológica v2 usa banco, rede, diretório de
+saída e experimentos MLflow próprios; ela não altera as DAGs nem o
+comportamento de produção. A v2 ainda precisa de uma execução para gerar seus
+resultados reais.
+
+| Técnica | Categoria | Vantagem | Limitação/uso |
+|---|---|---|---|
+| Z-Score Robusto | Estatística | Resiste a valores extremos no histórico. | Analisa um desvio individual; requer histórico mínimo. |
+| Percentil | Estatística | Não pressupõe distribuição normal. | Depende de histórico representativo. |
+| IQR | Estatística | Simples e interpretável. | Pode ser fraco em distribuições muito assimétricas. |
+| Isolation Forest | ML não supervisionado | Considera várias características simultaneamente. | Exige escala/representação de features e calibração da contaminação. |
+| LOF | ML não supervisionado | Detecta densidades locais incomuns. | Sensível ao número de vizinhos; não incluído no motor atual. |
+| Autoencoder | Deep Learning | Aprende padrões não lineares. | Exige mais dados, treino e validação; não incluído no motor atual. |
+| Change Point Detection | Séries temporais | Identifica mudanças persistentes de regime. | Depende da frequência, quantidade e qualidade da série. |
+
+#### Métodos estatísticos
+
+- **Z-Score Robusto por categoria:** calcula
+  `(x - mediana) / (1,4826 × MAD)`, usando o MAD não escalado
+  `mediana(|x - mediana(x)|)`. Exige pelo menos cinco observações históricas,
+  exclui a transação avaliada do baseline, trata valores assinados como
+  magnitudes de gasto e sinaliza somente quando o escore é maior que `3,5`
+  **e** o valor ultrapassa o P90. Com MAD zero, igualdade à mediana recebe
+  escore zero e um valor diferente recebe escore infinito.
+- **Percentil:** `percentile(valores, k)` ordena os dados e interpola
+  linearmente a posição `(N - 1) × k/100`; por exemplo, `k=90` é o P90. É uma
+  convenção explícita de interpolação, pois bibliotecas podem usar métodos
+  diferentes.
+- **IQR:** `IQR = Q3 - Q1`; as cercas de Tukey são
+  `Q1 - 1,5 × IQR` e `Q3 + 1,5 × IQR`. `iqr_bounds` retorna essas cercas.
+
+#### Métodos não supervisionados e séries temporais
+
+- **Isolation Forest:** `detect_isolation_forest(features)` espera uma matriz
+  numérica 2D sem valores ausentes. O padrão é `n_estimators=1000`
+  (mil árvores), `max_samples="auto"`, `contamination=0.05` e
+  `random_state=42`. Os rótulos são `-1` (anomalia) e `1` (normal); o escore
+  retornado é invertido para que valores maiores indiquem maior anomalia. As
+  features financeiras (valor, frequência, categoria e estabelecimento)
+  precisam ser preparadas e codificadas antes do treino. Contaminação é uma
+  estimativa da fração de outliers, não uma probabilidade individual.
+- **Change Point Detection:** `detect_change_points(signal)` usa PELT com
+  custo `L2` (soma de erros quadráticos em torno da média do segmento) e
+  penalidade `10` por padrão. A penalidade controla quantas mudanças são
+  aceitas; ela não é uma época nem um parâmetro de treinamento de um modelo
+  supervisionado. O resultado separa índices de mudança das extremidades dos
+  segmentos (incluindo o comprimento final da série). Séries mensais por
+  usuário/categoria devem estar em ordem temporal e ter lacunas representadas
+  explicitamente. A versão atual detecta mudanças de média; não substitui um
+  modelo RBF para mudanças gerais de distribuição.
+- **LOF e autoencoder:** permanecem no levantamento como alternativas, mas
+  não foram implementados nesta etapa por sensibilidade a hiperparâmetros e
+  maior requisito de dados/calibração.
+
+As dependências de NumPy e scikit-learn pertencem ao pacote compartilhado.
+As funções importam essas bibliotecas sob demanda; a segmentação PELT L2 é
+implementada no próprio módulo. Exemplo de uso:
+
+```python
+from finapp_common.anomalies import (
+    detect_change_points,
+    detect_isolation_forest,
+    detect_unusual_spend,
+    iqr_bounds,
+    percentile,
+)
+
+gasto_atipico = detect_unusual_spend(valor_atual, historico_da_categoria)
+p90 = percentile(historico_da_categoria, 90)
+limite_inferior, limite_superior = iqr_bounds(historico_da_categoria)
+floresta = detect_isolation_forest(features_numericas_codificadas)
+mudancas = detect_change_points(gastos_mensais).change_points
+```
+
+A camada retorna escores, rótulos e fronteiras em memória, mas ainda não os
+grava, agenda detecção ou gera notificações. Antes de expor alertas, o pipeline
+deverá persistir os achados de forma idempotente, e a API deverá filtrar todos
+os registros pela identidade autenticada.
+
 A DAG `silver_to_gold` é acionada por eventos do dataset Silver, lê transações
 sem predição para o modelo/versão configurados, valida os resultados contra
 categorias ativas e grava de forma idempotente. Sem URI de modelo, a tarefa é
@@ -244,6 +330,27 @@ Usuário autenticado
 O perfil não compartilha o esquema nem a autenticação da aplicação legada em
 `src/backend/`; as regras do questionário foram portadas para a API canônica.
 
+### Disponível como biblioteca: regras de detecção de anomalias
+
+```text
+Transações Silver canônicas + histórico categorizado
+  -> shared/finapp_common/anomalies.py
+  -> escores estatísticos, rótulos/scores Isolation Forest,
+     mudanças de regime e possíveis duplicatas
+```
+
+Este fluxo ainda não é chamado por uma DAG nem possui endpoint ou central de
+alertas. Os exemplos de alertas de produto são protótipos; nenhum alerta é
+criado ou mostrado ao usuário nesta versão.
+
+### Laboratório reprodutível
+
+O benchmark sintético de Isolation Forest e PELT-L2, com validação temporal,
+métricas por perfil/cenário e tracking MLflow, está documentado em
+[experiments/anomalies/README.md](../experiments/anomalies/README.md). Ele usa
+um serviço e volume PostgreSQL próprios e não foi executado; não altera as
+DAGs nem os dados de produção.
+
 ## 7. Segurança e privacidade
 
 - Nunca armazenar senha em texto claro; usar os mecanismos de hash do backend.
@@ -276,6 +383,6 @@ local não comprova que um banco remoto foi migrado.
 1. Manter DDL, migrations, modelos SQLAlchemy e documentação alinhados.
 2. Registrar e configurar um modelo MLflow compatível para habilitar
    classificação Silver → Gold.
-3. Implementar consultas, correções humanas e dashboards com autorização por
-   usuário.
+3. Integrar o motor de anomalias ao pipeline, persistir alertas e implementar
+   consultas/dashboards com autorização por usuário.
 4. Definir política de retenção para histórico de avaliações do perfil.

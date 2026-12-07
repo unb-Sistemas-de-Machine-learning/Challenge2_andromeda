@@ -8,6 +8,8 @@
 **/node_modules
 **/.next
 artifacts
+experiments/anomalies/output
+experiments/anomalies/output-v2
 data/private
 airflow/logs
 .pytest_cache
