@@ -6,11 +6,13 @@ entender os componentes, os fluxos de dados e o estado atual das integrações.
 
 ## 1. Resumo
 
-O **FinApp** é uma aplicação web acadêmica para gestão e análise financeira pessoal. O sistema foi projetado para receber extratos bancários em CSV, padronizar as transações, classificá-las por regras e técnicas de Machine Learning e apresentar informações financeiras em dashboards.
+O **FinApp** é uma aplicação web acadêmica para gestão e análise financeira pessoal. O sistema recebe extratos bancários em CSV, OFX e PDF, padroniza as transações e prepara os dados para classificação por regras e técnicas de Machine Learning e apresentação em dashboards.
 
 O projeto também prevê um ciclo de vida de Machine Learning: preparação e versionamento de datasets, treinamento, avaliação, registro e promoção de modelos, reclassificação de transações e monitoramento. As correções de categorias realizadas pelos usuários poderão ser utilizadas como feedback para novos treinamentos, respeitando o consentimento e os cuidados previstos para dados financeiros pessoais.
 
-**Estado atual:** a infraestrutura de desenvolvimento com Docker Compose está implementada. PostgreSQL, SILO, Airflow e MLflow foram inicializados. A DAG `00_smoke_test` foi executada com sucesso duas vezes, validando a conexão com PostgreSQL, o acesso aos buckets S3 e o registro/recuperação de artefatos no MLflow. Os pipelines de negócio ainda estão em desenvolvimento.
+**Estado atual desta branch:** upload autenticado para Bronze/SILO, acompanhamento pela interface e DAG `raw_to_silver` implementados. A Silver fica no PostgreSQL, com datas, nomes e valores normalizados, rastreabilidade, deduplicação e `categoria = NULL`. PDFs precisam de texto selecionável e de um extrator que permita processamento automático; documentos ambíguos são rejeitados para revisão. A classificação `silver_to_gold` será implementada por outro integrante.
+
+**Entrega para quem fará a Gold:** consulte o [guia Bronze → Silver e contrato de integração](docs/bronze-silver-handoff.md). Ele contém os comandos de inicialização e teste, migração de instalações existentes, a consulta dos dados e o evento do Airflow. No Windows, `Iniciar Medallion.cmd` prepara as credenciais locais e inicia os serviços necessários com Docker Desktop aberto.
 
 ## 2. Tecnologias Utilizadas
 
@@ -555,9 +557,8 @@ Não compartilhe o `.env`, senhas, tokens, extratos bancários ou datasets com d
 
 ### Em desenvolvimento / próximas etapas
 
-- Endpoint de importação de extratos integrado ao disparo de DAGs.
-- DAGs `raw_to_silver` e `silver_to_gold`.
-- Parsing, limpeza, padronização e deduplicação de transações.
+- Entregue nesta branch: endpoint de importação integrado ao disparo de DAGs, tela de acompanhamento, parsing, normalização e deduplicação pela `raw_to_silver`. Consulte o [contrato de entrega para Gold](docs/bronze-silver-handoff.md).
+- Próxima implementação: DAG `silver_to_gold`, classificação e persistência idempotente das categorias.
 - Preparação e versionamento de datasets de treinamento.
 - Treinamento, avaliação, registro e promoção de modelos.
 - Backfill de classificações e monitoramento dos modelos.

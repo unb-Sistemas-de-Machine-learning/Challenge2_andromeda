@@ -44,7 +44,7 @@ psql:
 
 # Executa as migrações do Alembic
 migrate:
-	$(COMPOSE) --profile migrations run --rm migrator upgrade
+	$(COMPOSE) --profile migrations run --rm migrator
 
 # Gera chaves para o ambiente local
 keys:

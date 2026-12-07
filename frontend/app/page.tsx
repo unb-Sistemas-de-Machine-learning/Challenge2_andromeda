@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 
 import ApiStatus from "@/components/ApiStatus";
+import StatementImporter from "@/components/StatementImporter";
 import {
   loginUser,
   registerUser,
@@ -91,7 +92,7 @@ export default function Home() {
       setError(
         err instanceof Error
           ? err.message
-          : "Não foi possível realizar a operação."
+          : "Não foi possível realizar a operação.",
       );
     } finally {
       setLoading(false);
@@ -114,7 +115,7 @@ export default function Home() {
       setError(
         err instanceof Error
           ? err.message
-          : "Não foi possível encerrar a sessão."
+          : "Não foi possível encerrar a sessão.",
       );
     } finally {
       setLoading(false);
@@ -160,6 +161,8 @@ export default function Home() {
             <strong>{session.email}</strong>
           </div>
 
+          <StatementImporter />
+
           {error && (
             <p className="message error-message" role="alert">
               {error}
@@ -193,9 +196,7 @@ export default function Home() {
         </div>
 
         <div className="auth-heading">
-          <h2>
-            {mode === "login" ? "Bem-vindo de volta" : "Crie sua conta"}
-          </h2>
+          <h2>{mode === "login" ? "Bem-vindo de volta" : "Crie sua conta"}</h2>
 
           <p>
             {mode === "login"
@@ -242,14 +243,12 @@ export default function Home() {
               <input
                 type="checkbox"
                 checked={consentTraining}
-                onChange={(event) =>
-                  setConsentTraining(event.target.checked)
-                }
+                onChange={(event) => setConsentTraining(event.target.checked)}
               />
 
               <span>
-                Concordo com a utilização dos meus dados para treinamento
-                dos modelos do FinApp.
+                Concordo com a utilização dos meus dados para treinamento dos
+                modelos do FinApp.
               </span>
             </label>
           )}
@@ -266,11 +265,7 @@ export default function Home() {
             </p>
           )}
 
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={loading}
-          >
+          <button type="submit" className="primary-button" disabled={loading}>
             {loading
               ? "Aguarde..."
               : mode === "login"
