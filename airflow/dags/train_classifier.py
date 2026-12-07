@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+from time import perf_counter
 from datetime import timedelta
 from io import BytesIO
 
@@ -26,9 +27,9 @@ from finapp_common.storage import s3_client
 
 
 BUCKET = "datasets"
-LATEST_KEY = "prepared/synthetic/tx_synth_v1/latest.json"
-EXPERIMENT_NAME = "finapp-transaction-classification"
-REGISTERED_MODEL_NAME = "finapp-transaction-classifier"
+LATEST_KEY = "prepared/synthetic/tx_synth_v3/latest.json"
+EXPERIMENT_NAME = "finapp-recipient-source-labels-experimental"
+REGISTERED_MODEL_NAME = "finapp-recipient-source-labels-experimental"
 RANDOM_STATE = 42
 CV_SPLITS = 5
 
@@ -68,7 +69,7 @@ def load_prepared_datasets(storage):
 
 
 def validate_and_filter_splits(datasets, manifest):
-    required = {"description_norm", "amount", "category"}
+    required = {"description_norm", "category"}
     for name, frame in datasets.items():
         missing = required - set(frame.columns)
         if missing:
@@ -116,7 +117,7 @@ def validate_and_filter_splits(datasets, manifest):
 
 
 def run_grouped_cv(development, labels):
-    X = development[["description_norm", "amount"]].copy()
+    X = development[["description_norm"]].copy()
     y = development["category"].astype(str)
     groups = development["description_norm"].map(normalize_group_key)
 
@@ -147,8 +148,10 @@ def run_grouped_cv(development, labels):
                 raise ValueError("Vazamento de grupo detectado dentro de um fold.")
 
             model = build_model(spec, random_state=RANDOM_STATE)
+            started = perf_counter()
             model.fit(X_train, y_train)
             predictions = model.predict(X_validation)
+            duration = perf_counter() - started
 
             row_metrics = calculate_metrics(y_validation.tolist(), predictions.tolist(), labels)
             group_truth, group_predictions, _ = collapse_by_group(
@@ -160,6 +163,7 @@ def run_grouped_cv(development, labels):
                 "fold": fold_number,
                 "validation_rows": int(len(validation_indices)),
                 "validation_merchants": int(len(groups_validation)),
+                "fit_predict_seconds": duration,
                 "row_metrics": {key: value for key, value in row_metrics.items() if key != "classification_report"},
                 "group_metrics": {key: value for key, value in group_metrics.items() if key != "classification_report"},
             })
@@ -176,17 +180,16 @@ def run_grouped_cv(development, labels):
             "folds": fold_results,
         })
 
-    # Apply the one-standard-error heuristic. Within one SE of the best score,
-    # prefer text-only models, then the lowest fold-to-fold variability. This
-    # avoids depending on a numeric feature whose signal may be synthetic.
+    # Select using grouped validation only; break near-ties by stability and simplicity.
     best = max(results, key=lambda item: item["cv_group_f1_macro_mean"])
     one_se = best["cv_group_f1_macro_std"] / (CV_SPLITS ** 0.5)
     threshold = best["cv_group_f1_macro_mean"] - one_se
     eligible = [item for item in results
                 if item["cv_group_f1_macro_mean"] >= threshold]
 
-    representation_complexity = {"word": 1, "char24": 1, "char35": 1, "combined": 2}
+    representation_complexity = {"none": 0, "word": 1, "char24": 1, "char35": 1, "combined": 2}
     algorithm_complexity = {
+        "majority": 0,
         "logistic_regression": 1,
         "sgd_log_loss": 2,
         "complement_nb": 2,
@@ -194,7 +197,6 @@ def run_grouped_cv(development, labels):
     selected = min(
         eligible,
         key=lambda item: (
-            bool(item["spec"].get("use_amount", False)),
             item["cv_group_f1_macro_std"],
             representation_complexity[item["spec"]["representation"]],
             algorithm_complexity[item["spec"]["algorithm"]],
@@ -244,14 +246,18 @@ def train_classifier():
         test_df = datasets["test"].copy().reset_index(drop=True)
 
         cv_results, selected_spec = run_grouped_cv(development, labels)
-        X_development = development[["description_norm", "amount"]].copy()
+        X_development = development[["description_norm"]].copy()
         y_development = development["category"].astype(str)
-        X_test = test_df[["description_norm", "amount"]].copy()
+        X_test = test_df[["description_norm"]].copy()
         y_test = test_df["category"].astype(str)
 
         final_model = build_model(selected_spec, random_state=RANDOM_STATE)
+        fit_started = perf_counter()
         final_model.fit(X_development, y_development)
+        fit_seconds = perf_counter() - fit_started
+        predict_started = perf_counter()
         test_predictions = final_model.predict(X_test)
+        prediction_seconds = perf_counter() - predict_started
 
         test_row_metrics = calculate_metrics(y_test.tolist(), test_predictions.tolist(), labels)
         group_truth, group_predictions, group_names = collapse_by_group(
@@ -272,7 +278,9 @@ def train_classifier():
         report = {
             "dataset_version": dataset_version,
             "selected_candidate": selected_spec,
-            "selection_metric": "one-standard-error heuristic; prefer no numeric feature, then lower fold variability, then simpler representation",
+            "selection_metric": "grouped macro-F1; one-standard-error heuristic, then lower fold variability and simpler representation",
+            "fit_seconds": fit_seconds,
+            "test_prediction_seconds": prediction_seconds,
             "evaluated_classes": labels,
             "unsupported_categories": unsupported,
             "train_only_categories": sorted(train_only),
@@ -295,7 +303,8 @@ def train_classifier():
                 "dataset_source": manifest.get("source_type", "unknown"),
                 "evaluation_status": "experimental",
                 "validation_strategy": "StratifiedGroupKFold(5)",
-                "selection_rule": "one_standard_error_prefers_text_only_and_stability",
+                "selection_rule": "one_standard_error_group_f1_then_stability_and_simplicity",
+                "input_contract": "description_norm_only",
                 "group_key": "normalized_description_norm",
                 "test_used_for_selection": "false",
                 "test_prior_exploration": "true",
@@ -305,12 +314,13 @@ def train_classifier():
                 "selected_candidate": selected_spec["name"],
                 "algorithm": selected_spec["algorithm"],
                 "representation": selected_spec["representation"],
-                "use_amount": selected_spec.get("use_amount", False),
+                "random_state": RANDOM_STATE,
                 "C": selected_spec.get("C", "not_applicable"),
                 "alpha": selected_spec.get("alpha", "not_applicable"),
                 "class_weight": selected_spec.get("class_weight") or "none",
                 "cv_splits": CV_SPLITS,
                 "dataset_version": dataset_version,
+                "source_sha256": manifest["source_sha256"],
                 "number_of_evaluated_classes": len(labels),
                 "evaluated_categories": ",".join(labels),
                 "unsupported_categories": ",".join(unsupported),
@@ -327,6 +337,9 @@ def train_classifier():
                 "cv_row_f1_macro_mean": selected_cv["cv_row_f1_macro_mean"],
                 "cv_row_f1_macro_std": selected_cv["cv_row_f1_macro_std"],
                 "cv_selection_one_se_threshold": selected_cv["one_standard_error_threshold"],
+                "fit_seconds": fit_seconds,
+                "test_prediction_seconds": prediction_seconds,
+                "test_prediction_seconds_per_row": prediction_seconds / len(X_test),
                 **{f"test_{key}": value for key, value in test_row_metrics.items() if isinstance(value, (int, float))},
                 **{f"test_group_{key}": value for key, value in test_group_metrics.items() if isinstance(value, (int, float))},
             })

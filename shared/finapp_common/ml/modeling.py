@@ -12,15 +12,16 @@ import unicodedata
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import csr_matrix, hstack
+from scipy.sparse import hstack
 from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import Pipeline
 
 
-REQUIRED_INPUT_COLUMNS = ("description_norm", "amount")
+REQUIRED_INPUT_COLUMNS = ("description_norm",)
 
 
 def normalize_group_key(value: object) -> str:
@@ -42,15 +43,11 @@ def _validate_frame(X: pd.DataFrame) -> pd.DataFrame:
     if frame["description_norm"].str.strip().eq("").any():
         raise ValueError("Existem descrições vazias.")
 
-    frame["amount"] = pd.to_numeric(frame["amount"], errors="raise")
-    amounts = frame["amount"].to_numpy(dtype=np.float64)
-    if not np.isfinite(amounts).all():
-        raise ValueError("Existem valores financeiros não finitos.")
     return frame
 
 
 class TransactionTextFeatures(BaseEstimator, TransformerMixin):
-    """TF-IDF text representation, optionally augmented with log amount.
+    """TF-IDF representation fitted on unique merchant descriptions.
 
     Supported representations:
       * word: word unigrams and bigrams;
@@ -59,20 +56,17 @@ class TransactionTextFeatures(BaseEstimator, TransformerMixin):
       * combined: word unigrams/bigrams concatenated with character 2-4.
 
     Vectorizers are fitted on distinct merchant descriptions from X. Inference
-    accepts the stable raw contract: description_norm and amount. The amount is
-    ignored when use_amount=False.
+    accepts only description_norm.
     """
 
     def __init__(
         self,
         representation: str = "combined",
-        use_amount: bool = False,
         min_df: int = 2,
         max_word_features: int = 6000,
         max_char_features: int = 12000,
     ):
         self.representation = representation
-        self.use_amount = use_amount
         self.min_df = min_df
         self.max_word_features = max_word_features
         self.max_char_features = max_char_features
@@ -131,16 +125,7 @@ class TransactionTextFeatures(BaseEstimator, TransformerMixin):
             )
             self.char_vectorizer_.fit(unique_texts)
 
-        if self.use_amount:
-            transformed = self._transform_amount(frame["amount"].to_numpy(dtype=np.float64))
-            self.amount_mean_ = float(transformed.mean())
-            self.amount_scale_ = float(transformed.std()) or 1.0
         return self
-
-    @staticmethod
-    def _transform_amount(amounts: np.ndarray) -> np.ndarray:
-        # Signed log transform supports both debit and credit conventions.
-        return np.sign(amounts) * np.log1p(np.abs(amounts))
 
     def transform(self, X: pd.DataFrame):
         if not hasattr(self, "word_vectorizer_"):
@@ -159,12 +144,6 @@ class TransactionTextFeatures(BaseEstimator, TransformerMixin):
         else:
             result = hstack(matrices, format="csr", dtype=np.float32)
 
-        if self.use_amount:
-            values = self._transform_amount(frame["amount"].to_numpy(dtype=np.float64))
-            values = (values - self.amount_mean_) / self.amount_scale_
-            values = np.clip(values, -3.0, 3.0).astype(np.float32).reshape(-1, 1)
-            result = hstack([result, csr_matrix(values)], format="csr", dtype=np.float32)
-
         return result
 
     def get_feature_names_out(self, input_features=None):
@@ -177,32 +156,31 @@ class TransactionTextFeatures(BaseEstimator, TransformerMixin):
             names.extend(
                 f"char__{name}" for name in self.char_vectorizer_.get_feature_names_out()
             )
-        if self.use_amount:
-            names.append("numeric__signed_log_amount")
         return np.asarray(names, dtype=object)
 
 
 def candidate_specs() -> list[dict]:
     """Predeclared candidates; the grouped CV, never the test set, selects one."""
     return [
-        {"name": "logreg_word_c1", "representation": "word", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": False},
-        {"name": "logreg_char24_c1", "representation": "char24", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": False},
-        {"name": "logreg_char35_c1", "representation": "char35", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": False},
-        {"name": "logreg_combined_c1", "representation": "combined", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": False},
-        {"name": "logreg_combined_c1_balanced", "representation": "combined", "algorithm": "logistic_regression", "C": 1.0, "class_weight": "balanced", "use_amount": False},
-        {"name": "logreg_combined_c03", "representation": "combined", "algorithm": "logistic_regression", "C": 0.3, "class_weight": None, "use_amount": False},
-        {"name": "logreg_combined_c10", "representation": "combined", "algorithm": "logistic_regression", "C": 10.0, "class_weight": None, "use_amount": False},
-        {"name": "logreg_combined_amount_c1", "representation": "combined", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": True},
-        {"name": "logreg_char24_amount_c1", "representation": "char24", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None, "use_amount": True},
-        {"name": "sgd_combined_alpha_1e4", "representation": "combined", "algorithm": "sgd_log_loss", "alpha": 1e-4, "class_weight": None, "use_amount": False},
-        {"name": "complement_nb_char24_alpha_01", "representation": "char24", "algorithm": "complement_nb", "alpha": 0.1, "class_weight": None, "use_amount": False},
-        {"name": "complement_nb_combined_alpha_01", "representation": "combined", "algorithm": "complement_nb", "alpha": 0.1, "class_weight": None, "use_amount": False},
+        {"name": "majority_baseline", "representation": "none", "algorithm": "majority"},
+        {"name": "logreg_word_c1", "representation": "word", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None},
+        {"name": "logreg_char24_c1", "representation": "char24", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None},
+        {"name": "logreg_char35_c1", "representation": "char35", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None},
+        {"name": "logreg_combined_c1", "representation": "combined", "algorithm": "logistic_regression", "C": 1.0, "class_weight": None},
+        {"name": "logreg_combined_c1_balanced", "representation": "combined", "algorithm": "logistic_regression", "C": 1.0, "class_weight": "balanced"},
+        {"name": "logreg_combined_c03", "representation": "combined", "algorithm": "logistic_regression", "C": 0.3, "class_weight": None},
+        {"name": "logreg_combined_c10", "representation": "combined", "algorithm": "logistic_regression", "C": 10.0, "class_weight": None},
+        {"name": "sgd_combined_alpha_1e4", "representation": "combined", "algorithm": "sgd_log_loss", "alpha": 1e-4, "class_weight": None},
+        {"name": "complement_nb_char24_alpha_01", "representation": "char24", "algorithm": "complement_nb", "alpha": 0.1, "class_weight": None},
+        {"name": "complement_nb_combined_alpha_01", "representation": "combined", "algorithm": "complement_nb", "alpha": 0.1, "class_weight": None},
     ]
 
 
 def build_model(spec: dict, random_state: int = 42) -> Pipeline:
     """Build a complete, serializable sklearn pipeline for a candidate."""
     algorithm = spec["algorithm"]
+    if algorithm == "majority":
+        return Pipeline([("classifier", DummyClassifier(strategy="most_frequent"))])
     if algorithm == "logistic_regression":
         classifier = LogisticRegression(
             C=float(spec["C"]),
@@ -221,15 +199,12 @@ def build_model(spec: dict, random_state: int = 42) -> Pipeline:
             random_state=random_state,
         )
     elif algorithm == "complement_nb":
-        if spec.get("use_amount"):
-            raise ValueError("ComplementNB não aceita a feature numérica padronizada.")
         classifier = ComplementNB(alpha=float(spec["alpha"]))
     else:
         raise ValueError(f"Algoritmo desconhecido: {algorithm}")
 
     features = TransactionTextFeatures(
         representation=spec["representation"],
-        use_amount=bool(spec.get("use_amount", False)),
     )
     return Pipeline([("features", features), ("classifier", classifier)])
 
