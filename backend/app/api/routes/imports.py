@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 from typing import Annotated
 from uuid import UUID
 
@@ -7,8 +8,8 @@ from app.models.ops import ImportRecord, User
 from app.services.ingestion import dispatch_to_airflow, receive_file
 from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import APIRouter, Depends, Form, HTTPException, Response, UploadFile
-from finapp_common.contracts import MAX_UPLOAD_BYTES, GoldInput
-from finapp_common.ingestion import gold_input_for_import
+from finapp_common.contracts import MAX_UPLOAD_BYTES
+from finapp_common.ingestion import classified_transactions_for_import
 from finapp_common.storage import s3_client
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
@@ -39,6 +40,14 @@ class ImportOut(BaseModel):
 class RetryIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     reference_year: int | None = Field(default=None, ge=1900, le=2100)
+
+
+class ImportTransactionOut(BaseModel):
+    transaction_id: UUID
+    data: date
+    nome: str
+    valor: Decimal
+    categoria: str | None
 
 
 def owned(db, user, import_id, lock=False):
@@ -121,7 +130,7 @@ def retry(import_id: UUID, payload: RetryIn, db: DB, user: CurrentUser):
     return response_for(record)
 
 
-@router.get("/{import_id}/transactions", response_model=list[GoldInput])
+@router.get("/{import_id}/transactions", response_model=list[ImportTransactionOut])
 def transactions(import_id: UUID, db: DB, user: CurrentUser):
     owned(db, user, import_id)
-    return gold_input_for_import(db, import_id)
+    return classified_transactions_for_import(db, import_id)

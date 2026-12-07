@@ -10,7 +10,7 @@ O **FinApp** é uma aplicação web acadêmica para gestão e análise financeir
 
 O projeto também prevê um ciclo de vida de Machine Learning: preparação e versionamento de datasets, treinamento, avaliação, registro e promoção de modelos, reclassificação de transações e monitoramento. As correções de categorias realizadas pelos usuários poderão ser utilizadas como feedback para novos treinamentos, respeitando o consentimento e os cuidados previstos para dados financeiros pessoais.
 
-**Estado atual desta branch:** upload autenticado para Bronze/SILO, acompanhamento pela interface e DAG `raw_to_silver` implementados. A Silver fica no PostgreSQL, com datas, nomes e valores normalizados, rastreabilidade, deduplicação e `categoria = NULL`. PDFs precisam de texto selecionável e de um extrator que permita processamento automático; documentos ambíguos são rejeitados para revisão. A classificação `silver_to_gold` será implementada por outro integrante.
+**Estado atual desta branch:** upload autenticado para Bronze/SILO, acompanhamento pela interface e DAG `raw_to_silver` implementados. A Silver fica no PostgreSQL, com datas, nomes e valores normalizados, rastreabilidade, deduplicação e `categoria = NULL`. O questionário financeiro está integrado ao backend e à área autenticada, com histórico persistido. A DAG `silver_to_gold` é acionada por eventos da Silver e grava classificações de forma idempotente quando um modelo MLflow compatível é configurado; sem modelo, a tarefa é ignorada sem escrever resultados.
 
 **Entrega para quem fará a Gold:** consulte o [guia Bronze → Silver e contrato de integração](docs/bronze-silver-handoff.md). Ele contém os comandos de inicialização e teste, migração de instalações existentes, a consulta dos dados e o evento do Airflow. No Windows, `Iniciar Medallion.cmd` prepara as credenciais locais e inicia os serviços necessários com Docker Desktop aberto.
 
@@ -82,11 +82,14 @@ O projeto utiliza uma arquitetura com separação entre interface, API, orquestr
 
 ### 3.1. Frontend – Next.js
 
-Responsável pela interface com o usuário: cadastro, login, perfil financeiro, envio de extratos, acompanhamento de importações, dashboard e visualização/correção das transações. O frontend se comunica com o backend por HTTP e não acessa diretamente o PostgreSQL, Airflow ou SILO.
+O frontend oferece cadastro, login, envio de extratos e questionário de perfil
+na área autenticada. Dashboard e visualização/correção de transações ainda
+serão construídos. O frontend se comunica com o backend por HTTP e não acessa
+diretamente o PostgreSQL, Airflow ou SILO.
 
 ### 3.2. Backend – FastAPI
 
-Responsável pela API, autenticação, dados operacionais e comunicação com os serviços de infraestrutura. No fluxo previsto de importação, o backend recebe o CSV, valida os dados básicos, armazena o arquivo original no bucket `bronze`, registra a importação em `ops.imports` e dispara uma DAG do Airflow. O processamento pesado dos extratos fica a cargo dos pipelines.
+Responsável pela API, autenticação, dados operacionais e comunicação com os serviços de infraestrutura. No fluxo de importação, o backend recebe os arquivos aceitos, armazena o original no bucket `bronze`, registra a importação em `ops.imports` e dispara uma DAG do Airflow. O processamento dos extratos fica a cargo dos pipelines.
 
 ### 3.3. Apache Airflow – LocalExecutor
 
@@ -141,10 +144,14 @@ finapp
 │   ├── profiles
 │   ├── imports
 │   ├── category_corrections
-│   └── alert_state
+│   ├── categories
+│   ├── movement_types
+│   ├── alert_state
+│   └── category_movement_types
 │
 ├── silver
-│   └── transactions
+│   ├── transactions
+│   └── import_transactions
 │
 └── gold
     ├── transaction_category
@@ -174,13 +181,20 @@ Armazena os usuários cadastrados e informações necessárias à autenticação
 
 #### 4.3.2. Tabela `ops.profiles`
 
-Armazena o perfil financeiro do usuário em formato JSONB.
+Mantém o resultado mais recente do questionário financeiro do usuário em
+JSONB. A API autenticada atualiza essa linha quando uma avaliação é enviada.
 
 | Coluna | Tipo | Restrições / descrição |
 |---|---|---|
 | `user_id` | `UUID` | Chave primária e chave estrangeira para `ops.users.user_id`; exclusão em cascata. |
 | `data` | `JSONB` | Obrigatório. Contém os dados do perfil financeiro. |
 | `updated_at` | `TIMESTAMPTZ` | Obrigatório; padrão `now()`. |
+
+O histórico completo de respostas e resultados fica em `ops.profile_assessments`,
+criado pela migration `e6f7a8b9c0d1`. A API publica `GET /profiles/questionnaire`,
+`POST /profiles/assessments`, `GET /profiles/assessments` e `GET /profiles/me`.
+O questionário tem 20 perguntas, aceita respostas não respondidas e exige pelo
+menos 10 respostas válidas para classificar.
 
 #### 4.3.3. Tabela `ops.imports`
 
@@ -190,10 +204,15 @@ Registra cada importação de extrato e mantém a referência ao arquivo origina
 |---|---|---|
 | `import_id` | `UUID` | Chave primária; gerada por `gen_random_uuid()`. |
 | `user_id` | `UUID` | Obrigatório; FK para `ops.users.user_id`, com exclusão em cascata. |
-| `source` | `TEXT` | Obrigatório; valores permitidos: `csv`, `ofx`, `open_finance`. |
+| `source` | `TEXT` | Obrigatório; valores permitidos: `csv`, `ofx`, `pdf`, `open_finance`. |
 | `file_sha256` | `TEXT` | Obrigatório; hash SHA-256 utilizado na deduplicação do arquivo. |
 | `bronze_key` | `TEXT` | Obrigatório; chave do objeto no bucket `bronze`. |
-| `status` | `TEXT` | Obrigatório; padrão `received`. Estados permitidos: `received`, `validated`, `processing`, `classified`, `done`, `failed`, `rejected`. |
+| `account_key` | `TEXT` | Obrigatório; padrão `legacy`; identifica a conta de origem nesta versão do contrato. |
+| `reference_year` | `INTEGER` | Opcional; ano de referência, limitado a 1900–2100. |
+| `attempt` | `INTEGER` | Obrigatório; padrão `0`; contador de tentativas não negativo. |
+| `quarantine_key` | `TEXT` | Opcional; localização do objeto rejeitado/quarentenado. |
+| `silver_completed_at` | `TIMESTAMPTZ` | Opcional; instante em que o processamento Silver terminou. |
+| `status` | `TEXT` | Obrigatório; padrão `received`. Estados permitidos: `received`, `validated`, `processing`, `silver_ready`, `classified`, `done`, `failed`, `rejected`. |
 | `error_code` | `TEXT` | Opcional; código associado a falhas ou rejeições. |
 | `rows_total` | `INTEGER` | Opcional; quantidade total de linhas analisadas. |
 | `rows_inserted` | `INTEGER` | Opcional; quantidade de transações inseridas. |
@@ -233,6 +252,15 @@ Armazena o estado de leitura ou resolução de alertas gerados pelo pipeline. O 
 | `status` | `TEXT` | Obrigatório; padrão `pending`. Valores permitidos: `pending`, `expected`, `resolved`. |
 | `updated_at` | `TIMESTAMPTZ` | Obrigatório; padrão `now()`. |
 
+#### 4.3.6. Catálogos de categorias e naturezas
+
+`ops.categories` e `ops.movement_types` mantêm os catálogos controlados pelo
+produto. `ops.category_movement_types` relaciona cada categoria às naturezas
+permitidas, com chaves estrangeiras e chave primária composta. A migration
+semeia os valores iniciais e a API autenticada os consulta por `/catalog`.
+Alterações no catálogo devem ser feitas por migration, não por escrita direta
+da aplicação.
+
 ### 4.4. Schema `silver` – dados padronizados
 
 #### 4.4.1. Tabela `silver.transactions`
@@ -247,10 +275,19 @@ Armazena as transações extraídas dos arquivos, após validação, padronizaç
 | `tx_date` | `DATE` | Obrigatório; data da transação. |
 | `description_norm` | `TEXT` | Obrigatório; descrição normalizada. |
 | `amount` | `NUMERIC(14,2)` | Obrigatório; receita positiva e despesa negativa. |
+| `account_key` | `TEXT` | Obrigatório; padrão `legacy`; identifica a conta de origem. |
+| `source_transaction_id` | `TEXT` | Opcional; identificador da transação na fonte, quando disponível. |
 | `tx_hash` | `TEXT` | Obrigatório; hash dos dados normalizados da transação. |
 | `occurrence` | `INTEGER` | Obrigatório; padrão `1`; diferencia ocorrências legítimas de transações idênticas. |
 
 **Restrição de deduplicação:** `UNIQUE (user_id, tx_hash, occurrence)`. Índices adicionais em `(user_id, tx_date)` e `import_id`.
+
+#### 4.4.2. Tabela `silver.import_transactions`
+
+Preserva a linhagem entre cada linha processada de um arquivo e a transação
+canônica resultante. A chave primária é `(import_id, row_number)`, permitindo
+que transações deduplicadas continuem associadas a várias importações.
+`row_number` deve ser positivo.
 
 ### 4.5. Schema `gold` – dados analíticos e resultados de ML
 
@@ -273,6 +310,8 @@ Armazena a categoria atribuída a cada transação, juntamente com informações
 | `predicted_at` | `TIMESTAMPTZ` | Obrigatório; padrão `now()`. |
 
 Índice: `(transaction_id, predicted_at DESC)`, utilizado para localizar a predição mais recente.
+A combinação `(transaction_id, model_name, model_version)` é única para tornar
+as gravações da DAG idempotentes.
 
 #### 4.5.2. Tabela `gold.model_monitoring`
 
@@ -415,6 +454,21 @@ O comando constrói as imagens necessárias e inicia todos os serviços: Postgre
 
 Os serviços `silo-init` e `airflow-init` são tarefas de inicialização. É esperado que terminem com código de saída `0`; eles não precisam permanecer em execução.
 
+Antes de usar os endpoints de perfil em uma instalação, aplique as migrations:
+
+```bash
+make migrate
+```
+
+Para classificar automaticamente após o processamento Silver, defina
+`FINAPP_CLASSIFIER_MODEL_URI`, `FINAPP_CLASSIFIER_MODEL_NAME` e
+`FINAPP_CLASSIFIER_MODEL_VERSION` no `.env`.
+O modelo MLflow deve receber um DataFrame com a coluna `nome` e produzir uma
+categoria ativa por transação (coluna `category` ou sequência de códigos);
+`confidence` é opcional. A DAG fica ativa, mas não gera predições sem a URI do
+modelo. Em instalações que já tinham a DAG pausada, execute uma vez
+`make dags-unpause-classifier` após atualizar o código.
+
 ### 6.6. Conferir os serviços
 
 ```bash
@@ -436,6 +490,37 @@ $COMPOSE exec airflow-scheduler airflow dags list-runs -d 00_smoke_test
 ```
 
 As três tarefas (`check_postgres`, `check_silo` e `check_mlflow_artifacts`) devem terminar em `success`. A interface também permite acompanhar execuções e logs em `http://localhost:8080`.
+
+### 6.8. Testes automatizados
+
+O workflow do GitHub Actions executa testes Python, typecheck do frontend,
+validação de importação/ativação das DAGs e testes de integração com PostgreSQL
+e SILO temporários em cada pull request para `develop`.
+
+Para executar localmente:
+
+```bash
+make test
+```
+
+Esse comando roda os testes Python sem serviços externos e o typecheck do
+frontend. Com `make up` ativo, valide também a descoberta das DAGs:
+
+```bash
+make test-dags
+```
+
+Para executar os testes que criam um banco isolado e usam buckets de teste,
+inicie PostgreSQL e SILO com `make up`, configure `TEST_ADMIN_URL`,
+`TEST_BACKEND_PASSWORD`, `TEST_PIPELINE_PASSWORD` e as variáveis `S3_*` no
+terminal e rode:
+
+```bash
+make test-integration
+```
+
+Use somente credenciais e serviços descartáveis; a fixture cria e remove um
+banco `finapp_test_<UUID>` e limpa os objetos S3 do usuário de teste.
 
 ## 7. Portas e Endereços Locais
 
@@ -468,6 +553,10 @@ As portas do Airflow, MLflow e SILO estão vinculadas ao loopback no Compose atu
 | `make psql` | Abre um terminal `psql` no database definido em `POSTGRES_DB`. |
 | `make migrate` | Executa `alembic upgrade` pelo serviço `migrator`; usar somente quando as migrações estiverem alinhadas ao schema existente. |
 | `make keys` | Gera chaves de desenvolvimento para Airflow e JWT. |
+| `make test` | Executa testes Python sem serviços externos e o typecheck do frontend. |
+| `make test-integration` | Executa testes de integração; requer `TEST_*` e S3 descartável. |
+| `make test-dags` | Confere importação e ativação automática das DAGs; requer Airflow iniciado. |
+| `make dags-unpause-classifier` | Reativa `silver_to_gold` em instalações já existentes que a mantinham pausada. |
 
 **Persistência:** `make down` preserva os volumes. Não utilize `docker compose down -v` ou `docker volume rm` para resolver problemas comuns, pois esses comandos podem apagar dados do PostgreSQL, pgAdmin e SILO.
 
@@ -558,7 +647,7 @@ Não compartilhe o `.env`, senhas, tokens, extratos bancários ou datasets com d
 ### Em desenvolvimento / próximas etapas
 
 - Entregue nesta branch: endpoint de importação integrado ao disparo de DAGs, tela de acompanhamento, parsing, normalização e deduplicação pela `raw_to_silver`. Consulte o [contrato de entrega para Gold](docs/bronze-silver-handoff.md).
-- Próxima implementação: DAG `silver_to_gold`, classificação e persistência idempotente das categorias.
+- Implementados nesta branch: questionário de perfil com histórico e DAG `silver_to_gold`, com persistência idempotente condicionada a um modelo MLflow configurado.
 - Preparação e versionamento de datasets de treinamento.
 - Treinamento, avaliação, registro e promoção de modelos.
 - Backfill de classificações e monitoramento dos modelos.

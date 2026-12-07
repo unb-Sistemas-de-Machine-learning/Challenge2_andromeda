@@ -1,395 +1,281 @@
-# Arquitetura do FinApp / Challenge 2
+# Arquitetura do FinApp
 
-## 1. Objetivo e escopo
+## 1. Referência e estado atual
 
-Este documento descreve a arquitetura observável no repositório: o backend
-FastAPI, o questionário de perfil financeiro, os modelos de dados planejados
-para PostgreSQL, os experimentos de classificação de despesas e as ferramentas
-de preparação e avaliação de dados.
+Este documento toma como base a branch `develop` do repositório online,
+revisada no commit `412dfc0` (6 de dezembro de 2026). O backend canônico é
+`backend/`; a aplicação não cria nem atualiza tabelas automaticamente ao
+iniciar.
 
-É importante separar três estados:
+| Capacidade | Estado |
+|---|---|
+| Cadastro, autenticação e sessão | Implementados no backend e usados pelo frontend. |
+| Upload de extratos para Bronze e registro em `ops.imports` | Implementados. |
+| Processamento Bronze → Silver e linhagem | Implementados pela DAG `raw_to_silver`. |
+| Catálogos de categorias e naturezas | Persistidos por migration e consultados pela API. |
+| Classificação Silver → Gold | DAG e contrato implementados; eventos Silver disparam a DAG automaticamente, que ignora a execução sem modelo configurado. |
+| Perfil financeiro | Questionário legado adaptado à API autenticada, com estado atual em `ops.profiles`, histórico em `ops.profile_assessments` e interface integrada. |
+| Monitoramento, dashboards e alertas de produto | Modelo parcialmente preparado; fluxos de consulta/geração ainda futuros. |
 
-1. **Implementado e utilizável localmente:** autenticação e questionário na API;
-   experimentos e inferência offline de modelos.
-2. **Modelado, mas ainda não conectado a um fluxo de ingestão:** contas,
-   importações, transações normalizadas, alertas e monitoramento no banco.
-3. **Planejado ou ausente neste checkout:** interface web, execução de DAGs do
-   Airflow e classificação de transações integrada à API e ao PostgreSQL.
-
-As categorias de transações no banco relacional foram deliberadamente
-adiadas. A configuração e os modelos experimentais de categorias descritos
-adiante pertencem ao código de ML existente, não a uma integração transacional
-com o banco.
+O documento descreve o código e o DDL versionados, não o estado de um banco
+em execução. Para conhecer o estado aplicado em um ambiente, verifique o
+Alembic e as migrations desse banco.
 
 ## 2. Visão geral
 
-O repositório contém dois fluxos que hoje são independentes: a aplicação web
-de backend e o ciclo offline de experimentação de Machine Learning.
-
 ```mermaid
 flowchart LR
-    U[Cliente HTTP] --> API[FastAPI]
-    API --> AUTH[Autenticação e usuários]
-    API --> PROF[Questionário e perfil]
-    AUTH --> DB[(PostgreSQL)]
-    PROF --> DB
-
-    DATA[Datasets locais] --> AUDIT[Auditoria e preparação]
-    AUDIT --> TRAIN[Treinamento e avaliação offline]
-    TRAIN --> ART[Artefatos locais do modelo]
-    ART --> INFER[Inferência local]
-
-    CORR[(SQLite experimental)] --> EXP[Gateway adaptativo opcional]
-    INFER -. não integrado à API .-> API
-    TRAIN -. não grava previsões no PostgreSQL .-> DB
-    AIR[Airflow: código de DAG ausente neste checkout]
-    UI[Frontend: código-fonte ausente neste checkout]
+    U[Usuário] --> FE[Frontend Next.js]
+    FE --> API[Backend FastAPI]
+    API --> AUTH[Autenticação]
+    API --> IMP[Importações]
+    API --> CAT[Catálogos]
+    API --> PROF[Área de perfis]
+    AUTH --> OPS[(PostgreSQL finapp)]
+    IMP --> OPS
+    CAT --> OPS
+    PROF --> OPS
+    IMP --> BRONZE[(SILO / bronze)]
+    BRONZE --> DAG[Airflow: raw_to_silver]
+    DAG --> SILVER[(PostgreSQL / silver)]
+    SILVER --> CLASSIFY[Airflow: silver_to_gold]
+    CLASSIFY --> GOLD[(PostgreSQL / gold)]
+    GOLD --> VIEW[transaction_category_current]
+    AIR[Airflow] --> MLFLOW[MLflow]
+    MLFLOW --> OBJ[(SILO / mlflow)]
 ```
 
-Portanto, o classificador não é chamado pelos endpoints do backend. As tabelas
-de transações, alertas e monitoramento são uma base de persistência preparada
-para uma integração futura, mas ainda não há um endpoint de upload ou um
-pipeline ativo que as preencha.
+O database `finapp` guarda os schemas da aplicação `ops`, `silver` e `gold`.
+Os metadados do Airflow e do MLflow usam databases próprios. O SILO oferece
+armazenamento de objetos compatível com S3, incluindo os buckets `bronze`,
+`quarantine`, `datasets` e `mlflow`.
 
 ## 3. Organização do repositório
 
 | Caminho | Responsabilidade |
 |---|---|
-| `src/backend/` | Aplicação FastAPI, módulos de autenticação e perfil, modelos SQLAlchemy e migrações Alembic. |
-| `src/inference/` | Contratos de inferência e implementações baseline/experimentais. |
-| `src/data/` | Leitura e filtragem da fonte de transações usada pelo baseline. |
-| `scripts/` | Auditoria, preparação, treinamento, avaliação e importação experimental de dados. |
-| `config/` | Mapas de categorias, regras e parâmetros de experimentos. |
-| `tests/` | Testes de modelos, scripts, regras experimentais e pipelines offline. |
-| `src/backend/tests/` | Testes focados no questionário do backend. |
-| `data/`, `models/`, `reports/`, `output/` | Dados derivados, modelos treinados, relatórios e saídas locais; não são a API nem o banco PostgreSQL. |
-| `frontend/` | Diretório local sem código-fonte rastreado no estado atual. |
-| `airflow/` | Não contém DAGs-fonte rastreadas neste checkout; arquivos de log/cache não representam um pipeline executável. |
+| `backend/app/` | API FastAPI, autenticação, importações, catálogos e modelos SQLAlchemy. |
+| `backend/migrations/` | Migrations Alembic do database `finapp`. |
+| `frontend/` | Interface Next.js de autenticação e envio de extratos; outras áreas ainda serão construídas. |
+| `airflow/dags/` | DAGs de verificação e processamento Bronze → Silver. |
+| `shared/finapp_common/` | Contratos, parsers, utilitários e SQL compartilhados com API e pipelines. |
+| `docker/postgres/init/` | DDL inicial e configuração de schemas/roles para ambiente novo. |
+| `tests/` | Testes de integração e dos parsers. |
+| `scripts/` | Inicialização e verificação de contratos/pipelines. |
 
-As dependências também são separadas: o [requirements.txt](../requirements.txt)
-da raiz é voltado aos experimentos de ML, enquanto
-[src/backend/requirements.txt](../src/backend/requirements.txt) contém FastAPI,
-SQLAlchemy, Psycopg, Alembic e as bibliotecas de autenticação.
+`backend/` é o único backend da arquitetura descrita aqui. Este checkout
+também pode conter `src/backend/`, proveniente de uma implementação anterior
+de questionário de perfil. Esse código não faz parte da `develop` online nem
+do backend inicializado pelo Compose. Não conecte seus modelos ou migrations
+diretamente à aplicação atual: eles usam contratos distintos e precisam ser
+adaptados antes de qualquer reaproveitamento.
 
-## 4. Backend
+## 4. Backend e interfaces
 
-### 4.1 Inicialização e configuração
+### 4.1 API atual
 
-A aplicação é criada em [app/main.py](../src/backend/app/main.py). Ela registra
-as rotas de autenticação e de perfil. Os modelos são importados para registrar
-as tabelas no `Base.metadata`; a aplicação não cria tabelas automaticamente ao
-iniciar.
+A aplicação é criada em `backend/app/main.py`. As rotas registradas hoje
+atendem:
 
-A configuração em [app/core/config.py](../src/backend/app/core/config.py)
-espera `DATABASE_URL` e `SECRET_KEY`, carregados do ambiente ou de `.env`.
-Segredos não devem ser incluídos na documentação, no Git ou em exemplos
-compartilhados.
+- `/auth`: cadastro, login, logout e usuário autenticado;
+- `/imports`: envio e acompanhamento de importações;
+- `/catalog`: consulta autenticada de categorias e naturezas de movimentação;
+- `/profiles/questionnaire`: perguntas e alternativas do questionário;
+- `/profiles/assessments`: envio de respostas e consulta do histórico do usuário;
+- `/profiles/me`: perfil atual do usuário;
+- `/health`: verificação básica da API.
 
-A conexão SQLAlchemy e a sessão por requisição estão em
-[app/database/connection.py](../src/backend/app/database/connection.py). A
-sessão é fechada ao final da requisição. O banco alvo é PostgreSQL, conforme o
-driver Psycopg e os tipos PostgreSQL usados pelos modelos.
+A autenticação usa um cookie HTTP-only com JWT. As rotas privadas identificam
+o usuário por `get_current_user`; não devem aceitar um `user_id` fornecido
+pelo cliente como autoridade para selecionar dados do usuário.
 
-### 4.2 Autenticação e usuários
+O backend recebe o arquivo original, registra sua localização Bronze e
+metadados em `ops.imports`, e aciona o fluxo do Airflow. O processamento de
+linhas e a escrita na Silver pertencem ao pipeline, não à API.
 
-As rotas estão em [modules/users/router.py](../src/backend/app/modules/users/router.py):
+### 4.2 Interface atual e futura
 
-| Método | Rota | Acesso | Função |
-|---|---|---|---|
-| `POST` | `/auth/cadastro` | Público | Cadastra usuário. |
-| `POST` | `/auth/login` | Público | Valida credenciais e retorna JWT. |
-| `GET` | `/auth/me` | Autenticado | Retorna o usuário associado ao token. |
+O frontend contempla cadastro/login, envio de extratos e questionário de perfil
+na área autenticada. Dashboards e consulta/correção de transações continuam
+futuros. O frontend acessa os dados somente pela API, nunca diretamente o
+PostgreSQL, o Airflow ou o SILO.
 
-O serviço em [modules/users/service.py](../src/backend/app/modules/users/service.py)
-normaliza o e-mail, usa Argon2 para hash de senha e valida credenciais. Para
-reduzir diferenças de tempo entre e-mail inexistente e senha incorreta, a
-verificação de usuário inexistente também executa um hash fictício. O token
-JWT contém o ID numérico do usuário e expira conforme a configuração da
-aplicação; o valor padrão é 30 minutos.
+### 4.3 Perfil financeiro
 
-A dependência `get_current_user` valida o bearer token e busca o usuário no
-banco. As rotas privadas usam o ID retornado por essa dependência, não um
-identificador de usuário fornecido pelo cliente.
+O fluxo adapta o questionário legado de 20 perguntas, exige pelo menos 10
+respostas válidas e armazena cada avaliação em `ops.profile_assessments`;
+`ops.profiles.data` mantém o resultado mais recente. Toda consulta e gravação
+privada usa a identidade da sessão autenticada. A interface chama a API para
+carregar as perguntas, enviar respostas e consultar o histórico.
 
-### 4.3 Questionário de perfil financeiro
+O código legado em `src/backend/` pode servir como referência de regras ou
+perguntas, mas não como implementação plugável: ele pertence a outra
+aplicação, com esquema, autenticação e identificadores diferentes. Qualquer
+regra reaproveitada deve ser portada para `backend/` e validada contra o
+contrato UUID da `develop`.
 
-As perguntas e a regra de classificação estão em
-[app/perfil.py](../src/backend/app/perfil.py). O questionário contém 20
-perguntas e cinco perfis comportamentais: Construtor, Camaleão, Planejador,
-Despreocupado e Sonhador. Cada alternativa atribui dois pontos a um perfil;
-uma resposta nula ou `0` é tratada como não respondida.
+## 5. Persistência
 
-A regra exige pelo menos dez respostas válidas. A pontuação é convertida em
-percentuais; se a diferença entre os dois primeiros perfis for inferior a
-sete pontos percentuais, o resultado é marcado como misto. A versão atual do
-questionário é `v1`.
+### 5.1 Schemas e responsabilidades
 
-As rotas estão em [modules/profiles/router.py](../src/backend/app/modules/profiles/router.py):
+| Schema | Conteúdo principal | Escrita principal |
+|---|---|---|
+| `ops` | Usuários, perfis, histórico de avaliações, importações, correções, estado de alertas e catálogos. | Backend; o pipeline atualiza apenas campos autorizados de importação. |
+| `silver` | Transações normalizadas e relação entre linhas importadas e transações canônicas. | Airflow/pipeline. |
+| `gold` | Predições, resultados analíticos e monitoramento. | Pipeline; a DAG de classificação grava predições idempotentes quando o modelo estiver configurado. |
 
-| Método | Rota | Acesso | Função |
-|---|---|---|---|
-| `GET` | `/profiles/questionnaire` | Público | Entrega a versão, perguntas e alternativas. |
-| `POST` | `/profiles/assessments` | Autenticado | Valida 20 respostas, classifica e persiste uma avaliação. |
-| `GET` | `/profiles/me` | Autenticado | Retorna o resultado atual do próprio usuário. |
-| `GET` | `/profiles/assessments` | Autenticado | Lista o histórico do próprio usuário; limite padrão 50, máximo 100. |
-
-O corpo de envio contém `respostas`, uma lista ordenada de 20 inteiros entre
-`0` e `5` (ou `null`). O servidor converte `0` para `null` e calcula o
-resultado; pontuações enviadas pelo cliente são rejeitadas como campos extras.
-Avaliações insuficientes também são preservadas, com status `insuficiente`,
-para que as respostas não sejam perdidas.
-
-O repositório em [modules/profiles/repository.py](../src/backend/app/modules/profiles/repository.py)
-insere cada avaliação no histórico e atualiza o perfil atual na mesma
-transação. O `upsert` evita conflito se duas avaliações simultâneas tentarem
-criar o perfil atual pela primeira vez.
-
-## 5. Persistência e modelo de dados
-
-### 5.1 Divisão lógica
-
-A proposta mantém um único banco PostgreSQL para os dados do produto e usa
-schemas para separar responsabilidades:
-
-```text
-PostgreSQL / DATABASE_URL
-├── ops       identidade, perfil, contas, importações e estado de alertas
-├── silver    transações normalizadas e linhagem entre importação e transação
-└── gold      alertas analíticos e monitoramento de modelos
-```
-
-Os schemas não são bancos independentes: são namespaces no mesmo banco
-definido por `DATABASE_URL`. O Alembic mantém sua própria tabela de versão no
-schema `public`.
+Os schemas são namespaces no database `finapp`. `airflow` e `mlflow` são
+databases independentes, pertencentes às respectivas ferramentas.
 
 ### 5.2 Entidades
 
-Os modelos estão em [database/models/](../src/backend/app/database/models/);
-a revisão inicial está em
-[20261206_01_unified_financial_schemas.py](../src/backend/migrations/versions/20261206_01_unified_financial_schemas.py).
+#### `ops`
 
-| Schema | Tabela | Responsabilidade |
-|---|---|---|
-| `ops` | `users` | Identidade, e-mail, hash de senha, estado e ID numérico do usuário. |
-| `ops` | `profiles` | Resultado mais recente do questionário por usuário, em JSONB. |
-| `ops` | `profile_assessments` | Histórico de respostas, versão do questionário, resultado e data. |
-| `ops` | `accounts` | Contas financeiras do usuário, identificadas por uma chave própria. |
-| `ops` | `imports` | Estado e linhagem do recebimento de arquivo; inclui hash, origem, conta, tentativas e contagens de processamento. |
-| `silver` | `transactions` | Transações padronizadas: usuário/conta, data, descrição normalizada, valor e dados para deduplicação. |
-| `silver` | `import_transactions` | Liga linhas de importações a transações canônicas, preservando a linhagem mesmo quando registros são deduplicados. |
-| `gold` | `alerts` | Alertas analíticos associados ao usuário e, opcionalmente, a uma transação. |
-| `ops` | `alert_state` | Estado do alerta para o usuário (`pending`, `expected` ou `resolved`). |
-| `gold` | `model_monitoring` | Métricas agregadas de previsões e correções por versão do modelo. |
+- `users`: usuários identificados por UUID, credenciais em hash e consentimento.
+- `profiles`: uma linha por usuário; `data JSONB` contém o resultado atual do
+  questionário e `updated_at` registra sua atualização.
+- `profile_assessments`: histórico append-only de respostas e resultados,
+  com versão do questionário e data da avaliação.
+- `imports`: origem, hash do arquivo, chave Bronze, estado, tentativas,
+  quarentena e contagens do processamento. As origens incluem `csv`, `ofx`,
+  `pdf` e `open_finance`; os estados incluem `received`, `validated`,
+  `processing`, `silver_ready`, `classified`, `done`, `failed` e `rejected`.
+- `category_corrections`: correções humanas e versão do modelo, quando
+  disponível.
+- `alert_state`: estado de interação do usuário com alertas.
+- `categories` e `movement_types`: catálogos versionados por migration.
+- `category_movement_types`: associação muitos-para-muitos entre categorias
+  e naturezas permitidas.
 
-As chaves estrangeiras compostas de conta, importação e transação ajudam a
-impedir que um registro seja associado acidentalmente à conta de outro
-usuário. `silver.import_transactions` preserva relações entre múltiplas
-importações e uma mesma transação canônica.
+Os catálogos são consultados pelas rotas autenticadas de `/catalog`.
+Alterações de catálogo são realizadas por migrations, não por endpoints de
+escrita da aplicação.
 
-**Categorias relacionais não estão incluídas nesta revisão.** Não existem
-atualmente tabelas `categories`, `transaction_category` ou
-`category_corrections` no modelo novo. A persistência de categorias e a
-integração do classificador com transações ficam para uma etapa posterior.
+#### `silver`
 
-### 5.3 Migração e estado do banco
+- `transactions`: data, descrição normalizada, valor, usuário, hash e
+  ocorrência para deduplicação; também registra a conta e, quando existe, o
+  identificador da transação na fonte.
+- `import_transactions`: associa cada linha de uma importação à transação
+  canônica resultante, preservando a linhagem mesmo quando transações são
+  deduplicadas entre arquivos.
+- `transactions_for_gold`: view de contrato para consumidores da próxima
+  etapa analítica; a categoria começa nula neste fluxo.
 
-O arquivo de migração inicial cria os schemas e as tabelas. Se encontrar
-`public.usuarios`, move a tabela para `ops.users` sem alterar os IDs, para
-manter compatibilidade com os sujeitos numéricos dos JWTs. Se encontrar
-simultaneamente `public.usuarios` e `ops.users`, a migração falha
-intencionalmente para evitar mesclar ou separar contas sem revisão.
+#### `gold`
 
-O SQL da migração foi validado em modo offline, mas a aplicação ao banco
-configurado ainda está pendente: a tentativa local de conexão foi recusada
-pela autenticação do PostgreSQL. Até executar a migração com credenciais
-válidas, não se deve presumir que o banco ativo já possui os schemas `ops`,
-`silver` e `gold`.
+- `transaction_category`: histórico append-only de categorias preditas e
+  informações de confiança/linhagem.
+- `model_monitoring`: métricas agregadas por versão do modelo.
+- `transaction_category_current`: view que combina a Silver, a predição mais
+  recente e a correção mais recente do usuário.
 
-Execução a partir de `src/backend/`:
+A DAG `silver_to_gold` é acionada por eventos do dataset Silver, lê transações
+sem predição para o modelo/versão configurados, valida os resultados contra
+categorias ativas e grava de forma idempotente. Sem URI de modelo, a tarefa é
+ignorada e o Gold permanece inalterado; com modelo, nome e versão configurados,
+a DAG classifica automaticamente. Correções de categoria e consulta analítica
+de produto continuam fora do escopo implementado.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m alembic upgrade head
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
+### 5.3 DDL e migrations
 
-Antes de migrar um banco com dados importantes, faça backup e confirme que
-`DATABASE_URL` aponta para o ambiente desejado. A migração é PostgreSQL
-específica, usa `JSONB`, UUIDs e schemas.
+O DDL de referência é distribuído entre:
 
-## 6. Ciclo de vida dos modelos de despesas
+- `docker/postgres/init/02-tables.sql`, que cria a estrutura base em
+  instalações novas;
+- `shared/finapp_common/sql/bronze_silver_v1.sql`, aplicado pela migration
+  `c8a7d9012e34`, que acrescenta metadados, linhagem e o contrato da Silver;
+- `shared/finapp_common/sql/category_catalog_v1.sql`, aplicado pela migration
+  `d4e6f8a0b2c4`, que cria e semeia os catálogos.
 
-### 6.1 Fontes e preparação
+Os modelos SQLAlchemy em `backend/app/models/` representam as tabelas
+utilizadas pela aplicação. As migrations/DDL são a fonte para a estrutura
+efetivamente aplicada; mantenha colunas, constraints e índices coerentes
+entre ambos. A aplicação não executa `alembic upgrade` no startup.
 
-O ciclo de ML é offline e baseado em scripts:
+Antes de aplicar migrations a um banco com dados importantes, confirme o
+ambiente e faça backup. O projeto usa PostgreSQL e recursos específicos como
+UUID, JSONB e schemas.
 
-1. `src/data/bank_transactions.py` lê a planilha dentro do arquivo ZIP de
-   origem, mapeia somente rótulos selecionados e remove duplicidades exatas.
-2. `scripts/audit_bank_dataset.py` audita a fonte e documenta limitações,
-   licenciamento, qualidade e classes disponíveis.
-3. `scripts/prepare_bank_data.py` normaliza descrições, agrupa variações de
-   estabelecimentos, exclui grupos conflitantes e cria partições
-   `train`/`validation`/`test` sem compartilhar famílias entre partições.
-4. `scripts/train_bank_classifier.py` compara representações TF-IDF por
-   palavras, caracteres e combinação, usando o código NumPy existente em
-   `scripts/run_benchmark.py`.
-5. Os pesos e metadados são gravados em
-   `models/bank_transactions_v1/`; relatórios e métricas ficam em `reports/`.
+## 6. Fluxos ponta a ponta
 
-O baseline disponível usa descrições de uma fonte bancária anonimizada do
-Reino Unido. A documentação do projeto informa que as classes avaliáveis são
-1, 2, 3 e 5; a classe 4 (Saúde) não tinha amostras suficientes para treino e
-avaliação. Essa limitação não deve ser interpretada como cobertura de
-transações brasileiras reais.
-
-### 6.2 Inferência baseline
-
-`src/inference/predict.py` carrega `metadata.json` e `weights.npz` e executa
-inferência local com NumPy. `src/inference/bank_expense.py` apresenta o
-contrato simplificado:
-
-```json
-{
-  "categoria": 1,
-  "nome_categoria": "Alimentação",
-  "confianca": null,
-  "requer_revisao": true
-}
-```
-
-Quando a entrada está vazia, não há tokens conhecidos ou o score fica abaixo
-do limiar escolhido na validação, o classificador se abstém e retorna
-`categoria: null`. A confiança permanece `null` por não estar calibrada e
-todas as sugestões exigem revisão humana. O mapa de IDs para nomes está em
-[config/categories.json](../config/categories.json).
-
-Os artefatos locais do modelo são necessários para usar essa inferência e
-normalmente não são versionados junto ao código. O treinamento reproduzível
-depende da fonte de dados indicada no README e dos requisitos do ambiente.
-
-### 6.3 Experimentos separados
-
-- `scripts/generate_synthetic_transactions.py` cria transações sintéticas a
-  partir de um catálogo em rascunho. Valores e horários são fictícios e o
-  conjunto não representa a distribuição real de movimentações.
-- `scripts/train_synthetic_expense.py` avalia um classificador separado para
-  esse conjunto. Seus resultados não substituem a avaliação do baseline
-  principal.
-- `src/inference/hybrid_expense.py` implementa uma combinação experimental de
-  regras, correções humanas e recuperação local. Suas correções são mantidas
-  em SQLite local, não no PostgreSQL.
-- `src/inference/adaptive_expense.py` e
-  `src/inference/adaptive_gateway.py` contêm uma variante opt-in com validação
-  de entradas, registro local de correções e revisão humana. O gateway fica
-  desativado por padrão e não altera o contrato do baseline.
-- `scripts/import_stage4_transactions.py` é uma ferramenta local opcional de
-  CSV/OFX com manifestação de consentimento, revisão humana e filtros de
-  privacidade. Não é uma rota da API nem um importador para as tabelas
-  `silver`.
-
-Esses SQLite experimentais são armazenamentos locais isolados; não são a
-persistência operacional do backend e não sincronizam correções com o
-PostgreSQL.
-
-## 7. Fluxos ponta a ponta e lacunas de integração
-
-### Já disponível: cadastro e questionário
+### Implementado: autenticação e ingestão Bronze → Silver
 
 ```text
-Cliente HTTP
-  -> cadastro/login
-  -> bearer JWT
-  -> GET questionário
-  -> POST respostas
-  -> classificação no backend
-  -> ops.profile_assessments (histórico)
-  -> ops.profiles (resultado atual)
-```
-
-### Modelado para o futuro: extratos e análises
-
-```text
-Arquivo bancário
-  -> ops.imports
-  -> validação e normalização (a implementar)
+Frontend
+  -> cadastro/login e cookie de sessão
+  -> envio do extrato à API
+  -> objeto original no SILO / bronze
+  -> registro em ops.imports
+  -> DAG raw_to_silver
+  -> normalização e deduplicação
   -> silver.transactions + silver.import_transactions
-  -> classificação em gold (a integrar; categorias adiadas)
-  -> gold.alerts / dashboards (a implementar)
 ```
 
-No estado atual:
+Arquivos ambíguos ou incompatíveis podem ser rejeitados ou encaminhados à
+quarentena, conforme o parser e o fluxo de ingestão. O estado e as contagens
+da importação permitem acompanhar o processamento.
 
-- não há endpoint de upload de extratos no backend;
-- não há parser de extrato ligado à API;
-- não há escrita de transações nas tabelas `silver`;
-- não há classificador chamado a partir de uma transação persistida;
-- não há DAG-fonte do Airflow rastreada no checkout;
-- não há interface frontend-fonte rastreada no checkout;
-- as tabelas de alerta e monitoramento são modelos de persistência, sem
-  geração ou consulta operacional integrada.
+### Implementado, condicionado a modelo: classificação
 
-Isso significa que a arquitetura de dados é uma fundação para evolução, não
-um pipeline financeiro ativo de ponta a ponta.
-
-## 8. Segurança, privacidade e limites
-
-- Senhas são armazenadas como hashes Argon2; não devem ser gravadas em texto
-  claro.
-- Os endpoints privados do perfil derivam o usuário do JWT e filtram as
-  avaliações por esse ID.
-- A configuração sensível fica em variáveis de ambiente/`.env`; não inclua
-  credenciais, extratos ou tokens em commits e relatórios.
-- As correções adaptativas locais exigem confirmação humana e validam alguns
-  formatos de identificadores sensíveis antes de persistir descrições.
-- O importador Stage 4 exige consentimento para a finalidade declarada e
-  exclui ou restringe dados de acordo com o escopo fornecido.
-- Métricas dos experimentos são específicas às fontes e aos protocolos
-  usados; dados sintéticos ou de outro país não comprovam desempenho em
-  extratos brasileiros.
-- A inferência não declara fraude nem decisão financeira: a classificação é
-  uma sugestão sujeita a revisão.
-
-## 9. Testes e reprodutibilidade
-
-Os testes em `tests/` cobrem preparação de dados, modelos experimentais,
-contratos dos classificadores e validações de importação. O backend possui
-testes focados em tamanho/validade das respostas, mínimo de respostas válidas
-e classificação mista em `src/backend/tests/test_profile_questionnaire.py`.
-
-Comandos usuais documentados no projeto:
-
-```powershell
-python -m unittest discover -s tests -v
+```text
+silver.transactions_for_gold
+  -> evento de dataset da DAG raw_to_silver
+  -> DAG silver_to_gold (ativa; ignora execução sem modelo)
+  -> validar contra ops.categories ativas
+  -> gold.transaction_category
+  -> gold.transaction_category_current
 ```
 
-Executado a partir de `src/backend/`:
+Configure `FINAPP_CLASSIFIER_MODEL_URI`, `FINAPP_CLASSIFIER_MODEL_NAME` e
+`FINAPP_CLASSIFIER_MODEL_VERSION` para executar o fluxo. O modelo deve aceitar
+um DataFrame com a coluna `nome` e produzir uma categoria por transação
+(coluna `category` ou sequência de códigos), com `confidence` opcional.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+### Implementado: perfil financeiro
+
+```text
+Usuário autenticado
+  -> /profiles/questionnaire, /profiles/assessments, /profiles/me
+  -> ops.profile_assessments (histórico) e ops.profiles.data (JSONB atual)
+  -> componente ProfileQuestionnaire
 ```
 
-Os diretórios `data/processed/`, `models/` e `reports/` guardam saídas de
-experimentos. Para reproduzir resultados, mantenha os dados de origem
-autorizados localmente e use os scripts/protocolos descritos no README; não
-presuma que um artefato ignorado pelo Git esteja presente em outra máquina.
+O perfil não compartilha o esquema nem a autenticação da aplicação legada em
+`src/backend/`; as regras do questionário foram portadas para a API canônica.
 
-## 10. Próximas etapas arquiteturais
+## 7. Segurança e privacidade
 
-Uma sequência segura para evoluir a plataforma seria:
+- Nunca armazenar senha em texto claro; usar os mecanismos de hash do backend.
+- Derivar o usuário das credenciais autenticadas em todos os recursos privados.
+- Não registrar tokens, senhas, extratos ou dados financeiros sensíveis em
+  logs, exemplos ou commits.
+- Restringir os grants do pipeline: ele deve atualizar somente os campos
+  operacionais autorizados e escrever nas camadas de dados sob sua
+  responsabilidade.
+- Preservar os originais em Bronze e usar quarentena para arquivos que não
+  possam ser processados com segurança.
+- Definir consentimento, retenção e minimização de dados antes de usar
+  correções ou atributos de perfil em treinamento.
 
-1. Corrigir e validar `DATABASE_URL`; aplicar a migração Alembic em ambiente
-   local após backup.
-2. Subir e testar o backend com cadastro/login e endpoints do perfil.
-3. Implementar APIs de contas e importações com verificação de propriedade do
-   usuário e idempotência por hash do arquivo.
-4. Implementar parsers e gravação transacional em `silver`, preservando a
-   relação `import_transactions`.
-5. Integrar o classificador como sugestão revisável e, depois, projetar as
-   tabelas relacionais de categorias e correções.
-6. Adicionar processamento de alertas, consultas analíticas e testes de
-   integração com PostgreSQL.
-7. Só então incorporar orquestração do Airflow e interface frontend,
-   documentando implantação, ambientes e observabilidade.
+## 8. Verificação e execução local
 
-Até a etapa de classificação, não se deve assumir que os dados da inferência
-offline e os dados de transações do banco estão conectados.
+As migrations devem ser aplicadas explicitamente pelo processo de implantação
+ou operação, após configurar as credenciais locais. Para os comandos de
+inicialização e integração, consulte o README e o guia
+[Bronze → Silver](./bronze-silver-handoff.md).
+
+O CI valida testes Python, typecheck do frontend, importação/ativação de DAGs e
+integração contra PostgreSQL e SILO temporários. Localmente, `make test` roda
+os testes sem serviços; `make test-dags` requer o Airflow iniciado e
+`make test-integration` requer credenciais e serviços descartáveis. Sucesso
+local não comprova que um banco remoto foi migrado.
+
+## 9. Próximos passos
+
+1. Manter DDL, migrations, modelos SQLAlchemy e documentação alinhados.
+2. Registrar e configurar um modelo MLflow compatível para habilitar
+   classificação Silver → Gold.
+3. Implementar consultas, correções humanas e dashboards com autorização por
+   usuário.
+4. Definir política de retenção para histórico de avaliações do perfil.
