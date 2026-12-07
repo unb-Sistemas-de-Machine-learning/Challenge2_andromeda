@@ -1,6 +1,7 @@
 from app.api.routes.auth import router as auth_router
 from app.api.routes.catalog import router as catalog_router
 from app.api.routes.imports import router as imports_router
+from app.api.routes.profiles import router as profiles_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -30,6 +31,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(imports_router)
 app.include_router(catalog_router)
+app.include_router(profiles_router)
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request, error):

@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "user_count": 100,
+  "transaction_count": 55804,
+  "anomaly_count": 2300,
+  "time_series_points": 36500,
+  "true_change_points": 60,
+  "first_date": "2025-01-01",
+  "last_date": "2025-12-31",
+  "calibration_start": "2025-08-08",
+  "test_start": "2025-10-27",
+  "dataset_sha256": "1adec40e25db6c71b10f6524f71af04a91328b75ba1cad8e5cc6a8642fe4926b"
+}

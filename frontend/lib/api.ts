@@ -65,7 +65,42 @@ export interface SilverTransaction {
   data: string;
   nome: string;
   valor: string;
-  categoria: null;
+  categoria: string | null;
+}
+
+export interface QuestionnaireQuestion {
+  id: number;
+  pergunta: string;
+  opcoes: string[];
+}
+
+export interface QuestionnaireResponse {
+  versao: string;
+  perguntas: QuestionnaireQuestion[];
+}
+
+export interface ProfileResult {
+  status: "insuficiente" | "misto" | "classificado";
+  principal?: string;
+  secundario?: string;
+  pontuacao: Record<string, number>;
+  percentuais: Record<string, number>;
+  respostas_validas: number;
+  diferenca?: number;
+}
+
+export interface ProfileAssessment {
+  assessment_id: string;
+  questionnaire_version: string;
+  answers: (number | null)[];
+  result: ProfileResult;
+  completed_at: string;
+}
+
+export interface CurrentProfile {
+  user_id: string;
+  data: ProfileResult;
+  updated_at: string;
 }
 
 export async function uploadStatement(
@@ -98,6 +133,43 @@ export async function listImports() {
 export async function getImportTransactions(id: string) {
   return handleResponse<SilverTransaction[]>(
     await fetch(`${API_BASE_URL}/imports/${id}/transactions`, {
+      credentials: "include",
+      cache: "no-store",
+    }),
+  );
+}
+
+export async function getProfileQuestionnaire() {
+  return handleResponse<QuestionnaireResponse>(
+    await fetch(`${API_BASE_URL}/profiles/questionnaire`, {
+      cache: "no-store",
+    }),
+  );
+}
+
+export async function submitProfileAssessment(answers: (number | null)[]) {
+  return handleResponse<ProfileAssessment>(
+    await fetch(`${API_BASE_URL}/profiles/assessments`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ respostas: answers }),
+    }),
+  );
+}
+
+export async function getCurrentProfile(): Promise<CurrentProfile | null> {
+  const response = await fetch(`${API_BASE_URL}/profiles/me`, {
+    credentials: "include",
+    cache: "no-store",
+  });
+  if (response.status === 404) return null;
+  return handleResponse<CurrentProfile>(response);
+}
+
+export async function listProfileAssessments(limit = 50) {
+  return handleResponse<ProfileAssessment[]>(
+    await fetch(`${API_BASE_URL}/profiles/assessments?limit=${limit}`, {
       credentials: "include",
       cache: "no-store",
     }),
