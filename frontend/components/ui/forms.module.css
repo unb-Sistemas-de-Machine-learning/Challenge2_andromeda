@@ -43,6 +43,30 @@
   color: var(--color-text-tertiary);
 }
 
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.selectIcon {
+  position: absolute;
+  right: var(--space-12);
+  color: var(--color-icon-default);
+  pointer-events: none;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
 .inputError,
 .inputError:hover:not(:disabled) {
   border-color: var(--color-status-danger-solid);

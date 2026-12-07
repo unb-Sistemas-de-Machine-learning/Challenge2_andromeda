@@ -1,4 +1,8 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+} from "react";
 
 import Icon from "./Icon";
 import styles from "./forms.module.css";
@@ -36,6 +40,61 @@ export function TextField({
         aria-describedby={messageId}
         {...inputProps}
       />
+      {message && (
+        <p
+          id={messageId}
+          className={`t-caption ${error ? styles.helperError : styles.helper}`}
+        >
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
+
+interface SelectFieldProps
+  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> {
+  id: string;
+  label: string;
+  options: { value: string; label: string }[];
+  helper?: string;
+  error?: string;
+}
+
+// Campo de seleção (Field tipo "Select" do Figma), com seta e mesmo visual do texto.
+export function SelectField({
+  id,
+  label,
+  options,
+  helper,
+  error,
+  className,
+  ...selectProps
+}: SelectFieldProps) {
+  const message = error ?? helper;
+  const messageId = message ? `${id}-mensagem` : undefined;
+
+  return (
+    <div className={[styles.field, className].filter(Boolean).join(" ")}>
+      <label htmlFor={id} className={`t-label ${styles.fieldLabel}`}>
+        {label}
+      </label>
+      <span className={styles.selectWrap}>
+        <select
+          id={id}
+          className={`${styles.input} ${styles.select} ${error ? styles.inputError : ""}`}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={messageId}
+          {...selectProps}
+        >
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevron-down" size={16} className={styles.selectIcon} />
+      </span>
       {message && (
         <p
           id={messageId}

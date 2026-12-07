@@ -76,3 +76,26 @@ export function ButtonLink({
     </Link>
   );
 }
+
+// Botão só com ícone (Icon Button do Figma). O rótulo acessível é obrigatório.
+export function IconButton({
+  icon,
+  label,
+  className,
+  ...rest
+}: {
+  icon: IconName;
+  label: string;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "aria-label">) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      className={[styles.iconButton, className].filter(Boolean).join(" ")}
+      {...rest}
+    >
+      <Icon name={icon} size={16} />
+    </button>
+  );
+}
