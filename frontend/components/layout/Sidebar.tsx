@@ -1,0 +1,177 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useState } from "react";
+
+import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
+import { ButtonLink } from "@/components/ui/Button";
+import Icon, { type IconName } from "@/components/ui/Icon";
+import { Avatar } from "@/components/ui/primitives";
+import { formatDate } from "@/lib/format";
+import { routes } from "@/lib/routes";
+import { currentUser, getSidebarMock } from "@/mocks/session";
+
+import styles from "./Sidebar.module.css";
+
+interface NavItem {
+  label: string;
+  icon: IconName;
+  href: string | null;
+  counter?: number;
+}
+
+function NavLink({ item, active }: { item: NavItem; active: boolean }) {
+  const content = (
+    <>
+      <Icon name={item.icon} size={20} />
+      <span className={styles.navLabel}>{item.label}</span>
+      {item.counter ? (
+        <span
+          className={`t-label ${styles.counter}`}
+          aria-label={`${item.counter} pendentes`}
+        >
+          {item.counter}
+        </span>
+      ) : null}
+    </>
+  );
+
+  // Telas que ainda não existem nesta branch ficam visíveis, mas inativas.
+  if (item.href === null) {
+    return (
+      <span
+        className={styles.navItem}
+        aria-disabled="true"
+        title="Tela ainda não disponível"
+      >
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      className={`${styles.navItem} ${active ? styles.navItemActive : ""}`}
+      aria-current={active ? "page" : undefined}
+    >
+      {content}
+    </Link>
+  );
+}
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [open, setOpen] = useState(false);
+
+  const estado = searchParams.get("estado");
+  const sidebar = getSidebarMock(estado);
+  // Pendentes da Central de alertas, já descontando o que foi tratado na sessão.
+  const alertsPending = usePendingAlertsCount(estado);
+
+  const menu: NavItem[] = [
+    { label: "Dashboard", icon: "dashboard", href: routes.dashboard },
+    { label: "Transações", icon: "transactions", href: routes.transacoes },
+    { label: "Recorrentes", icon: "repeat", href: routes.recorrentes },
+    {
+      label: "Alertas",
+      icon: "bell",
+      href: routes.alertas,
+      counter: alertsPending,
+    },
+    { label: "Economia", icon: "wallet", href: routes.economia },
+    { label: "Objetivos", icon: "target", href: routes.objetivos },
+  ];
+
+  const account: NavItem[] = [
+    { label: "Perfil financeiro", icon: "user", href: routes.perfil },
+  ];
+
+  const isActive = (href: string | null) =>
+    href !== null && (pathname === href || pathname.startsWith(`${href}/`));
+
+  return (
+    <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}>
+      <div className={styles.topRow}>
+        <Link href={routes.dashboard} className={styles.brand}>
+          <span className={styles.logo}>
+            <Icon name="line-chart" size={18} />
+          </span>
+          <span className={styles.wordmark}>
+            <span className="t-h3">Analisador</span>
+            <span className={`t-caption ${styles.tertiary}`}>
+              Finanças com IA
+            </span>
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className={styles.menuToggle}
+          aria-expanded={open}
+          aria-controls="app-sidebar-content"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <Icon name={open ? "x" : "dashboard"} size={20} />
+          <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
+        </button>
+      </div>
+
+      <div id="app-sidebar-content" className={styles.content}>
+        <nav aria-label="Menu principal" className={styles.navGroup}>
+          <p className={`t-overline ${styles.groupLabel}`}>Menu</p>
+          {menu.map((item) => (
+            <NavLink key={item.label} item={item} active={isActive(item.href)} />
+          ))}
+        </nav>
+
+        <nav aria-label="Conta" className={styles.navGroup}>
+          <p className={`t-overline ${styles.groupLabel}`}>Conta</p>
+          {account.map((item) => (
+            <NavLink key={item.label} item={item} active={isActive(item.href)} />
+          ))}
+        </nav>
+
+        <div className={styles.spacer} />
+
+        <section className={styles.importCard} aria-label="Importar extrato">
+          <p className="t-small-strong">Novo extrato?</p>
+          <p className={`t-caption ${styles.secondary}`}>
+            Envie PDF digital, CSV ou OFX com movimentações de crédito, débito ou
+            PIX para atualizar as análises.
+          </p>
+          <ButtonLink href={routes.importar} icon="upload" fullWidth>
+            Importar dados
+          </ButtonLink>
+          <p className={`t-caption ${styles.tertiary}`}>
+            {sidebar.lastImport
+              ? `Última importação: ${formatDate(sidebar.lastImport)}`
+              : "Nenhuma importação ainda"}
+          </p>
+        </section>
+
+        <div className={styles.user}>
+          <Avatar initials={currentUser.initials} />
+          <div className={styles.userText}>
+            <span className="t-small-strong">{currentUser.name}</span>
+            <span className={`t-caption ${styles.tertiary}`}>
+              {currentUser.subtitle}
+            </span>
+          </div>
+          {/* Sem integração com a sessão nesta etapa: a autenticação não é alterada. */}
+          <button
+            type="button"
+            className={styles.logout}
+            disabled
+            title="Sair (disponível após a integração com a sessão)"
+          >
+            <Icon name="log-out" size={20} />
+            <span className="sr-only">Sair</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}

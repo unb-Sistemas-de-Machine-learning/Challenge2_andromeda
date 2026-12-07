@@ -1,0 +1,351 @@
+/* Recorrentes e assinaturas (Figma 107:312: T12, seis estados) */
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.brand {
+  color: var(--color-text-brand);
+}
+
+.tableCard {
+  gap: var(--space-12);
+}
+
+/* Totals (Figma 107:434) */
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.statLabel {
+  color: var(--color-text-secondary);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  color: var(--color-text-secondary);
+}
+
+.note > :first-child {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-icon-default);
+}
+
+.note a {
+  color: var(--color-text-brand);
+  font-weight: 600;
+}
+
+/* Recurrence Suggestion (Figma 102:358) */
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-status-info-bg);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-status-info-fg);
+}
+
+.suggestionTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  color: var(--color-text-primary);
+}
+
+.suggestionTitle > h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.suggestionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Legenda de origem */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+}
+
+.legendItem {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-secondary);
+}
+
+/* Tabela (Recurring Table Header/Row, Figma 102:306 e 102:334) */
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  padding: 0 var(--space-16) 0 0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: var(--space-12);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: var(--space-12);
+}
+
+.table thead th {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.table thead th:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.table thead th:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.table tbody tr:first-child td {
+  border-top: var(--space-12) solid transparent;
+}
+
+.table tbody td {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.table .colAverage {
+  width: calc(120px + var(--space-16));
+  text-align: right;
+}
+
+.colFrequency {
+  width: calc(140px + var(--space-16));
+}
+
+.colLast {
+  width: calc(120px + var(--space-16));
+}
+
+.colOrigin {
+  width: calc(230px + var(--space-12));
+}
+
+.rowHighlight td {
+  background: var(--color-bg-brand-subtle);
+}
+
+.skeletonRow td {
+  height: 66px;
+}
+
+.skeletonRow .colAverage > span {
+  margin-left: auto;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.iconTile {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.rowHighlight .iconTile {
+  background: var(--color-bg-surface);
+}
+
+.nameText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.originCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.mobileLabel {
+  display: none;
+}
+
+.totalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-16);
+  padding: var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+/* Responsividade */
+
+@media (max-width: 1099px) {
+  .colOrigin {
+    width: calc(190px + var(--space-12));
+  }
+
+  .colFrequency {
+    width: calc(120px + var(--space-16));
+  }
+}
+
+@media (max-width: 899px) {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* A tabela vira uma lista de cartões. */
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name average"
+      "frequency last"
+      "origin origin";
+    gap: var(--space-8) var(--space-12);
+    padding: var(--space-12);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .table tbody td,
+  .table th:first-child,
+  .table td:first-child,
+  .table td:last-child {
+    width: auto;
+    padding: 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .rowHighlight {
+    background: var(--color-bg-brand-subtle);
+  }
+
+  .table .colName {
+    grid-area: name;
+  }
+
+  .table .colAverage {
+    grid-area: average;
+    width: auto;
+  }
+
+  .table .colFrequency {
+    grid-area: frequency;
+  }
+
+  .table .colLast {
+    grid-area: last;
+    text-align: right;
+  }
+
+  .table .colOrigin {
+    grid-area: origin;
+  }
+
+  .mobileLabel {
+    display: inline;
+  }
+
+  .colAverage .mobileLabel {
+    display: none;
+  }
+
+  .skeletonRow td {
+    height: auto;
+  }
+}
+
+@media (max-width: 479px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
