@@ -9,7 +9,7 @@ export const routes = {
   // (StatementImporter). A tela dedicada (T6) fica a cargo de outra frente.
   importar: "/",
   transacoes: "/transacoes",
-  recorrentes: null,
+  recorrentes: "/recorrentes",
   alertas: null,
   economia: null,
   objetivos: null,

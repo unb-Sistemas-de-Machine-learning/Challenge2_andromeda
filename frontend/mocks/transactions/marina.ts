@@ -63,7 +63,6 @@ const november: Row[] = [
   [18, "Drogaria Saúde+", DEBITO, "Saúde", -89.9],
   [18, "Música Plus", CREDITO, "Assinaturas", -21.9],
   // Demais transações do mês (páginas 2 a 8).
-  [16, "Armazenamento em nuvem", CREDITO, "Assinaturas", -7.9],
   [16, "Uber · Viagem", CREDITO, "Transporte", -24.8],
   [15, "Mercado Bom Preço", DEBITO, "Alimentação", -112.3],
   [14, "Academia Movimento", CREDITO, "Assinaturas", -129.9],
@@ -74,6 +73,7 @@ const november: Row[] = [
   [10, "Internet fibra", CREDITO, "Moradia", -100],
   [9, "Uber · Viagem", CREDITO, "Transporte", -27.4],
   [8, "Padaria Pão Quente", DEBITO, "Alimentação", -15.2],
+  [8, "Armazenamento em nuvem", CREDITO, "Assinaturas", -7.9],
   [7, "Teatro Municipal", CREDITO, "Lazer", -120],
   [6, "Laboratório Vida", DEBITO, "Saúde", -120],
   [5, "Salário · Empresa Aurora", TRANSFERENCIA, "Receita", 5800],
@@ -164,6 +164,11 @@ const FIXED: Record<string, Row[]> = {
   ],
 };
 
+// "Armazenamento em nuvem": 3 cobranças mensais (08/09, 08/10 e 08/11), a
+// recorrência sugerida em T12.
+const CLOUD_STORAGE: Row = [8, "Armazenamento em nuvem", CREDITO, "Assinaturas", -7.9];
+const CLOUD_STORAGE_SINCE: MonthKey = "2026-09";
+
 // Parcelamento "PAG*LOJAXYZ": parcelas 1/5 em set e 2/5 em out (3/5 em novembro).
 const INSTALLMENTS: Partial<Record<MonthKey, Row>> = {
   "2026-09": [24, "PAG*LOJAXYZ 1/5", CREDITO, "Outros", -189],
@@ -188,6 +193,7 @@ function previousMonth(month: MonthKey): Row[] {
     const fixed = [...(FIXED[category] ?? [])];
     const installment = INSTALLMENTS[month];
     if (installment && installment[3] === category) fixed.push(installment);
+    if (category === CLOUD_STORAGE[3] && month >= CLOUD_STORAGE_SINCE) fixed.push(CLOUD_STORAGE);
     rows.push(...fixed);
     const rest = total + fixed.reduce((acc, row) => acc + row[4], 0);
     const templates = CATEGORY_TEMPLATES[category];
