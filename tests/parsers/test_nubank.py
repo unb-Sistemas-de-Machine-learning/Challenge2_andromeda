@@ -57,11 +57,16 @@ def test_groups_multiline_names_page_continuation_and_signs():
     assert result.conciliado is True
     assert result.paginas == 2
     assert [row.model_dump(mode="json") for row in result.transacoes] == [
-        {"data": "2026-08-01", "destinatario": "MERCADO FICTÍCIO", "valor": "-40.00"},
-        {"data": "2026-08-01", "destinatario": "ESCOLA FICTÍCIA CENTRAL", "valor": "-60.00"},
-        {"data": "2026-08-02", "destinatario": "EMPRESA FICTÍCIA", "valor": "140.00"},
-        {"data": "2026-08-02", "destinatario": "123 LOJA TESTE", "valor": "60.00"},
-        {"data": "2026-08-02", "destinatario": "PADARIA FICTÍCIA", "valor": "-50.00"},
+        {"data": "2026-08-01", "destinatario": "MERCADO FICTÍCIO",
+         "valor": "-40.00", "method": "Transferência enviada pelo Pix"},
+        {"data": "2026-08-01", "destinatario": "ESCOLA FICTÍCIA CENTRAL",
+         "valor": "-60.00", "method": "Pagamento de boleto"},
+        {"data": "2026-08-02", "destinatario": "EMPRESA FICTÍCIA",
+         "valor": "140.00", "method": "Transferência recebida pelo Pix via Open Banking"},
+        {"data": "2026-08-02", "destinatario": "123 LOJA TESTE",
+         "valor": "60.00", "method": "Transferência recebida"},
+        {"data": "2026-08-02", "destinatario": "PADARIA FICTÍCIA",
+         "valor": "-50.00", "method": "Transferência enviada"},
     ]
 
 

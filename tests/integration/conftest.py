@@ -52,6 +52,21 @@ def stack():
         ).read_text(encoding="utf-8")
 
         conn.exec_driver_sql(catalog)
+
+        migrations = [
+            "domain_model_v2.sql",
+            "remove_movement_types_v2.sql",
+            "add_category_type.sql",
+            "simplify_transaction_counterparties.sql",
+            "add_method_description_to_silver.sql",
+        ]
+
+        for filename in migrations:
+            migration_sql = (
+                ROOT / "shared/finapp_common/sql" / filename
+            ).read_text(encoding="utf-8")
+            conn.exec_driver_sql(migration_sql)
+
     user_ids = []
 
     def user():

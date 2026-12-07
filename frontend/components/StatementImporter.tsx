@@ -1,3 +1,4 @@
+
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
@@ -20,6 +21,7 @@ const labels: Record<string, string> = {
   rejected: "Arquivo rejeitado",
   failed: "Falha no processamento",
 };
+
 const errors: Record<string, string> = {
   INVALID_OR_UNSUPPORTED_FILE:
     "Confira o formato, as datas e os valores do arquivo.",
@@ -49,17 +51,24 @@ export default function StatementImporter() {
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout>;
+
     async function refresh() {
       try {
         const data = await listImports();
         if (!cancelled) setImports(data);
       } catch {
-        if (!cancelled) setError("Não foi possível atualizar as importações.");
+        if (!cancelled) {
+          setError("Não foi possível atualizar as importações.");
+        }
       } finally {
-        if (!cancelled) timer = setTimeout(refresh, 5000);
+        if (!cancelled) {
+          timer = setTimeout(refresh, 5000);
+        }
       }
     }
+
     refresh();
+
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -69,16 +78,20 @@ export default function StatementImporter() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!file || busy) return;
+
     setBusy(true);
     setError("");
     setMessage("");
+
     try {
       const received = await uploadStatement(file, account, year);
+
       setMessage(
         received.status === "received"
           ? "Arquivo recebido. Acompanhe o processamento abaixo."
           : "Este arquivo já foi recebido. Consulte o resultado abaixo.",
       );
+
       setImports(await listImports());
     } catch (e) {
       setError(e instanceof Error ? e.message : "Falha no envio.");
@@ -90,16 +103,20 @@ export default function StatementImporter() {
   async function retry(item: ImportResponse) {
     setBusy(true);
     setError("");
+
     try {
       await retryImport(
         item.import_id,
         item.status === "received" ? undefined : year,
       );
+
       setMessage("Reprocessamento solicitado.");
       setImports(await listImports());
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : "Falha ao solicitar reprocessamento.",
+        e instanceof Error
+          ? e.message
+          : "Falha ao solicitar reprocessamento.",
       );
     } finally {
       setBusy(false);
@@ -111,6 +128,7 @@ export default function StatementImporter() {
     setError("");
     setSelected("");
     setRows([]);
+
     try {
       setRows(await getImportTransactions(id));
       setSelected(id);
@@ -124,13 +142,18 @@ export default function StatementImporter() {
   return (
     <section className="statement-importer">
       <h2>Importar extrato</h2>
+
       <p>
         Envie PDF, OFX ou CSV. Os lançamentos serão preparados para
         categorização.
       </p>
+
       <form onSubmit={submit} className="auth-form">
         <div className="form-group">
-          <label htmlFor="account-key">Identificação da conta ou cartão</label>
+          <label htmlFor="account-key">
+            Identificação da conta ou cartão
+          </label>
+
           <input
             id="account-key"
             value={account}
@@ -139,13 +162,18 @@ export default function StatementImporter() {
             required
             placeholder="Ex.: nubank-conta-principal"
           />
+
           <small>
             Use sempre a mesma identificação para esta conta. Para outro cartão
             ou conta, use outra.
           </small>
         </div>
+
         <div className="form-group">
-          <label htmlFor="statement-file">Extrato em PDF, OFX ou CSV</label>
+          <label htmlFor="statement-file">
+            Extrato em PDF, OFX ou CSV
+          </label>
+
           <input
             id="statement-file"
             type="file"
@@ -153,15 +181,18 @@ export default function StatementImporter() {
             required
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
+
           <small>
             Até 10 MiB. PDF precisa ter texto selecionável e um layout
             suportado.
           </small>
         </div>
+
         <div className="form-group">
           <label htmlFor="reference-year">
             Ano para datas sem ano (opcional)
           </label>
+
           <input
             id="reference-year"
             type="number"
@@ -170,44 +201,55 @@ export default function StatementImporter() {
             value={year}
             onChange={(e) => setYear(e.target.value)}
           />
+
           <small>
             Também será usado ao tentar novamente um arquivo rejeitado.
           </small>
         </div>
+
         <button className="primary-button" disabled={busy}>
           {busy ? "Aguarde..." : "Enviar extrato"}
         </button>
       </form>
+
       {message && (
         <p className="message success-message" role="status">
           {message}
         </p>
       )}
+
       {error && (
         <p className="message error-message" role="alert">
           {error}
         </p>
       )}
+
       <h3>Suas importações</h3>
+
       {!imports.length && <p>Nenhum arquivo recebido.</p>}
+
       <ul className="import-list">
         {imports.map((item) => (
           <li key={item.import_id}>
             <strong>
               {item.account_key} — {item.source.toUpperCase()}
             </strong>
+
             <p>{labels[item.status] ?? item.status}</p>
+
             {item.rows_total !== null && (
               <p>
                 {item.rows_total} lançamentos lidos; {item.rows_inserted} novos;{" "}
                 {item.rows_duplicate} já conhecidos.
               </p>
             )}
+
             {item.error_code && (
               <p className="message error-message">
                 {errors[item.error_code] ?? "Arquivo não processado."}
               </p>
             )}
+
             {["silver_ready", "classified", "done"].includes(item.status) && (
               <button
                 type="button"
@@ -218,6 +260,7 @@ export default function StatementImporter() {
                 Ver lançamentos
               </button>
             )}
+
             {["received", "failed", "rejected"].includes(item.status) && (
               <button
                 type="button"
@@ -231,24 +274,30 @@ export default function StatementImporter() {
           </li>
         ))}
       </ul>
+
       {selected && (
         <div className="transaction-table">
           <h3>Lançamentos preparados</h3>
+
           <p>A categoria ainda não foi atribuída nesta etapa.</p>
+
           <table>
             <thead>
               <tr>
                 <th>Data</th>
-                <th>Nome / descrição</th>
+                <th>Método</th>
+                <th>Descrição</th>
                 <th>Valor (R$)</th>
                 <th>Categoria</th>
               </tr>
             </thead>
+
             <tbody>
               {rows.map((row) => (
                 <tr key={row.transaction_id}>
                   <td>{row.data.split("-").reverse().join("/")}</td>
-                  <td>{row.nome}</td>
+                  <td>{row.method ?? "—"}</td>
+                  <td>{row.description}</td>
                   <td>{row.valor.replace(".", ",")}</td>
                   <td>Não atribuída</td>
                 </tr>

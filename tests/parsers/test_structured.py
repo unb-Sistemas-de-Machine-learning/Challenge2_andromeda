@@ -46,8 +46,10 @@ def ofx_sample(*, sgml=False, card=False):
 
 def expected_rows():
     return [
-        {"data": "2026-12-04", "destinatario": "Mercado São João", "valor": "-1234.56"},
-        {"data": "2026-12-05", "destinatario": "Pix recebido", "valor": "200.10"},
+        {"data": "2026-12-04", "destinatario": "Mercado São João",
+         "valor": "-1234.56", "method": None},
+        {"data": "2026-12-05", "destinatario": "Pix recebido",
+         "valor": "200.10", "method": None},
     ]
 
 

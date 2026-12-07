@@ -64,6 +64,8 @@ export interface SilverTransaction {
   transaction_id: string;
   data: string;
   nome: string;
+  method: string | null;
+  description: string;
   valor: string;
   categoria: null;
 }
