@@ -63,7 +63,8 @@ export function SegmentedControl<T extends string>({
   label,
   size = "md",
 }: {
-  options: { value: T; label: string }[];
+  // disabled: opção indisponível (ex.: período sem histórico suficiente).
+  options: { value: T; label: string; disabled?: boolean; hint?: string }[];
   value: T;
   onChange: (value: T) => void;
   label: string;
@@ -83,6 +84,8 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={selected}
+            disabled={option.disabled}
+            title={option.disabled ? option.hint : undefined}
             className={`${selected ? "t-small-strong" : "t-small"} ${styles.segment} ${
               selected ? styles.segmentSelected : ""
             }`}

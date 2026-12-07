@@ -9,6 +9,8 @@ interface CardProps {
   className?: string;
   as?: "section" | "div" | "article";
   labelledBy?: string;
+  // Âncora para links internos (ex.: #recomendacoes).
+  id?: string;
 }
 
 export default function Card({
@@ -16,9 +18,11 @@ export default function Card({
   className,
   as: Tag = "section",
   labelledBy,
+  id,
 }: CardProps) {
   return (
     <Tag
+      id={id}
       className={[styles.card, className].filter(Boolean).join(" ")}
       aria-labelledby={labelledBy}
     >

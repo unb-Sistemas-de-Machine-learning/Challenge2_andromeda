@@ -93,6 +93,7 @@
 
 .cardHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
   width: 100%;
@@ -100,7 +101,8 @@
 
 .cardHeaderText {
   display: flex;
-  flex: 1 1 0;
+  /* Abaixo de ~180px de texto, ações e selects descem para a linha seguinte. */
+  flex: 1 1 180px;
   flex-direction: column;
   gap: var(--space-2);
   min-width: 0;
@@ -238,8 +240,13 @@ a.textLink:hover {
   color: var(--color-text-secondary);
 }
 
-.segment:hover {
+.segment:hover:not(:disabled) {
   color: var(--color-text-primary);
+}
+
+.segment:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .segmentSelected {
@@ -323,7 +330,11 @@ a.textLink:hover {
   padding: var(--space-12) var(--space-16);
   background: var(--color-bg-subtle);
   border-radius: var(--radius-md);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.disclaimer > .icon {
+  color: var(--color-icon-default);
 }
 
 /* Icon Tile */

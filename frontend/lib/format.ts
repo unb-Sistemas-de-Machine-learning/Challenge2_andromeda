@@ -33,7 +33,7 @@ export function formatPercent(value: number): string {
   return `${percentFormatter.format(value)}%`;
 }
 
-// "R$ 8 mil" para eixos de gráfico.
+// "R$ 8 mil" ou "R$ 500" para eixos de gráfico.
 export function formatCompactCurrency(value: number): string {
   if (value === 0) return "R$ 0";
   if (Math.abs(value) >= 1000) {
@@ -43,7 +43,7 @@ export function formatCompactCurrency(value: number): string {
       ),
     )} mil`;
   }
-  return formatCurrency(value);
+  return `R$ ${Math.round(value)}`;
 }
 
 // Converte "2026-11-05" em partes numéricas sem depender de fuso horário.
