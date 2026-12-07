@@ -81,6 +81,26 @@ python -m unittest tests.test_unseen_generalization_stage2 -v
 Os resultados são exploratórios porque o catálogo fixa uma categoria por
 empresa e os valores foram gerados artificialmente a partir dessas categorias.
 
+### Avaliação privada de um extrato real
+
+`scripts/convert_nubank_statement.py` extrai Pix enviados de um PDF do Nubank
+com o mesmo layout do extrato analisado, remove destinatários com CPF e MEIs
+identificados por nome pessoal e grava somente nomes empresariais em
+`data/private/`. Um mapa de rótulos privado separa categorias sustentadas pelo
+nome, sugestões e casos indeterminados. `scripts/evaluate_real_statement.py`
+avalia os modelos congelados da Etapa 2 apenas nos rótulos sustentados e resume
+acertos por transferência e por empresa. O diretório `data/private/` é ignorado
+pelo Git.
+
+```powershell
+python scripts/convert_nubank_statement.py --pdf "<caminho-do-extrato.pdf>"
+python scripts/evaluate_real_statement.py
+```
+
+A extração de PDF requer `pdfplumber`, disponível no runtime integrado do
+Codex. Os resultados são uma comparação com rótulos aproximados pelo tipo de
+destinatário; o PDF não informa a finalidade de cada transferência.
+
 ## Primeiro classificador funcional de despesas
 
 O projeto inclui um baseline treinado com o `Bank Transactions Dataset.zip` local. A [auditoria](reports/dataset_audit.md) descreve origem, licença, categorias e exclusões. O [relatório do modelo](reports/model_report.md) apresenta o teste com estabelecimentos desconhecidos. Métricas completas estão em `reports/results.json` e a seleção das configurações em `reports/results.csv`. Os resultados anteriores do ZIP sintético foram preservados em `reports/results_synthetic_benchmark.json` e `.csv`, junto com [seu relatório](reports/report.md).
