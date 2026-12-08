@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
 import { useSession } from "@/components/auth/SessionProvider";
@@ -11,6 +11,7 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 import { Avatar } from "@/components/ui/primitives";
 import { emailInitial } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
+import { fetchLatestImportDate } from "@/lib/importsApi";
 import { routes } from "@/lib/routes";
 import { getSidebarMock } from "@/mocks/session";
 
@@ -63,16 +64,56 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
+type LastImport =
+  | { status: "carregando" }
+  | { status: "erro" }
+  | { status: "pronto"; date: string | null };
+
+// Última importação real (GET /imports). Recarrega a cada navegação para
+// refletir um extrato recém-enviado em /importar.
+function useLastImport(enabled: boolean, pathname: string): LastImport {
+  const [state, setState] = useState<LastImport>({ status: "carregando" });
+
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    fetchLatestImportDate()
+      .then((date) => active && setState({ status: "pronto", date }))
+      .catch(() => active && setState({ status: "erro" }));
+    return () => {
+      active = false;
+    };
+  }, [enabled, pathname]);
+
+  return state;
+}
+
+function lastImportText(lastImport: LastImport) {
+  if (lastImport.status === "carregando") return "Verificando importações…";
+  if (lastImport.status === "erro") return "Não foi possível consultar as importações";
+  return lastImport.date
+    ? `Última importação: ${formatDate(lastImport.date)}`
+    : "Nenhuma importação ainda";
+}
+
 export default function Sidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const { user, logout, loggingOut, logoutError } = useSession();
 
+  // ?estado= indica uma tela no modo demonstrativo: só nela a sidebar usa mocks.
   const estado = searchParams.get("estado");
-  const sidebar = getSidebarMock(estado);
-  // Pendentes da Central de alertas, já descontando o que foi tratado na sessão.
-  const alertsPending = usePendingAlertsCount(estado);
+  const demo = estado !== null;
+  const realLastImport = useLastImport(!demo, pathname);
+  const demoLastImport = getSidebarMock(estado).lastImport;
+  const lastImport: LastImport = demo
+    ? { status: "pronto", date: demoLastImport }
+    : realLastImport;
+  // Pendentes da Central de alertas (demonstrativa). Sem API de alertas, o modo
+  // real não mostra contador.
+  const demoAlertsPending = usePendingAlertsCount(estado);
+  const alertsPending = demo ? demoAlertsPending : undefined;
 
   const menu: NavItem[] = [
     { label: "Dashboard", icon: "dashboard", href: routes.dashboard },
@@ -157,10 +198,11 @@ export default function Sidebar() {
           <ButtonLink href={routes.importar} icon="upload" fullWidth>
             Importar dados
           </ButtonLink>
-          <p className={`t-caption ${styles.tertiary}`}>
-            {sidebar.lastImport
-              ? `Última importação: ${formatDate(sidebar.lastImport)}`
-              : "Nenhuma importação ainda"}
+          <p
+            className={`t-caption ${styles.tertiary}`}
+            role={lastImport.status === "carregando" ? "status" : undefined}
+          >
+            {lastImportText(lastImport)}
           </p>
         </section>
 
