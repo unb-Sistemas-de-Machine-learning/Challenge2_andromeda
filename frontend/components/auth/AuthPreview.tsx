@@ -20,8 +20,8 @@ import AuthLayout from "./AuthLayout";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 
-// Prévia visual das telas de autenticação, sem chamadas à API.
-// A tela real continua em app/page.tsx até a integração ser autorizada.
+// Prévia visual das telas de autenticação, sem chamadas à API: mostra cada aviso
+// por ?estado=. As telas reais ficam em /login e /cadastro (AuthScreens.tsx).
 
 export type LoginPreviewState = "padrao" | "erro" | "bloqueado" | "cadastrado";
 export type RegisterPreviewState = "padrao" | "validacao" | "email-existente";

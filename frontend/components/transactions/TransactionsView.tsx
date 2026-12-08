@@ -55,8 +55,15 @@ type Status = "pronto" | "carregando" | "erro";
 // Tempo simulado de resposta ao tentar carregar de novo.
 const RETRY_DELAY = 900;
 
-const DISCLAIMER =
-  "Dados demonstrativos para o protótipo acadêmico SML Challenge 2. Nomes e valores são fictícios e consistentes com o Dashboard (novembro/2026). Categorias sugeridas pela IA podem conter erros: corrija quando necessário.";
+const DISCLAIMER = {
+  demo: "Dados demonstrativos para o protótipo acadêmico SML Challenge 2. Nomes e valores são fictícios e consistentes com o Dashboard (novembro/2026). Categorias sugeridas pela IA podem conter erros: corrija quando necessário.",
+  real: "Lançamentos importados dos seus extratos. As categorias aparecem quando a classificação automática estiver disponível; até lá, a correção de categoria fica indisponível.",
+};
+
+const SUBTITLE = {
+  demo: "Todas as movimentações importadas dos seus extratos. Filtre, ordene e corrija categorias.",
+  real: "Todas as movimentações importadas dos seus extratos. Filtre e ordene os lançamentos.",
+};
 
 const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).flatMap((key) =>
   (["desc", "asc"] as SortDirection[]).map((direction) => ({
@@ -69,20 +76,27 @@ function firstLowConfidence(items: Transaction[]) {
   return items.find((item) => item.classification === "baixa-confianca") ?? null;
 }
 
-// Transações (T11). Filtros, ordenação, paginação e correção de categoria são
-// estado local: nada é enviado à API nesta etapa.
+// Transações (T11). No modo "real" os lançamentos vêm da API (TransactionsLoader);
+// no "demo", dos mocks. Filtros, ordenação, paginação e a correção de categoria
+// (só no demo) são estado local: nada é enviado à API.
 export default function TransactionsView({
+  mode = "demo",
   data,
   initialState,
   initialFilters,
   fromDashboard: initialFromDashboard,
+  onRetry,
 }: {
+  mode?: "demo" | "real";
   data: TransactionsDataset;
   initialState: TransactionsState;
   initialFilters: Filters;
   // Lista aberta pelo cartão "Gastos por categoria" do Dashboard (US04.02).
   fromDashboard: boolean;
+  // Nova busca na API; sem ela, "Tentar novamente" só simula a resposta.
+  onRetry?: () => void;
 }) {
+  const real = mode === "real";
   const [status, setStatus] = useState<Status>(
     initialState === "carregando" ? "carregando" : initialState === "erro" ? "erro" : "pronto",
   );
@@ -113,7 +127,7 @@ export default function TransactionsView({
   const visible = paginate(sorted, currentPage);
   const pending = sorted.filter((item) => item.classification === "baixa-confianca");
   const filtering = hasActiveFilters(filters);
-  const isEmpty = data.transactions.length === 0;
+  const isEmpty = status === "pronto" && data.transactions.length === 0;
 
   function updateFilters(next: Filters) {
     setFilters(next);
@@ -132,6 +146,10 @@ export default function TransactionsView({
   }
 
   function retry() {
+    if (onRetry) {
+      onRetry();
+      return;
+    }
     setStatus("carregando");
     window.clearTimeout(retryTimer.current);
     retryTimer.current = window.setTimeout(() => setStatus("pronto"), RETRY_DELAY);
@@ -177,7 +195,8 @@ export default function TransactionsView({
   const header = (
     <PageHeader
       title="Transações"
-      subtitle="Todas as movimentações importadas dos seus extratos. Filtre, ordene e corrija categorias."
+      subtitle={SUBTITLE[mode]}
+      demo={!real}
       actions={
         <ButtonLink href={routes.importar} variant="primary" icon="upload">
           Importar dados
@@ -186,7 +205,7 @@ export default function TransactionsView({
     />
   );
 
-  const footer = <DisclaimerFooter>{DISCLAIMER}</DisclaimerFooter>;
+  const footer = <DisclaimerFooter>{DISCLAIMER[mode]}</DisclaimerFooter>;
 
   // Nenhum extrato importado: só o painel com o caminho para a importação.
   if (isEmpty) {
@@ -194,7 +213,7 @@ export default function TransactionsView({
       <>
         {header}
         <Card className={styles.tableCard}>
-          <CardHeader title="Lista de transações" subtitle="Nenhum extrato importado" />
+          <CardHeader title="Lista de transações" subtitle={data.importSummary} />
           <StatePanel
             icon="file-text"
             title="Nenhuma transação por aqui ainda"
@@ -204,9 +223,9 @@ export default function TransactionsView({
               </ButtonLink>
             }
           >
-            Importe um extrato em PDF digital, CSV ou OFX com movimentações de crédito, débito ou
-            PIX. As transações aparecem aqui com categorias sugeridas automaticamente, que você pode
-            corrigir.
+            {real
+              ? "Importe um extrato em PDF digital, CSV ou OFX com movimentações de crédito, débito ou PIX. Os lançamentos aparecem aqui assim que o processamento do arquivo terminar."
+              : "Importe um extrato em PDF digital, CSV ou OFX com movimentações de crédito, débito ou PIX. As transações aparecem aqui com categorias sugeridas automaticamente, que você pode corrigir."}
           </StatePanel>
         </Card>
         {footer}
@@ -223,11 +242,13 @@ export default function TransactionsView({
           ? "Nenhuma transação com os filtros atuais"
           : filtering
             ? `${filteredSubtitle(sorted.length, filters, months)} · ordenado por ${SORT_LABELS[sort.key]}`
-            : `${data.importSummary} · ${
-                pending.length === 0
-                  ? "nenhuma classificação aguardando revisão"
-                  : sortDescription(sort)
-              }`;
+            : real
+              ? `${data.importSummary} · ${sortDescription(sort)}`
+              : `${data.importSummary} · ${
+                  pending.length === 0
+                    ? "nenhuma classificação aguardando revisão"
+                    : sortDescription(sort)
+                }`;
 
   const review = lowConfidenceText(pending);
 
@@ -239,6 +260,7 @@ export default function TransactionsView({
         filters={filters}
         currentMonth={data.currentMonth}
         resetKey={resetCount}
+        categoryUnavailable={real}
         note={
           fromDashboard
             ? "aberto a partir de Dashboard › Gastos por categoria"
@@ -294,7 +316,19 @@ export default function TransactionsView({
                 </div>
               )}
 
-              {status === "pronto" && (
+              {status === "pronto" && real && (
+                <div className={styles.legend}>
+                  <span className={`t-caption ${styles.muted}`}>Origem:</span>
+                  <SourceTag source="detected" />
+                  <span className={`t-caption ${styles.muted}`}>Categoria:</span>
+                  <span className={`t-caption ${styles.legendItem}`}>
+                    <Icon name="clock" size={12} />
+                    aguardando classificação automática
+                  </span>
+                </div>
+              )}
+
+              {status === "pronto" && !real && (
                 <div className={styles.legend}>
                   <span className={`t-caption ${styles.muted}`}>Origem:</span>
                   <SourceTag source="detected" />

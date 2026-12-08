@@ -1,5 +1,5 @@
-// Ponto único de acesso às transações mockadas. Quando a API existir, basta
-// trocar a implementação de getTransactionsMock.
+// Transações mockadas do modo demonstrativo (?estado=). Os dados reais vêm de
+// lib/transactionsApi.ts.
 
 import { marinaTransactions } from "./marina";
 import type { TransactionsDataset, TransactionsState } from "./types";

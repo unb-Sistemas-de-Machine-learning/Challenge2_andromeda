@@ -13,9 +13,11 @@ import styles from "./dashboard.module.css";
 const OTHER = "Outros";
 
 // Tela de Transações (T11), já filtrada pela categoria selecionada (US04.02).
+// As categorias deste cartão são demonstrativas e os dados reais ainda não têm
+// categoria: o filtro abre Transações no modo demonstrativo (?estado=lista).
 function transactionsHref(category: string | null) {
   if (!category) return routes.transacoes;
-  const query = new URLSearchParams({ categoria: category, origem: "dashboard" });
+  const query = new URLSearchParams({ categoria: category, origem: "dashboard", estado: "lista" });
   return `${routes.transacoes}?${query}`;
 }
 
