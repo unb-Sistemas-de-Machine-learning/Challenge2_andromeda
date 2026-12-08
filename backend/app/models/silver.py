@@ -56,6 +56,14 @@ class Transaction(Base):
         Date,
         nullable=False,
     )
+    method: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+    description: Mapped[str] = mapped_column(
+        Text,
+        nullable=False,
+    )
     description_norm: Mapped[str] = mapped_column(
         Text,
         nullable=False,

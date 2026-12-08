@@ -171,3 +171,46 @@ def test_roles_cannot_cross_write_boundaries(stack):
         conn.execute(text("DELETE FROM silver.transactions"))
     with pytest.raises(SQLAlchemyError), stack["pipeline"].begin() as conn:
         conn.execute(text("UPDATE ops.imports SET user_id=user_id"))
+
+def test_method_and_description_are_persisted_in_silver(stack):
+    uid = stack["user"]()
+
+    content = (
+        "Data;Descrição;Valor\n"
+        "04/12/2026;Pagamento de boleto efetuado - VERAXS EAGLE FUNDO DE INVESTIM;-90,00\n"
+        "05/12/2026;Transferência enviada pelo Pix - JOAO PEDRO PELLEGRINI "
+        "DE ALMEIDA - •••.948.901-•• - CLOUDWALK IP LTDA;-12,00\n"
+    ).encode("utf-8")
+
+    iid, _ = receive(stack, uid, content)
+    result = process_import(stack["pipeline"], stack["storage"], iid)
+
+    assert result["status"] == "silver_ready"
+    assert result["rows_inserted"] == 2
+
+    with stack["pipeline"].connect() as conn:
+        rows = conn.execute(
+            text("""
+                SELECT method, description, description_norm
+                FROM silver.transactions
+                WHERE user_id = :uid
+            """),
+            {"uid": uid},
+        ).mappings().all()
+
+    assert len(rows) == 2
+
+    by_description = {row["description"]: row for row in rows}
+
+    boleto = by_description["VERAXS EAGLE FUNDO DE INVESTIM"]
+    assert boleto["method"] == "Pagamento de boleto efetuado"
+    assert boleto["description_norm"] == "VERAXS EAGLE FUNDO DE INVESTIM"
+
+    pix_description = (
+        "JOAO PEDRO PELLEGRINI DE ALMEIDA - •••.948.901-•• "
+        "- CLOUDWALK IP LTDA"
+    )
+    pix = by_description[pix_description]
+
+    assert pix["method"] == "Transferência enviada pelo Pix"
+    assert pix["description_norm"] == pix_description

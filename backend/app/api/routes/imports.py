@@ -46,6 +46,8 @@ class ImportTransactionOut(BaseModel):
     transaction_id: UUID
     data: date
     nome: str
+    method: str | None
+    description: str
     valor: Decimal
     categoria: str | None
 

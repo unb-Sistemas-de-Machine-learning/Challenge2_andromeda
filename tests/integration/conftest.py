@@ -52,10 +52,25 @@ def stack():
         ).read_text(encoding="utf-8")
 
         conn.exec_driver_sql(catalog)
-        profile_and_gold_keys = (
-            ROOT / "shared/finapp_common/sql/profile_and_gold_keys_v1.sql"
-        ).read_text(encoding="utf-8")
-        conn.exec_driver_sql(profile_and_gold_keys)
+        migrations = [
+            "domain_model_v2.sql",
+            "remove_movement_types_v2.sql",
+            "add_category_type.sql",
+            "simplify_transaction_counterparties.sql",
+            "add_method_description_to_silver.sql",
+            "profile_and_gold_keys_v1.sql",
+        ]
+
+        for filename in migrations:
+            migration_sql = (
+                ROOT / "shared/finapp_common/sql" / filename
+            ).read_text(encoding="utf-8")
+            conn.exec_driver_sql(migration_sql)
+
+        # A migração remove e recria esta view; restaurar as permissões.
+        conn.exec_driver_sql(
+            "GRANT SELECT ON gold.transaction_category_current TO backend_app, pipeline"
+        )
     user_ids = []
 
     def user():

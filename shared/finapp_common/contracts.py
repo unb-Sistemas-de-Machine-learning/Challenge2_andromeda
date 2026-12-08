@@ -10,8 +10,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = 1
-SILVER_DATASET_URI = "x-finapp://silver/transactions/v1"
+CONTRACT_VERSION = 2
+SILVER_DATASET_URI = "x-finapp://silver/transactions/v2"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
 
@@ -25,6 +25,8 @@ class GoldInput(BaseModel):
     data: date
     nome: str = Field(min_length=1)
     valor: Decimal = Field(max_digits=14, decimal_places=2, allow_inf_nan=False)
+    description: str = Field(min_length=1)
+    method: str | None = None
     categoria: None = None
 
 
@@ -60,6 +62,7 @@ def transaction_hash(account_key, row):
             "content",
             account_key,
             row.data.isoformat(),
+            normalized_name(getattr(row, "method", None) or "").casefold(),
             normalized_name(row.destinatario).casefold(),
             format(row.valor, ".2f"),
         ]

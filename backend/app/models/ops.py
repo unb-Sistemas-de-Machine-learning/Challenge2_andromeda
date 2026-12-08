@@ -218,58 +218,8 @@ class Category(Base):
     code: Mapped[str] = mapped_column(Text, primary_key=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    category_type: Mapped[str] = mapped_column(Text, nullable=False)
     display_order: Mapped[int] = mapped_column(Integer, nullable=False)
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("true")
-    )
-
-
-class MovementType(Base):
-    __tablename__ = "movement_types"
-    __table_args__ = (
-        CheckConstraint("display_order >= 0", name="movement_types_display_order_check"),
-        CheckConstraint(
-            "code ~ '^[A-Z][A-Z0-9_]*$'",
-            name="movement_types_code_format_check",
-        ),
-        {"schema": "ops"},
-    )
-
-    code: Mapped[str] = mapped_column(Text, primary_key=True)
-    name: Mapped[str] = mapped_column(Text, nullable=False)
-    description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    display_order: Mapped[int] = mapped_column(Integer, nullable=False)
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default=text("true")
-    )
-
-
-class CategoryMovementType(Base):
-    __tablename__ = "category_movement_types"
-    __table_args__ = (
-        Index(
-            "idx_category_movement_types_movement_type",
-            "movement_type_code",
-        ),
-        {"schema": "ops"},
-    )
-
-    category_code: Mapped[str] = mapped_column(
-        Text,
-        ForeignKey(
-            "ops.categories.code",
-            onupdate="CASCADE",
-            ondelete="RESTRICT",
-        ),
-        primary_key=True,
-    )
-
-    movement_type_code: Mapped[str] = mapped_column(
-        Text,
-        ForeignKey(
-            "ops.movement_types.code",
-            onupdate="CASCADE",
-            ondelete="RESTRICT",
-        ),
-        primary_key=True,
     )

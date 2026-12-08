@@ -22,6 +22,27 @@ from .parsers.structured import extract_file
 READY = {"silver_ready", "classified", "done"}
 
 
+def split_method_description(row):
+    """Separate operation method from the remaining description.
+
+    Parsers with an explicit method take precedence. Generic parsers
+    split the original description at the first ' - ' delimiter.
+    """
+    description = " ".join(row.destinatario.split()).strip()
+    method = " ".join((row.method or "").split()).strip() or None
+
+    if method is None:
+        candidate_method, separator, remainder = description.partition(" - ")
+        if separator and candidate_method.strip() and remainder.strip():
+            method = candidate_method.strip()
+            description = remainder.strip()
+
+    if not description:
+        raise ValueError("Descrição vazia.")
+
+    return method, description, normalized_name(description)
+
+
 class RejectedFile(Exception):
     def __init__(self, code):
         self.code = code
@@ -140,25 +161,40 @@ def process_import(engine, storage, import_id):
                     raise RejectedFile("PDF_REQUIRES_REVIEW")
                 if not 1 <= len(extracted.transacoes) <= MAX_ROWS:
                     raise RejectedFile("INVALID_SILVER_FIELDS")
-                # Validate every row against PostgreSQL NUMERIC(14,2) before inserting any.
+                # Separate method and description, and validate every row
+                # before inserting any transaction.
+                prepared_rows = []
+
                 for row in extracted.transacoes:
                     try:
+                        method, description, description_norm = (
+                            split_method_description(row)
+                        )
+
                         GoldInput(
                             transaction_id=UUID(int=0),
                             user_id=record["user_id"],
                             account_key=record["account_key"],
                             data=row.data,
-                            nome=normalized_name(row.destinatario),
+                            nome=description_norm,
                             valor=row.valor,
+                            method=method,
+                            description=description,
                         )
                     except ValueError:
                         raise RejectedFile("INVALID_SILVER_FIELDS") from None
+
+                    prepared_rows.append(
+                        (row, method, description, description_norm)
+                    )
 
                 inserted = 0
                 occurrences = Counter()
                 # A savepoint lets rejection discard ALL rows but keep the diagnostic status.
                 with conn.begin_nested():
-                    for number, row in enumerate(extracted.transacoes, 1):
+                    for number, (row, method, description, description_norm) in enumerate(
+                        prepared_rows, 1
+                    ):
                         fingerprint = transaction_hash(record["account_key"], row)
                         occurrences[fingerprint] += 1
                         occurrence = 1 if row.source_id else occurrences[fingerprint]
@@ -167,7 +203,9 @@ def process_import(engine, storage, import_id):
                             "iid": import_id,
                             "account": record["account_key"],
                             "date": row.data,
-                            "description": normalized_name(row.destinatario),
+                            "method": method,
+                            "description": description,
+                            "description_norm": description_norm,
                             "amount": row.valor,
                             "hash": fingerprint,
                             "occurrence": occurrence,
@@ -175,10 +213,12 @@ def process_import(engine, storage, import_id):
                         }
                         tid = conn.execute(
                             text("""INSERT INTO silver.transactions
-                            (user_id, import_id, account_key, tx_date, description_norm, amount,
-                             tx_hash, occurrence, source_transaction_id)
-                            VALUES (:uid,:iid,:account,:date,:description,:amount,:hash,:occurrence,:source_id)
-                            ON CONFLICT (user_id,tx_hash,occurrence) DO NOTHING RETURNING transaction_id"""),
+                            (user_id, import_id, account_key, tx_date, method, description,
+                             description_norm, amount, tx_hash, occurrence, source_transaction_id)
+                            VALUES (:uid,:iid,:account,:date,:method,:description,
+                                    :description_norm,:amount,:hash,:occurrence,:source_id)
+                            ON CONFLICT (user_id,tx_hash,occurrence)
+                            DO NOTHING RETURNING transaction_id"""),
                             params,
                         ).scalar()
                         if tid is not None:
@@ -186,8 +226,11 @@ def process_import(engine, storage, import_id):
                         else:
                             old = (
                                 conn.execute(
-                                    text("""SELECT transaction_id,tx_date,description_norm,amount
-                                FROM silver.transactions WHERE user_id=:uid AND tx_hash=:hash AND occurrence=:occurrence"""),
+                                    text("""SELECT transaction_id,tx_date,method,
+                                    description_norm,amount
+                                FROM silver.transactions
+                                WHERE user_id=:uid AND tx_hash=:hash
+                                  AND occurrence=:occurrence"""),
                                     params,
                                 )
                                 .mappings()
@@ -196,8 +239,10 @@ def process_import(engine, storage, import_id):
                             if (
                                 old["tx_date"] != row.data
                                 or old["amount"] != row.valor
+                                or (old["method"] or "").casefold()
+                                != (params["method"] or "").casefold()
                                 or old["description_norm"].casefold()
-                                != params["description"].casefold()
+                                != params["description_norm"].casefold()
                             ):
                                 raise RejectedFile("SOURCE_ID_CONFLICT")
                             tid = old["transaction_id"]
@@ -250,8 +295,11 @@ def process_import(engine, storage, import_id):
 def gold_input_for_import(conn, import_id):
     """Return DISTINCT canonical IDs, including rows deduplicated against earlier imports."""
     rows = conn.execute(
-        text("""SELECT DISTINCT v.transaction_id,v.user_id,v.account_key,v.data,v.nome,v.valor,v.categoria
-        FROM silver.import_transactions m JOIN silver.transactions_for_gold v USING(transaction_id)
+        text("""SELECT DISTINCT
+            v.transaction_id, v.user_id, v.account_key, v.data,
+            v.nome, v.valor, v.categoria, v.method, v.description
+        FROM silver.import_transactions m
+        JOIN silver.transactions_for_gold v USING(transaction_id)
         JOIN ops.imports i ON i.import_id=m.import_id
         WHERE m.import_id=:id AND i.silver_completed_at IS NOT NULL ORDER BY v.data,v.transaction_id"""),
         {"id": UUID(str(import_id))},
@@ -265,17 +313,20 @@ def classified_transactions_for_import(conn, import_id):
         text(
             """
             SELECT DISTINCT
-                v.transaction_id,
-                v.tx_date AS data,
-                v.description_norm AS nome,
-                v.amount AS valor,
+                s.transaction_id,
+                s.tx_date AS data,
+                s.description_norm AS nome,
+                s.method,
+                s.description,
+                s.amount AS valor,
                 v.category AS categoria
             FROM silver.import_transactions AS m
+            JOIN silver.transactions AS s USING (transaction_id)
             JOIN gold.transaction_category_current AS v USING (transaction_id)
             JOIN ops.imports AS i ON i.import_id = m.import_id
             WHERE m.import_id = :id
               AND i.silver_completed_at IS NOT NULL
-            ORDER BY v.tx_date, v.transaction_id
+            ORDER BY s.tx_date, s.transaction_id
             """
         ),
         {"id": UUID(str(import_id))},

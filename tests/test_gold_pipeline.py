@@ -16,6 +16,7 @@ def test_build_predictions_maps_model_labels_to_transactions():
         data=date(2026, 12, 1),
         nome="Mercado",
         valor=Decimal("-12.50"),
+        description="Mercado",
     )
 
     result = build_gold_predictions(
@@ -41,6 +42,7 @@ def test_build_predictions_rejects_wrong_count_and_unknown_categories():
         data=date(2026, 12, 1),
         nome="Mercado",
         valor=Decimal("-12.50"),
+        description="Mercado",
     )
     args = {
         "transactions": [transaction],
@@ -65,6 +67,7 @@ def test_build_predictions_rejects_invalid_confidence():
         data=date(2026, 12, 1),
         nome="Mercado",
         valor=Decimal("-12.50"),
+        description="Mercado",
     )
 
     with pytest.raises(ValueError):
