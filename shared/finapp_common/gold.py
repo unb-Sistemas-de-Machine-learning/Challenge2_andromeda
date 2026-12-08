@@ -4,6 +4,21 @@ from typing import Any
 
 from .contracts import GoldInput, GoldPrediction
 
+EXPENSE_CATEGORIES = frozenset({
+    "ALIMENTACAO", "TRANSPORTE", "CASA_SERVICOS", "LAZER",
+    "EDUCACAO", "SAUDE", "OUTRAS_DESPESAS",
+})
+MODEL_LABELS = {"CASA_SERVIÇOS": "CASA_SERVICOS"}
+
+
+def expense_category(label: str, active_categories: set[str]) -> str:
+    if not isinstance(label, str):
+        raise ValueError("Classifier returned a non-text category.")
+    category = MODEL_LABELS.get(label, label)
+    if category not in EXPENSE_CATEGORIES or category not in active_categories:
+        raise ValueError("Classifier returned a category outside the active catalog.")
+    return category
+
 
 def build_gold_predictions(
     transactions: list[GoldInput],
@@ -37,8 +52,7 @@ def build_gold_predictions(
             category = row
             confidence = None
 
-        if not isinstance(category, str) or category not in active_categories:
-            raise ValueError("Classifier returned a category outside the active catalog.")
+        category = expense_category(category, active_categories)
 
         predictions.append(
             GoldPrediction(

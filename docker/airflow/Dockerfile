@@ -11,4 +11,6 @@ RUN pip install --no-cache-dir \
     "apache-airflow==${AIRFLOW_VERSION}" \
     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt" \
     -r /requirements.txt /opt/airflow/shared \
+    && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
+    "torch==2.5.1+cpu" \
     && pip check

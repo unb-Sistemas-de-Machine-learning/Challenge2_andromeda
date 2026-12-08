@@ -8,7 +8,7 @@ from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 CONTRACT_VERSION = 2
 SILVER_DATASET_URI = "x-finapp://silver/transactions/v2"
@@ -29,12 +29,19 @@ class GoldInput(BaseModel):
     method: str | None = None
     categoria: None = None
 
+    @field_validator("valor")
+    @classmethod
+    def nonzero_amount(cls, value):
+        if value == 0:
+            raise ValueError("Transações sem valor não são ganho nem despesa.")
+        return value
+
 
 class GoldPrediction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     transaction_id: UUID
-    category: str = Field(pattern=r"^[A-Z][A-Z0-9_]*$")
+    category: str | None = Field(default=None, pattern=r"^[A-Z][A-Z0-9_]*$")
     confidence: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False)
     model_name: str = Field(min_length=1, max_length=255)
     model_version: str = Field(min_length=1, max_length=255)

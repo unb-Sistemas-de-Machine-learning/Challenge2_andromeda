@@ -319,10 +319,23 @@ def classified_transactions_for_import(conn, import_id):
                 s.method,
                 s.description,
                 s.amount AS valor,
-                v.category AS categoria
+                v.category AS categoria,
+                CASE WHEN s.amount > 0 THEN 'INCOME' ELSE 'EXPENSE' END AS category_type,
+                pc.person_counterparty_id,
+                pc.display_name AS person_name,
+                (g.prediction_id IS NOT NULL) AS classified
             FROM silver.import_transactions AS m
             JOIN silver.transactions AS s USING (transaction_id)
             JOIN gold.transaction_category_current AS v USING (transaction_id)
+            LEFT JOIN LATERAL (
+                SELECT prediction_id FROM gold.transaction_category g
+                WHERE g.transaction_id = s.transaction_id
+                ORDER BY predicted_at DESC, prediction_id DESC LIMIT 1
+            ) AS g ON TRUE
+            LEFT JOIN ops.transaction_counterparties AS tc
+              ON tc.transaction_id = s.transaction_id AND tc.user_id = s.user_id
+            LEFT JOIN ops.person_counterparties AS pc
+              ON pc.person_counterparty_id = tc.person_counterparty_id
             JOIN ops.imports AS i ON i.import_id = m.import_id
             WHERE m.import_id = :id
               AND i.silver_completed_at IS NOT NULL
