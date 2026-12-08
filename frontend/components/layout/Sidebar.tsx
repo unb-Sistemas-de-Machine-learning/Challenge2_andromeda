@@ -90,10 +90,19 @@ export default function Sidebar() {
 
   const account: NavItem[] = [
     { label: "Perfil financeiro", icon: "user", href: routes.perfil },
+    { label: "Questionário de perfil", icon: "file-text", href: routes.questionario },
+    { label: "Importações", icon: "upload", href: routes.importar },
   ];
 
-  const isActive = (href: string | null) =>
+  // Ativo é o item de rota mais específica: /perfil/questionario não marca
+  // também "Perfil financeiro".
+  const matches = (href: string | null): href is string =>
     href !== null && (pathname === href || pathname.startsWith(`${href}/`));
+  const activeHref = [...menu, ...account]
+    .map((item) => item.href)
+    .filter(matches)
+    .sort((a, b) => b.length - a.length)[0];
+  const isActive = (href: string | null) => href !== null && href === activeHref;
 
   return (
     <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}>

@@ -9,9 +9,11 @@ interface PageHeaderProps {
   subtitle: string;
   // Botões à direita do selo "Dados demonstrativos".
   actions?: ReactNode;
+  // Telas com dados reais da API não mostram o selo.
+  demo?: boolean;
 }
 
-export default function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
+export default function PageHeader({ title, subtitle, actions, demo = true }: PageHeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.title}>
@@ -19,7 +21,7 @@ export default function PageHeader({ title, subtitle, actions }: PageHeaderProps
         <p className={`t-body ${styles.subtitle}`}>{subtitle}</p>
       </div>
       <div className={styles.aside}>
-        <DemoPill />
+        {demo && <DemoPill />}
         {actions}
       </div>
     </header>

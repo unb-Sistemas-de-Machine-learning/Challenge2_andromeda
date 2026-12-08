@@ -27,5 +27,6 @@ export const config = {
     "/alertas/:path*",
     "/economia/:path*",
     "/objetivos/:path*",
+    "/importar/:path*",
   ],
 };
