@@ -18,6 +18,17 @@ OUTPUT_FIELDS = [
     "category",
 ]
 
+SOURCE_FIELDS = {"destinatario", "valor_brl", "data_hora", "categoria"}
+CATEGORY_MAP = {
+    "ALIMENTACAO": "ALIMENTACAO",
+    "TRANSPORTE": "TRANSPORTE",
+    "CASA_SERVIÇOS": "CASA_SERVIÇOS",
+    "LAZER": "LAZER",
+    "EDUCACAO": "EDUCACAO",
+    "SAUDE": "SAUDE",
+    "OUTRAS_DESPESAS": "OUTRAS_DESPESAS",
+}
+
 
 def normalize_description(value):
     return " ".join(
@@ -50,7 +61,6 @@ def build_training_artifacts(
         raise ValueError("O catálogo de categorias está vazio.")
 
     source_sha = hashlib.sha256(content).hexdigest()
-    status_counts = Counter()
     original_categories = Counter()
     records = []
 
@@ -61,57 +71,38 @@ def build_training_artifacts(
     ) as stream:
         reader = csv.DictReader(stream)
 
-        required = {
-            "destinatario",
-            "valor_brl",
-            "data_hora",
-            "categoria",
-            "categoria_finapp",
-            "status_mapeamento",
-        }
-
-        missing = required - set(reader.fieldnames or [])
-        if missing:
+        fields = reader.fieldnames or []
+        if len(fields) != len(SOURCE_FIELDS) or set(fields) != SOURCE_FIELDS:
             raise ValueError(
-                f"Colunas ausentes no CSV: {sorted(missing)}"
+                f"O CSV deve conter exatamente as colunas: {sorted(SOURCE_FIELDS)}"
             )
 
         total_rows = 0
 
         for line_number, row in enumerate(reader, start=2):
             total_rows += 1
-
-            status = (
-                row.get("status_mapeamento") or ""
-            ).strip().upper()
-
-            status_counts[status] += 1
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"Quantidade de colunas inválida na linha {line_number}.")
 
             original_category = (
                 row.get("categoria") or ""
-            ).strip()
+            ).strip().upper()
             original_categories[original_category] += 1
-
-            # Ambíguas e sem evidência não entram no treinamento.
-            if status != "MAPEADA":
-                continue
 
             description = normalize_description(
                 row.get("destinatario") or ""
             )
-            category = (
-                row.get("categoria_finapp") or ""
-            ).strip().upper()
+            category = CATEGORY_MAP.get(original_category)
 
             if not description:
                 raise ValueError(
                     f"Destinatário vazio na linha {line_number}."
                 )
 
-            if category not in allowed_categories:
+            if category is None or category not in allowed_categories:
                 raise ValueError(
-                    f"Categoria inválida na linha {line_number}: "
-                    f"{category}"
+                    f"Categoria sem mapeamento ativo na linha {line_number}: "
+                    f"{original_category}"
                 )
 
             try:
@@ -255,6 +246,7 @@ def build_training_artifacts(
 
     version_input = json.dumps({
         "source_sha256": source_sha,
+        "category_mapping": CATEGORY_MAP,
         "categories": sorted(allowed_categories),
         "seed": seed,
         "split": [0.70, 0.15, 0.15],
@@ -264,7 +256,7 @@ def build_training_artifacts(
         version_input
     ).hexdigest()[:12]
 
-    dataset_version = f"v1-{version_hash}"
+    dataset_version = f"v3-{version_hash}"
 
     artifacts = {
         f"{split}.csv": encode_csv(rows)
@@ -272,7 +264,7 @@ def build_training_artifacts(
     }
 
     manifest = {
-        "dataset_name": "tx_synth_v1",
+        "dataset_name": "tx_synth_v3",
         "dataset_version": dataset_version,
         "source_type": "synthetic",
         "source_key": source_key,
@@ -280,7 +272,7 @@ def build_training_artifacts(
         "total_source_rows": total_rows,
         "labeled_rows": len(records),
         "excluded_rows": total_rows - len(records),
-        "status_counts": dict(sorted(status_counts.items())),
+        "category_mapping": CATEGORY_MAP,
         "original_category_counts": dict(
             sorted(original_categories.items())
         ),

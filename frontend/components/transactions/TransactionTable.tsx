@@ -245,6 +245,11 @@ export default function TransactionTable({
                   {item.source && (
                     <span className={`t-caption ${styles.source}`}>{item.source}</span>
                   )}
+                  {item.personName && (
+                    <span className={`t-caption ${styles.source}`}>
+                      Pessoa física: {item.personName}
+                    </span>
+                  )}
                 </span>
               </td>
               <td className={styles.colCategory}>

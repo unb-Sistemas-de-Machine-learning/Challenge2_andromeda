@@ -57,8 +57,10 @@ export async function fetchImportedTransactions(): Promise<ImportedTransactions>
         source: `Conta ${item.account_key}`,
         // Sem predição na Gold a categoria vem nula: nada é inventado.
         category: row.categoria ?? UNCATEGORIZED,
-        classification: row.categoria ? "da-api" : "sem-categoria",
+        classification: row.classified ? "da-api" : "sem-categoria",
         amount: Number(row.valor),
+        personCounterpartyId: row.person_counterparty_id ?? undefined,
+        personName: row.person_name ?? undefined,
       });
     }
   }

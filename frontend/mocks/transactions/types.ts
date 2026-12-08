@@ -26,6 +26,8 @@ export interface Transaction {
   aiCategory?: string;
   classification: Classification;
   amount: number; // negativo = despesa
+  personCounterpartyId?: string;
+  personName?: string;
   // Selo "Possível duplicada", ligado à central de alertas.
   possibleDuplicate?: boolean;
 }

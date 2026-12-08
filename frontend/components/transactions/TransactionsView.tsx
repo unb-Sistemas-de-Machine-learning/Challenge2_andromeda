@@ -101,6 +101,7 @@ export default function TransactionsView({
     initialState === "carregando" ? "carregando" : initialState === "erro" ? "erro" : "pronto",
   );
   const [transactions, setTransactions] = useState(data.transactions);
+  const [personFilter, setPersonFilter] = useState("");
   const [filters, setFilters] = useState(initialFilters);
   const [fromDashboard, setFromDashboard] = useState(initialFromDashboard);
   const [resetCount, setResetCount] = useState(0);
@@ -119,14 +120,22 @@ export default function TransactionsView({
   const closeMenu = useCallback(() => setMenuFor(null), []);
 
   const months = periodMonths(filters.period, data.currentMonth);
-  const inSelectedPeriod = transactions.filter((item) => inPeriod(item, months));
-  const filtered = applyFilters(transactions, filters, data.currentMonth);
+  const people = [...new Map(
+    transactions.filter((item) => item.personCounterpartyId).map((item) => [
+      item.personCounterpartyId!, item.personName ?? item.description,
+    ]),
+  ).entries()].sort((left, right) => left[1].localeCompare(right[1], "pt-BR"));
+  const personTransactions = personFilter
+    ? transactions.filter((item) => item.personCounterpartyId === personFilter)
+    : transactions;
+  const inSelectedPeriod = personTransactions.filter((item) => inPeriod(item, months));
+  const filtered = applyFilters(personTransactions, filters, data.currentMonth);
   const sorted = sortTransactions(filtered, sort);
   const pages = pageCount(sorted.length);
   const currentPage = Math.min(page, pages);
   const visible = paginate(sorted, currentPage);
   const pending = sorted.filter((item) => item.classification === "baixa-confianca");
-  const filtering = hasActiveFilters(filters);
+  const filtering = hasActiveFilters(filters) || Boolean(personFilter);
   const isEmpty = status === "pronto" && data.transactions.length === 0;
 
   function updateFilters(next: Filters) {
@@ -141,6 +150,7 @@ export default function TransactionsView({
 
   function clearFilters() {
     updateFilters(DEFAULT_FILTERS);
+    setPersonFilter("");
     setFromDashboard(false);
     setResetCount((count) => count + 1);
   }
@@ -271,6 +281,22 @@ export default function TransactionsView({
         onClear={clearFilters}
       />
 
+      {real && people.length > 0 && (
+        <SelectField
+          id="filtrar-pessoa"
+          label="Agrupar por pessoa física"
+          options={[
+            { value: "", label: "Todas as transações" },
+            ...people.map(([value, label]) => ({ value, label })),
+          ]}
+          value={personFilter}
+          onChange={(event) => {
+            setPersonFilter(event.target.value);
+            setPage(1);
+          }}
+        />
+      )}
+
       {status !== "erro" && (
         <TransactionTotals
           stats={status === "carregando" ? null : totalsStats(sorted, inSelectedPeriod, filters)}
@@ -320,11 +346,15 @@ export default function TransactionsView({
                 <div className={styles.legend}>
                   <span className={`t-caption ${styles.muted}`}>Origem:</span>
                   <SourceTag source="detected" />
-                  <span className={`t-caption ${styles.muted}`}>Categoria:</span>
-                  <span className={`t-caption ${styles.legendItem}`}>
-                    <Icon name="clock" size={12} />
-                    aguardando classificação automática
-                  </span>
+                  {transactions.some((item) => item.classification === "sem-categoria") && (
+                    <>
+                      <span className={`t-caption ${styles.muted}`}>Categoria:</span>
+                      <span className={`t-caption ${styles.legendItem}`}>
+                        <Icon name="clock" size={12} />
+                        aguardando classificação automática
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
 

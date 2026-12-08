@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --frozen --group dev
+      - run: uv sync --frozen --group dev --group cnpj
       - run: uv run --frozen pytest -q tests --ignore=tests/integration
 
   frontend:

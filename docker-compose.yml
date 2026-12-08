@@ -34,9 +34,8 @@ x-airflow-common: &airflow-common
     PIPELINE_DB_URL: postgresql+psycopg2://pipeline:${PIPELINE_DB_PASSWORD}@db:5432/${POSTGRES_DB}
 
     MLFLOW_TRACKING_URI: http://mlflow:5000
-    FINAPP_CLASSIFIER_MODEL_URI: ${FINAPP_CLASSIFIER_MODEL_URI:-}
-    FINAPP_CLASSIFIER_MODEL_NAME: ${FINAPP_CLASSIFIER_MODEL_NAME:-}
-    FINAPP_CLASSIFIER_MODEL_VERSION: ${FINAPP_CLASSIFIER_MODEL_VERSION:-}
+    FINAPP_CLASSIFIER_MODEL_URI: ${FINAPP_CLASSIFIER_MODEL_URI:-models:/finapp-recipient-primary@champion}
+    FINAPP_PII_MODEL_DIR: /opt/airflow/candidate-models/pii_br
 
     S3_ENDPOINT_URL: http://minio:9000
     S3_ACCESS_KEY: ${S3_ACCESS_KEY}
@@ -58,6 +57,8 @@ x-airflow-common: &airflow-common
     - ./airflow/plugins:/opt/airflow/plugins
     - ./airflow/config:/opt/airflow/config
     - ./shared:/opt/airflow/shared:ro
+    - ./data/synthetic:/opt/airflow/training-source:ro
+    - ./models:/opt/airflow/candidate-models:ro
 
 
 services:
@@ -288,6 +289,8 @@ services:
         condition: service_completed_successfully
       silo-init:
         condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
 
 
 # ==========================================

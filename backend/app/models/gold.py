@@ -2,22 +2,21 @@
 from datetime import datetime
 from uuid import UUID
 
+from app.database import Base
 from sqlalchemy import (
+    REAL,
     BigInteger,
     Boolean,
     CheckConstraint,
     DateTime,
     Index,
     Integer,
-    REAL,
     Text,
     UniqueConstraint,
     text,
 )
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
-
-from app.database import Base
 
 
 class TransactionCategory(Base):
@@ -50,9 +49,9 @@ class TransactionCategory(Base):
         PG_UUID(as_uuid=True),
         nullable=False,
     )
-    category: Mapped[str] = mapped_column(
+    category: Mapped[str | None] = mapped_column(
         Text,
-        nullable=False,
+        nullable=True,
     )
     confidence: Mapped[float | None] = mapped_column(
         REAL,

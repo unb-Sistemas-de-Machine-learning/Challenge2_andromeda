@@ -1,0 +1,1044 @@
+{
+  "source": "emec_design",
+  "source_audit": {
+    "fonte": "https://www.edu.designbrasil.org/dados/emec/cursos.csv",
+    "escopo": "Recorte de cursos de design; derivado secundário do e-MEC",
+    "obtidos": 2080,
+    "inativos_ou_sem_id": 1010,
+    "sem_evidencia_ou_ambiguos": 10,
+    "duplicados": 658,
+    "mantidos": 402,
+    "por_categoria": {
+      "EDUCACAO": 402
+    },
+    "bytes_transferidos": 635847
+  },
+  "source_version": "v3-7e3c17df7421",
+  "added_names": 100,
+  "test_synthetic_prior": {
+    "rows": 105,
+    "accuracy": 0.5619047619047619,
+    "macro_f1_present": 0.5574742620587211,
+    "macro_f1_seven": 0.5574742620587211,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5517241379310345,
+        "support": 15.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5517241379310345,
+        "support": 15.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.6875,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7096774193548387,
+        "support": 15.0
+      },
+      "LAZER": {
+        "precision": 0.5333333333333333,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5333333333333333,
+        "support": 15.0
+      },
+      "EDUCACAO": {
+        "precision": 0.5,
+        "recall": 0.8,
+        "f1-score": 0.6153846153846154,
+        "support": 15.0
+      },
+      "SAUDE": {
+        "precision": 0.7777777777777778,
+        "recall": 0.4666666666666667,
+        "f1-score": 0.5833333333333334,
+        "support": 15.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.38461538461538464,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.35714285714285715,
+        "support": 15.0
+      },
+      "accuracy": 0.5619047619047619,
+      "macro avg": {
+        "precision": 0.5751548055119483,
+        "recall": 0.5619047619047619,
+        "f1-score": 0.5574742620587211,
+        "support": 105.0
+      },
+      "weighted avg": {
+        "precision": 0.5751548055119483,
+        "recall": 0.5619047619047619,
+        "f1-score": 0.5574742620587211,
+        "support": 105.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        8,
+        2,
+        0,
+        0,
+        1,
+        1,
+        3
+      ],
+      [
+        0,
+        8,
+        0,
+        1,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        11,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        8,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3,
+        3,
+        7,
+        0
+      ],
+      [
+        3,
+        0,
+        3,
+        2,
+        2,
+        0,
+        5
+      ]
+    ]
+  },
+  "test_synthetic_candidate": {
+    "rows": 105,
+    "accuracy": 0.5523809523809524,
+    "macro_f1_present": 0.551172882946282,
+    "macro_f1_seven": 0.551172882946282,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.5384615384615384,
+        "recall": 0.4666666666666667,
+        "f1-score": 0.5,
+        "support": 15.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.6153846153846154,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5714285714285714,
+        "support": 15.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.7857142857142857,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7586206896551724,
+        "support": 15.0
+      },
+      "LAZER": {
+        "precision": 0.47058823529411764,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5,
+        "support": 15.0
+      },
+      "EDUCACAO": {
+        "precision": 0.48,
+        "recall": 0.8,
+        "f1-score": 0.6,
+        "support": 15.0
+      },
+      "SAUDE": {
+        "precision": 0.7777777777777778,
+        "recall": 0.4666666666666667,
+        "f1-score": 0.5833333333333334,
+        "support": 15.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.35714285714285715,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.3448275862068966,
+        "support": 15.0
+      },
+      "accuracy": 0.5523809523809524,
+      "macro avg": {
+        "precision": 0.5750099013964559,
+        "recall": 0.5523809523809524,
+        "f1-score": 0.551172882946282,
+        "support": 105.0
+      },
+      "weighted avg": {
+        "precision": 0.5750099013964559,
+        "recall": 0.5523809523809524,
+        "f1-score": 0.551172882946282,
+        "support": 105.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        2,
+        0,
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        8,
+        0,
+        1,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        11,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        8,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        12,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        5,
+        2,
+        7,
+        0
+      ],
+      [
+        3,
+        0,
+        2,
+        2,
+        3,
+        0,
+        5
+      ]
+    ]
+  },
+  "test_synthetic_unseen_prior": {
+    "rows": 92,
+    "accuracy": 0.5,
+    "macro_f1_present": 0.48406943974170863,
+    "macro_f1_seven": 0.48406943974170863,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.5384615384615384,
+        "recall": 0.5,
+        "f1-score": 0.5185185185185185,
+        "support": 14.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.5384615384615384,
+        "recall": 0.5,
+        "f1-score": 0.5185185185185185,
+        "support": 14.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.4444444444444444,
+        "recall": 0.5,
+        "f1-score": 0.47058823529411764,
+        "support": 8.0
+      },
+      "LAZER": {
+        "precision": 0.5333333333333333,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5333333333333333,
+        "support": 15.0
+      },
+      "EDUCACAO": {
+        "precision": 0.5,
+        "recall": 0.8,
+        "f1-score": 0.6153846153846154,
+        "support": 15.0
+      },
+      "SAUDE": {
+        "precision": 0.6,
+        "recall": 0.2727272727272727,
+        "f1-score": 0.375,
+        "support": 11.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.38461538461538464,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.35714285714285715,
+        "support": 15.0
+      },
+      "accuracy": 0.5,
+      "macro avg": {
+        "precision": 0.5056166056166056,
+        "recall": 0.4913419913419913,
+        "f1-score": 0.48406943974170863,
+        "support": 92.0
+      },
+      "weighted avg": {
+        "precision": 0.5054533630620587,
+        "recall": 0.5,
+        "f1-score": 0.48908844009547336,
+        "support": 92.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        2,
+        0,
+        0,
+        1,
+        1,
+        3
+      ],
+      [
+        0,
+        7,
+        0,
+        1,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        4,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        8,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3,
+        3,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        3,
+        2,
+        2,
+        0,
+        5
+      ]
+    ]
+  },
+  "test_synthetic_unseen_candidate": {
+    "rows": 92,
+    "accuracy": 0.4891304347826087,
+    "macro_f1_present": 0.4790229885057471,
+    "macro_f1_seven": 0.4790229885057471,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.5,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.46153846153846156,
+        "support": 14.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.5833333333333334,
+        "recall": 0.5,
+        "f1-score": 0.5384615384615384,
+        "support": 14.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.5714285714285714,
+        "recall": 0.5,
+        "f1-score": 0.5333333333333333,
+        "support": 8.0
+      },
+      "LAZER": {
+        "precision": 0.47058823529411764,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5,
+        "support": 15.0
+      },
+      "EDUCACAO": {
+        "precision": 0.48,
+        "recall": 0.8,
+        "f1-score": 0.6,
+        "support": 15.0
+      },
+      "SAUDE": {
+        "precision": 0.6,
+        "recall": 0.2727272727272727,
+        "f1-score": 0.375,
+        "support": 11.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.35714285714285715,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.3448275862068966,
+        "support": 15.0
+      },
+      "accuracy": 0.4891304347826087,
+      "macro avg": {
+        "precision": 0.5089275710284114,
+        "recall": 0.4811379097093383,
+        "f1-score": 0.4790229885057471,
+        "support": 92.0
+      },
+      "weighted avg": {
+        "precision": 0.4995006698331507,
+        "recall": 0.4891304347826087,
+        "f1-score": 0.478957396301849,
+        "support": 92.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        2,
+        0,
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        7,
+        0,
+        1,
+        2,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        4,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        8,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        12,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        5,
+        2,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        2,
+        2,
+        3,
+        0,
+        5
+      ]
+    ]
+  },
+  "real_prior_aggregate": {
+    "rows": 232,
+    "accuracy": 0.44396551724137934,
+    "macro_f1_present": 0.3427173290022683,
+    "macro_f1_seven": 0.29375771057337285,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.28,
+        "recall": 0.4375,
+        "f1-score": 0.34146341463414637,
+        "support": 16.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.6198347107438017,
+        "recall": 0.6756756756756757,
+        "f1-score": 0.646551724137931,
+        "support": 111.0
+      },
+      "LAZER": {
+        "precision": 0.5,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.6086956521739131,
+        "support": 9.0
+      },
+      "EDUCACAO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "SAUDE": {
+        "precision": 0.13333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.23529411764705882,
+        "support": 2.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.6,
+        "recall": 0.13793103448275862,
+        "f1-score": 0.22429906542056074,
+        "support": 87.0
+      },
+      "accuracy": 0.44396551724137934,
+      "macro avg": {
+        "precision": 0.3047382920110193,
+        "recall": 0.43269778399088743,
+        "f1-score": 0.29375771057337285,
+        "support": 232.0
+      },
+      "weighted avg": {
+        "precision": 0.5614151705139167,
+        "recall": 0.44396551724137934,
+        "f1-score": 0.4426444991806242,
+        "support": 232.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        14,
+        2,
+        75,
+        6,
+        1,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        1,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        45,
+        1,
+        25,
+        0,
+        12
+      ]
+    ]
+  },
+  "real_candidate_aggregate": {
+    "rows": 232,
+    "accuracy": 0.44396551724137934,
+    "macro_f1_present": 0.38680284681323424,
+    "macro_f1_seven": 0.33154529726848647,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.28,
+        "recall": 0.4375,
+        "f1-score": 0.34146341463414637,
+        "support": 16.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.9259259259259259,
+        "recall": 0.6756756756756757,
+        "f1-score": 0.78125,
+        "support": 111.0
+      },
+      "LAZER": {
+        "precision": 0.6363636363636364,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7,
+        "support": 9.0
+      },
+      "EDUCACAO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "SAUDE": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.2857142857142857,
+        "support": 2.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.46153846153846156,
+        "recall": 0.13793103448275862,
+        "f1-score": 0.21238938053097345,
+        "support": 87.0
+      },
+      "accuracy": 0.44396551724137934,
+      "macro avg": {
+        "precision": 0.3529278129278129,
+        "recall": 0.43269778399088743,
+        "f1-score": 0.33154529726848647,
+        "support": 232.0
+      },
+      "weighted avg": {
+        "precision": 0.6615182327251292,
+        "recall": 0.44396551724137934,
+        "f1-score": 0.5066011608265931,
+        "support": 232.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        14,
+        2,
+        75,
+        3,
+        1,
+        3,
+        13
+      ],
+      [
+        0,
+        1,
+        1,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        5,
+        1,
+        65,
+        0,
+        12
+      ]
+    ]
+  },
+  "real_unseen_prior_aggregate": {
+    "rows": 190,
+    "accuracy": 0.3263157894736842,
+    "macro_f1_present": 0.296255266829967,
+    "macro_f1_seven": 0.25393308585425745,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.28,
+        "recall": 0.4375,
+        "f1-score": 0.34146341463414637,
+        "support": 16.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.4457831325301205,
+        "recall": 0.5068493150684932,
+        "f1-score": 0.47435897435897434,
+        "support": 73.0
+      },
+      "LAZER": {
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5,
+        "support": 6.0
+      },
+      "EDUCACAO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "SAUDE": {
+        "precision": 0.13333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.23529411764705882,
+        "support": 2.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.6,
+        "recall": 0.13953488372093023,
+        "f1-score": 0.22641509433962265,
+        "support": 86.0
+      },
+      "accuracy": 0.3263157894736842,
+      "macro avg": {
+        "precision": 0.26558806655192196,
+        "recall": 0.3929358379222986,
+        "f1-score": 0.25393308585425745,
+        "support": 190.0
+      },
+      "weighted avg": {
+        "precision": 0.48046755442823924,
+        "recall": 0.3263157894736842,
+        "f1-score": 0.3317574005834375,
+        "support": 190.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        14,
+        2,
+        37,
+        6,
+        1,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        45,
+        0,
+        25,
+        0,
+        12
+      ]
+    ]
+  },
+  "real_unseen_candidate_aggregate": {
+    "rows": 190,
+    "accuracy": 0.3263157894736842,
+    "macro_f1_present": 0.34912984408358677,
+    "macro_f1_seven": 0.2992541520716458,
+    "per_category": {
+      "ALIMENTACAO": {
+        "precision": 0.28,
+        "recall": 0.4375,
+        "f1-score": 0.34146341463414637,
+        "support": 16.0
+      },
+      "TRANSPORTE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "CASA_SERVIÇOS": {
+        "precision": 0.8604651162790697,
+        "recall": 0.5068493150684932,
+        "f1-score": 0.6379310344827587,
+        "support": 73.0
+      },
+      "LAZER": {
+        "precision": 0.5714285714285714,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6153846153846154,
+        "support": 6.0
+      },
+      "EDUCACAO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "SAUDE": {
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.2857142857142857,
+        "support": 2.0
+      },
+      "OUTRAS_DESPESAS": {
+        "precision": 0.46153846153846156,
+        "recall": 0.13953488372093023,
+        "f1-score": 0.21428571428571427,
+        "support": 86.0
+      },
+      "accuracy": 0.3263157894736842,
+      "macro avg": {
+        "precision": 0.33429983084468134,
+        "recall": 0.3929358379222986,
+        "f1-score": 0.2992541520716458,
+        "support": 190.0
+      },
+      "weighted avg": {
+        "precision": 0.5828850839083397,
+        "recall": 0.3263157894736842,
+        "f1-score": 0.3932878307562916,
+        "support": 190.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        14,
+        2,
+        37,
+        3,
+        1,
+        3,
+        13
+      ],
+      [
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        5,
+        0,
+        65,
+        0,
+        12
+      ]
+    ]
+  },
+  "decision": "rejected_no_robust_joint_gain",
+  "privacy": "aggregates_only_no_recipient_rows"
+}
