@@ -11,8 +11,18 @@ import DataNotice from "@/components/ui/DataNotice";
 import Icon from "@/components/ui/Icon";
 import StatePanel from "@/components/ui/StatePanel";
 import { FormAlert } from "@/components/ui/forms";
-import { Avatar, DisclaimerFooter, IconTile, ProgressBar, Skeleton } from "@/components/ui/primitives";
-import { listProfileAssessments, type CurrentProfile, type ProfileAssessment } from "@/lib/api";
+import {
+  Avatar,
+  DisclaimerFooter,
+  IconTile,
+  ProgressBar,
+  Skeleton,
+} from "@/components/ui/primitives";
+import {
+  listProfileAssessments,
+  type CurrentProfile,
+  type ProfileAssessment,
+} from "@/lib/api";
 import { emailInitial, isUnauthorizedError } from "@/lib/auth";
 import { formatDate, formatPercent } from "@/lib/format";
 import {
@@ -29,8 +39,12 @@ import { routes } from "@/lib/routes";
 import type { Notice } from "@/mocks/dashboard/types";
 
 import styles from "./profile.module.css";
+import QuestionnaireModal from "./QuestionnaireModal";
 
-type Phase = { status: "carregando" } | { status: "erro" } | { status: "pronto"; data: RealProfileData };
+type Phase =
+  | { status: "carregando" }
+  | { status: "erro" }
+  | { status: "pronto"; data: RealProfileData };
 
 // Seções do Figma que ainda não têm endpoint: nada é exibido nem salvo.
 export const UNAVAILABLE_SECTIONS: Record<
@@ -72,7 +86,8 @@ export const UNAVAILABLE_SECTIONS: Record<
     notice: {
       icon: "target",
       title: "Objetivos ainda não integrados",
-      description: "O cadastro de objetivos e o acompanhamento das metas ainda não têm API.",
+      description:
+        "O cadastro de objetivos e o acompanhamento das metas ainda não têm API.",
     },
   },
   preferences: {
@@ -87,7 +102,11 @@ export const UNAVAILABLE_SECTIONS: Record<
   },
 };
 
-export function UnavailableSection({ section }: { section: keyof typeof UNAVAILABLE_SECTIONS }) {
+export function UnavailableSection({
+  section,
+}: {
+  section: keyof typeof UNAVAILABLE_SECTIONS;
+}) {
   const { title, subtitle, notice } = UNAVAILABLE_SECTIONS[section];
   return (
     <Card>
@@ -98,17 +117,28 @@ export function UnavailableSection({ section }: { section: keyof typeof UNAVAILA
 }
 
 // Resultado atual do questionário (GET /profiles/me).
-function BehaviorCard({ profile }: { profile: CurrentProfile | null }) {
+function BehaviorCard({
+  profile,
+  onQuestionnaire,
+}: {
+  profile: CurrentProfile | null;
+  onQuestionnaire: () => void;
+}) {
   if (!profile) {
     return (
       <Card>
-        <CardHeader title="Perfil comportamental" subtitle="Resultado do questionário de perfil" />
+        <CardHeader
+          title="Perfil comportamental"
+          subtitle="Resultado do questionário de perfil"
+        />
         <DataNotice
           icon="file-text"
           title="Você ainda não respondeu ao questionário"
           description="Responda às perguntas sobre seus hábitos para identificar seu perfil financeiro predominante."
-          action={{ label: "Responder questionário", href: routes.questionario }}
         />
+        <Button variant="primary" icon="file-text" onClick={onQuestionnaire}>
+          Fazer primeiro questionário
+        </Button>
       </Card>
     );
   }
@@ -129,7 +159,9 @@ function BehaviorCard({ profile }: { profile: CurrentProfile | null }) {
       <div className={styles.result}>
         <IconTile icon="user" tone="brand" size={40} />
         <div className={styles.userText}>
-          <p className={`t-overline ${styles.brandText}`}>{headline.overline}</p>
+          <p className={`t-overline ${styles.brandText}`}>
+            {headline.overline}
+          </p>
           <p className="t-h1">{headline.title}</p>
           <p className={`t-caption ${styles.muted}`}>
             {result.status === "insuficiente"
@@ -137,7 +169,9 @@ function BehaviorCard({ profile }: { profile: CurrentProfile | null }) {
               : result.status === "misto"
                 ? `Os dois perfis ficaram próximos: ${result.respostas_validas} respostas válidas.`
                 : `${result.respostas_validas} respostas válidas${
-                    result.secundario ? ` · segundo perfil: ${result.secundario}` : ""
+                    result.secundario
+                      ? ` · segundo perfil: ${result.secundario}`
+                      : ""
                   }`}
           </p>
         </div>
@@ -149,7 +183,8 @@ function BehaviorCard({ profile }: { profile: CurrentProfile | null }) {
             <p className={styles.scoreHead}>
               <span className="t-small-strong">{score.name}</span>
               <span className={`t-small ${styles.secondary}`}>
-                {score.percent !== undefined && `${formatPercent(score.percent)} · `}
+                {score.percent !== undefined &&
+                  `${formatPercent(score.percent)} · `}
                 {score.points} {score.points === 1 ? "ponto" : "pontos"}
               </span>
             </p>
@@ -163,7 +198,9 @@ function BehaviorCard({ profile }: { profile: CurrentProfile | null }) {
         ))}
       </ul>
 
-      <TextLink href={routes.questionario}>Refazer questionário</TextLink>
+      <Button variant="ghost" icon="arrow-right" onClick={onQuestionnaire}>
+        Refazer questionário
+      </Button>
     </Card>
   );
 }
@@ -230,7 +267,9 @@ function HistoryCard({ initial }: { initial: ProfileAssessment[] | null }) {
             return (
               <li key={assessment.assessment_id} className={styles.historyItem}>
                 <span className={styles.userText}>
-                  <span className="t-small-strong">{formatDateTime(assessment.completed_at)}</span>
+                  <span className="t-small-strong">
+                    {formatDateTime(assessment.completed_at)}
+                  </span>
                   <span className={`t-caption ${styles.muted}`}>
                     {assessment.result.status === "insuficiente"
                       ? `${assessment.result.respostas_validas} respostas válidas`
@@ -254,7 +293,9 @@ function DataSourcesCard({ imports }: { imports: ImportsSummary | null }) {
       : imports.count === 0
         ? "Nenhum extrato importado"
         : `${imports.count} ${imports.count === 1 ? "extrato importado" : "extratos importados"}${
-            imports.lastDate ? ` · último em ${formatDate(imports.lastDate)}` : ""
+            imports.lastDate
+              ? ` · último em ${formatDate(imports.lastDate)}`
+              : ""
           }`;
 
   return (
@@ -270,7 +311,8 @@ function DataSourcesCard({ imports }: { imports: ImportsSummary | null }) {
       <TextLink href={routes.importar}>Ver importações</TextLink>
       <p className={`t-caption ${styles.privacy}`}>
         <Icon name="shield-check" size={16} />
-        Seus dados são usados apenas para gerar as suas análises e recomendações.
+        Seus dados são usados apenas para gerar as suas análises e
+        recomendações.
       </p>
     </Card>
   );
@@ -285,7 +327,11 @@ function LoadingProfile() {
           {[0, 1].map((index) => (
             <Card key={index}>
               <Skeleton width="40%" height={16} />
-              <Skeleton width="100%" height={column === 0 ? 120 : 64} radius={8} />
+              <Skeleton
+                width="100%"
+                height={column === 0 ? 120 : 64}
+                radius={8}
+              />
             </Card>
           ))}
         </div>
@@ -296,9 +342,45 @@ function LoadingProfile() {
 
 // Perfil Financeiro com os dados reais (sem ?estado=). Só o questionário de
 // perfil e os dados da conta têm API; as demais seções explicam o que falta.
-export default function ProfileRealView() {
+export default function ProfileRealView({
+  openQuestionnaire = false,
+}: {
+  openQuestionnaire?: boolean;
+}) {
   const { user, expire } = useSession();
   const [phase, setPhase] = useState<Phase>({ status: "carregando" });
+  const [questionnaireOpen, setQuestionnaireOpen] = useState(openQuestionnaire);
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  function assessmentSaved(assessment: ProfileAssessment) {
+    setPhase((current) =>
+      current.status !== "pronto"
+        ? current
+        : {
+            status: "pronto",
+            data: {
+              ...current.data,
+              profile: {
+                user_id: user.user_id,
+                data: assessment.result,
+                updated_at: assessment.completed_at,
+              },
+              assessments:
+                current.data.assessments === null
+                  ? null
+                  : [
+                      assessment,
+                      ...current.data.assessments.filter(
+                        (item) =>
+                          item.assessment_id !== assessment.assessment_id,
+                      ),
+                    ],
+            },
+          },
+    );
+    setQuestionnaireOpen(false);
+    setSavedNotice(true);
+  }
 
   const load = useCallback(async () => {
     setPhase({ status: "carregando" });
@@ -328,20 +410,35 @@ export default function ProfileRealView() {
         demo={false}
         actions={
           <>
-            <ButtonLink href={routes.perfilEditar} variant="secondary" icon="pencil">
+            <ButtonLink
+              href={routes.perfilEditar}
+              variant="secondary"
+              icon="pencil"
+            >
               Editar perfil
             </ButtonLink>
-            <ButtonLink href={routes.questionario} variant="primary" icon="file-text">
+            <Button
+              onClick={() => setQuestionnaireOpen(true)}
+              disabled={!data}
+              variant="primary"
+              icon="file-text"
+            >
               {!data
                 ? "Questionário de perfil"
                 : data.profile
                   ? "Refazer questionário"
-                  : "Responder questionário"}
-            </ButtonLink>
+                  : "Fazer primeiro questionário"}
+            </Button>
           </>
         }
       />
 
+      {savedNotice && (
+        <FormAlert
+          tone="success"
+          title="Perfil atualizado. Suas respostas foram salvas."
+        />
+      )}
       {phase.status === "carregando" && <LoadingProfile />}
 
       {phase.status === "erro" && (
@@ -351,10 +448,12 @@ export default function ProfileRealView() {
             tone="danger"
             role="alert"
             title="Não foi possível carregar o perfil"
-            actions={<Button onClick={() => void load()}>Tentar novamente</Button>}
+            actions={
+              <Button onClick={() => void load()}>Tentar novamente</Button>
+            }
           >
-            Ocorreu um problema ao buscar seu perfil. Verifique sua conexão e tente novamente em
-            alguns instantes.
+            Ocorreu um problema ao buscar seu perfil. Verifique sua conexão e
+            tente novamente em alguns instantes.
           </StatePanel>
         </Card>
       )}
@@ -362,8 +461,14 @@ export default function ProfileRealView() {
       {data && (
         <div className={styles.body}>
           <div className={styles.column}>
-            <BehaviorCard profile={data.profile} />
-            <HistoryCard initial={data.assessments} />
+            <BehaviorCard
+              profile={data.profile}
+              onQuestionnaire={() => setQuestionnaireOpen(true)}
+            />
+            <HistoryCard
+              key={data.profile?.updated_at ?? "empty"}
+              initial={data.assessments}
+            />
             <UnavailableSection section="incomes" />
             <UnavailableSection section="expenses" />
             <UnavailableSection section="debts" />
@@ -388,7 +493,9 @@ export default function ProfileRealView() {
                   </dd>
                 </div>
                 <div>
-                  <dt className={styles.secondary}>Uso dos dados para treinar modelos</dt>
+                  <dt className={styles.secondary}>
+                    Uso dos dados para treinar modelos
+                  </dt>
                   <dd className="t-small-strong">
                     {user.consent_training ? "Autorizado" : "Não autorizado"}
                   </dd>
@@ -402,10 +509,19 @@ export default function ProfileRealView() {
         </div>
       )}
 
+      {questionnaireOpen && data && (
+        <QuestionnaireModal
+          first={!data.profile}
+          onClose={() => setQuestionnaireOpen(false)}
+          onSaved={assessmentSaved}
+        />
+      )}
+
       <DisclaimerFooter>
-        Perfil calculado a partir das suas respostas ao questionário. Renda, despesas, dívidas,
-        objetivos e preferências aparecem aqui quando os serviços correspondentes estiverem
-        disponíveis. As análises não constituem consultoria financeira.
+        Perfil calculado a partir das suas respostas ao questionário. Renda,
+        despesas, dívidas, objetivos e preferências aparecem aqui quando os
+        serviços correspondentes estiverem disponíveis. As análises não
+        constituem consultoria financeira.
       </DisclaimerFooter>
     </>
   );

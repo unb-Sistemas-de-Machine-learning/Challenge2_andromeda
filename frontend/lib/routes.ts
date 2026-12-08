@@ -5,12 +5,12 @@ export const routes = {
   dashboard: "/dashboard",
   perfil: "/perfil",
   perfilEditar: "/perfil/editar",
-  // Questionário de perfil do PR #6 (/profiles/*), ainda no visual original.
-  questionario: "/perfil/questionario",
   // Importação de extratos (StatementImporter, /imports/*). A tela redesenhada
   // (T6, T8 e T9) é a próxima etapa.
   importar: "/importar",
   transacoes: "/transacoes",
+  receitas: "/receitas",
+  pessoas: "/pessoas",
   recorrentes: "/recorrentes",
   alertas: "/alertas",
   economia: "/economia",

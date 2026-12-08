@@ -118,6 +118,8 @@ export default function Sidebar() {
   const menu: NavItem[] = [
     { label: "Dashboard", icon: "dashboard", href: routes.dashboard },
     { label: "Transações", icon: "transactions", href: routes.transacoes },
+    { label: "Receitas", icon: "wallet", href: routes.receitas },
+    { label: "Pessoas", icon: "user", href: routes.pessoas },
     { label: "Recorrentes", icon: "repeat", href: routes.recorrentes },
     {
       label: "Alertas",
@@ -131,12 +133,10 @@ export default function Sidebar() {
 
   const account: NavItem[] = [
     { label: "Perfil financeiro", icon: "user", href: routes.perfil },
-    { label: "Questionário de perfil", icon: "file-text", href: routes.questionario },
     { label: "Importações", icon: "upload", href: routes.importar },
   ];
 
-  // Ativo é o item de rota mais específica: /perfil/questionario não marca
-  // também "Perfil financeiro".
+  // Ativo é o item de rota mais específica.
   const matches = (href: string | null): href is string =>
     href !== null && (pathname === href || pathname.startsWith(`${href}/`));
   const activeHref = [...menu, ...account]
