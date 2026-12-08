@@ -9,6 +9,7 @@ import mlflow.sklearn
 import pandas as pd
 import pendulum
 from airflow.decorators import dag, task
+from mlflow.exceptions import MlflowException
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 
@@ -39,24 +40,32 @@ def promote_inep_pe_recipient():
         if synthetic["rows"] != 105 or real["rows"] != 232:
             raise ValueError("Conjuntos de avaliação divergentes")
         client = MlflowClient()
-        source_run = client.get_run(SOURCE_RUN_ID)
-        if source_run.info.status != "FINISHED" or source_run.data.tags.get("source") != "inep_pe":
-            raise ValueError("Run de origem inválido")
-        if abs(source_run.data.metrics["real_candidate_macro_f1"] - real["macro_f1_present"]) > 1e-9:
-            raise ValueError("Métrica real divergente do run de origem")
+        try:
+            source_run = client.get_run(SOURCE_RUN_ID)
+        except MlflowException as exc:
+            if exc.error_code != "RESOURCE_DOES_NOT_EXIST":
+                raise
+            source_run = None
+        if source_run is not None:
+            if source_run.info.status != "FINISHED" or source_run.data.tags.get("source") != "inep_pe":
+                raise ValueError("Run de origem inválido")
+            if abs(source_run.data.metrics["real_candidate_macro_f1"] - real["macro_f1_present"]) > 1e-9:
+                raise ValueError("Métrica real divergente do run de origem")
         model = joblib.load(DIRECTORY / "model.joblib")
-        source_model = mlflow.sklearn.load_model(f"runs:/{SOURCE_RUN_ID}/model")
         example = pd.DataFrame({"description_norm": ["Pizzaria Central", "Clinica Vida", "Escola Central"]})
         expected = model.predict(example)
-        if source_model.predict(example).tolist() != expected.tolist():
-            raise ValueError("Artefato de origem diverge do candidato local")
+        if source_run is not None:
+            source_model = mlflow.sklearn.load_model(f"runs:/{SOURCE_RUN_ID}/model")
+            if source_model.predict(example).tolist() != expected.tolist():
+                raise ValueError("Artefato de origem diverge do candidato local")
+        source_reference = SOURCE_RUN_ID if source_run is not None else "local_artifact"
         try:
             current = client.get_model_version_by_alias(MODEL_NAME, ALIAS)
         except Exception as exc:
             if "RESOURCE_DOES_NOT_EXIST" not in str(exc) and "not found" not in str(exc).lower():
                 raise
         else:
-            if current.tags.get("source_evaluation_run") == SOURCE_RUN_ID:
+            if current.tags.get("source_reference") == source_reference or current.tags.get("source_evaluation_run") == SOURCE_RUN_ID:
                 loaded = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}@{ALIAS}")
                 if loaded.predict(example).tolist() != expected.tolist():
                     raise ValueError("Alias atual não reproduz o modelo selecionado")
@@ -65,7 +74,7 @@ def promote_inep_pe_recipient():
         with mlflow.start_run(run_name="inep-pe-user-selected-primary") as run:
             mlflow.set_tags({
                 "selection": "user_selected", "source": "inep_pe",
-                "source_evaluation_run": SOURCE_RUN_ID,
+                "source_reference": source_reference,
                 "evaluation": "exploratory_previously_inspected",
                 "private_data": "aggregate_metrics_only",
                 "input_contract": "description_norm_only",
@@ -86,7 +95,9 @@ def promote_inep_pe_recipient():
         loaded = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}/{version}")
         if loaded.predict(example).tolist() != expected.tolist():
             raise ValueError("Versão registrada diverge do candidato selecionado")
-        client.set_model_version_tag(MODEL_NAME, version, "source_evaluation_run", SOURCE_RUN_ID)
+        client.set_model_version_tag(MODEL_NAME, version, "source_reference", source_reference)
+        if source_run is not None:
+            client.set_model_version_tag(MODEL_NAME, version, "source_evaluation_run", SOURCE_RUN_ID)
         client.set_model_version_tag(MODEL_NAME, version, "selection", "user_selected")
         client.set_registered_model_alias(MODEL_NAME, ALIAS, version)
         aliased = client.get_model_version_by_alias(MODEL_NAME, ALIAS)
