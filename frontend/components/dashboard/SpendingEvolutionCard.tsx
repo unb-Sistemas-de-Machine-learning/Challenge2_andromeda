@@ -80,27 +80,30 @@ function LineChart({
             : `Despesas em ${category} · últimos ${chart.months.length} meses`
         }
         aside={
-          <span className={styles.select}>
-            <label htmlFor="evolucao-categoria" className="sr-only">
-              Categoria do gráfico
-            </label>
-            <select
-              id="evolucao-categoria"
-              value={category}
-              onChange={(event) => {
-                setCategory(event.target.value);
-                setActive(null);
-              }}
-            >
-              <option value={ALL}>Todas as categorias</option>
-              {chart.categories.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-            <Icon name="chevron-down" size={16} className={styles.selectIcon} />
-          </span>
+          // Sem categorias classificadas, o gráfico mostra só o total.
+          chart.categories.length > 0 && (
+            <span className={styles.select}>
+              <label htmlFor="evolucao-categoria" className="sr-only">
+                Categoria do gráfico
+              </label>
+              <select
+                id="evolucao-categoria"
+                value={category}
+                onChange={(event) => {
+                  setCategory(event.target.value);
+                  setActive(null);
+                }}
+              >
+                <option value={ALL}>Todas as categorias</option>
+                {chart.categories.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+              <Icon name="chevron-down" size={16} className={styles.selectIcon} />
+            </span>
+          )
         }
       />
 

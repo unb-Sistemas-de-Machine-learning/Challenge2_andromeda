@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
 import { DisclaimerFooter } from "@/components/ui/primitives";
+import { formatCurrency } from "@/lib/format";
 import {
   addMonths,
   alertsInWindow,
@@ -13,7 +14,13 @@ import {
   periodWindow,
   summarizePeriod,
 } from "@/lib/dashboard";
-import type { PeriodKey, PopulatedDashboard } from "@/mocks/dashboard/types";
+import { routes } from "@/lib/routes";
+import type {
+  Notice,
+  PeriodKey,
+  PopulatedDashboard,
+  RealDashboard,
+} from "@/mocks/dashboard/types";
 
 import AlertsCard from "./AlertsCard";
 import CategorySpendingCard from "./CategorySpendingCard";
@@ -22,14 +29,55 @@ import MainGoalCard from "./MainGoalCard";
 import PeriodFilter, { type CustomRange } from "./PeriodFilter";
 import RecentTransactionsCard, { TRANSACTIONS_ANCHOR } from "./RecentTransactionsCard";
 import RecommendationsCard from "./RecommendationsCard";
-import RecommendationsSummary from "./RecommendationsSummary";
+import RecommendationsSummary, { RECOMMENDATIONS_ANCHOR } from "./RecommendationsSummary";
 import RecurringCard from "./RecurringCard";
 import SpendingEvolutionCard from "./SpendingEvolutionCard";
+import UnavailableCard from "./UnavailableCard";
 import styles from "./dashboard.module.css";
 
-// Dashboard com dados (estados "preenchido" e "histórico insuficiente").
+// Avisos dos cartões sem API no modo real (sem números demonstrativos).
+const UNAVAILABLE: Record<
+  "categories" | "alerts" | "recurring" | "goal" | "recommendations",
+  Notice
+> = {
+  categories: {
+    icon: "pie-chart",
+    title: "Categorias aguardando classificação",
+    description:
+      "Suas transações foram importadas, mas a classificação automática por categoria ainda não foi executada. Os gastos por categoria aparecem aqui quando ela estiver ativa.",
+    action: { label: "Ver transações", href: routes.transacoes },
+  },
+  alerts: {
+    icon: "bell",
+    title: "Alertas ainda não disponíveis",
+    description:
+      "A detecção de gastos acima do habitual e de possíveis cobranças duplicadas ainda não está conectada aos seus extratos.",
+  },
+  recurring: {
+    icon: "repeat",
+    title: "Detecção de recorrências em breve",
+    description:
+      "Assinaturas e despesas fixas serão identificadas automaticamente quando a mesma cobrança se repetir nos seus extratos.",
+  },
+  goal: {
+    icon: "target",
+    title: "Objetivos ainda não integrados",
+    description:
+      "O cadastro de objetivos ainda não está disponível. Quando estiver, o progresso do seu objetivo principal aparece aqui.",
+  },
+  recommendations: {
+    icon: "lightbulb",
+    title: "Recomendações em breve",
+    description:
+      "As sugestões de economia e planejamento dependem da classificação das transações e do seu histórico, que ainda estão sendo preparados.",
+  },
+};
+
+// Dashboard com dados: estados demonstrativos "preenchido" e "histórico
+// insuficiente" ou dados reais dos extratos (state "real").
 // Período e filtro de categoria são estado local: nada é enviado à API.
-export default function DashboardView({ data }: { data: PopulatedDashboard }) {
+export default function DashboardView({ data }: { data: PopulatedDashboard | RealDashboard }) {
+  const real = data.state === "real";
   const months = data.monthlyTotals.map((item) => item.month);
   const [period, setPeriod] = useState<PeriodKey>("mes");
   const [custom, setCustom] = useState<CustomRange>({
@@ -37,7 +85,8 @@ export default function DashboardView({ data }: { data: PopulatedDashboard }) {
     to: data.currentMonth,
   });
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
-  // Contador da Central de alertas: cai quando um alerta é tratado em T13.
+  // Contador da Central de alertas (demonstrativa): cai quando um alerta é
+  // tratado em T13. No modo real não há alertas.
   const pendingAlerts = usePendingAlertsCount(data.state);
 
   const selectedMonths = periodWindow(period, data.currentMonth, custom);
@@ -117,33 +166,84 @@ export default function DashboardView({ data }: { data: PopulatedDashboard }) {
         />
       </div>
 
-      <RecommendationsSummary summary={data.recommendationsSummary} />
+      <RecommendationsSummary
+        summary={
+          real
+            ? {
+                subtitle: "Ainda não disponíveis",
+                items: [],
+                pendingNote:
+                  "Sugestões de economia e planejamento aparecem quando houver histórico classificado.",
+              }
+            : data.recommendationsSummary
+        }
+      />
 
       <div className={styles.rowWide}>
         <SpendingEvolutionCard
           evolution={data.evolution}
           monthlyTotals={data.monthlyTotals}
         />
-        <AlertsCard
-          items={alertsInWindow(data.alerts.items, selectedMonths)}
-          pendingCount={pendingAlerts}
-          pendingAnalyses={data.alerts.pendingAnalyses}
-        />
+        {real ? (
+          <UnavailableCard
+            className={styles.alertsCard}
+            title="Alertas"
+            subtitle="Gastos atípicos e possíveis cobranças duplicadas"
+            notice={UNAVAILABLE.alerts}
+          />
+        ) : (
+          <AlertsCard
+            items={alertsInWindow(data.alerts.items, selectedMonths)}
+            pendingCount={pendingAlerts}
+            pendingAnalyses={data.alerts.pendingAnalyses}
+          />
+        )}
       </div>
 
       <div className={styles.rowThree}>
-        <CategorySpendingCard
-          items={categories.items}
-          partialNote={
-            categories.partial && evolution
-              ? `detalhamento desde ${monthLabel(evolution.months[0])}`
-              : undefined
-          }
-          selected={categoryFilter}
-          onSelect={selectCategory}
-        />
-        <RecurringCard data={data.recurring} monthExpenses={currentExpenses} />
-        <MainGoalCard goal={data.goal} />
+        {real && !data.hasCategories ? (
+          <UnavailableCard
+            title="Gastos por categoria"
+            subtitle={`${formatCurrency(currentExpenses)} em despesas no mês`}
+            notice={UNAVAILABLE.categories}
+          />
+        ) : (
+          <CategorySpendingCard
+            items={categories.items}
+            partialNote={
+              categories.partial && evolution
+                ? `detalhamento desde ${monthLabel(evolution.months[0])}`
+                : real &&
+                    selectedMonths.length === 1 &&
+                    selectedMonths[0] === data.currentMonth &&
+                    data.uncategorizedExpenses > 0
+                  ? `${formatCurrency(data.uncategorizedExpenses)} aguardando classificação`
+                  : undefined
+            }
+            selected={categoryFilter}
+            onSelect={selectCategory}
+            demo={!real}
+          />
+        )}
+        {real ? (
+          <>
+            <UnavailableCard
+              title="Recorrentes e assinaturas"
+              subtitle="Identificadas pela frequência e valor"
+              notice={UNAVAILABLE.recurring}
+            />
+            <UnavailableCard
+              title="Objetivo principal"
+              subtitle="Progresso e aportes"
+              notice={UNAVAILABLE.goal}
+            />
+          </>
+        ) : (
+          <>
+            <RecurringCard data={data.recurring} monthExpenses={currentExpenses} />
+            <MainGoalCard goal={data.goal} />
+          </>
+        )}
       </div>
 
       <div className={styles.rowWide}>
@@ -153,7 +253,17 @@ export default function DashboardView({ data }: { data: PopulatedDashboard }) {
           categoryFilter={categoryFilter}
           onClearFilter={() => setCategoryFilter(null)}
         />
-        <RecommendationsCard data={data.recommendations} />
+        {real ? (
+          <UnavailableCard
+            id={RECOMMENDATIONS_ANCHOR}
+            className={styles.recommendationsCard}
+            title="Recomendações"
+            subtitle="Com base no seu histórico e perfil"
+            notice={UNAVAILABLE.recommendations}
+          />
+        ) : (
+          <RecommendationsCard data={data.recommendations} />
+        )}
       </div>
 
       <DisclaimerFooter>{data.disclaimer}</DisclaimerFooter>

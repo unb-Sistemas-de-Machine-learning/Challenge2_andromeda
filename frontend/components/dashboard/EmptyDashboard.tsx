@@ -160,25 +160,28 @@ export default function EmptyDashboard({ data }: { data: EmptyDashboardData }) {
         ))}
       </ol>
 
-      <Card>
-        <CardHeader
-          title="Já recebemos do seu perfil"
-          subtitle="Essas informações serão usadas junto com o extrato"
-          action={{ label: "Editar perfil", href: routes.perfil }}
-        />
-        <ul className={styles.profileItems}>
-          {data.profileHighlights.map((item) => (
-            <li key={item.label} className={styles.profileItem}>
-              <IconTile icon={item.icon} tone="surface" />
-              <span className={styles.profileText}>
-                <span className={`t-caption ${styles.secondary}`}>{item.label}</span>
-                <span className="t-num-lg">{formatCurrency(item.value)}</span>
-                <span className={`t-caption ${styles.muted}`}>{item.note}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      {/* Sem API de perfil financeiro, o modo real não mostra este cartão. */}
+      {data.profileHighlights.length > 0 && (
+        <Card>
+          <CardHeader
+            title="Já recebemos do seu perfil"
+            subtitle="Essas informações serão usadas junto com o extrato"
+            action={{ label: "Editar perfil", href: routes.perfil }}
+          />
+          <ul className={styles.profileItems}>
+            {data.profileHighlights.map((item) => (
+              <li key={item.label} className={styles.profileItem}>
+                <IconTile icon={item.icon} tone="surface" />
+                <span className={styles.profileText}>
+                  <span className={`t-caption ${styles.secondary}`}>{item.label}</span>
+                  <span className="t-num-lg">{formatCurrency(item.value)}</span>
+                  <span className={`t-caption ${styles.muted}`}>{item.note}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
 
       <DisclaimerFooter>{data.disclaimer}</DisclaimerFooter>
     </>

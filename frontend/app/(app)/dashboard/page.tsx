@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import DashboardLoader from "@/components/dashboard/DashboardLoader";
 import DashboardView from "@/components/dashboard/DashboardView";
 import EmptyDashboard from "@/components/dashboard/EmptyDashboard";
 import PageHeader from "@/components/layout/PageHeader";
@@ -11,14 +12,17 @@ export const metadata: Metadata = {
   title: "Dashboard · FinApp",
 };
 
-// Dashboard (T7). O estado mockado vem de ?estado=preenchido|insuficiente|vazio
-// (padrão: preenchido). Quando houver API, só a origem dos dados muda.
+// Dashboard (T7). Sem ?estado=, mostra os dados reais dos extratos importados
+// (DashboardLoader). Com ?estado=preenchido|insuficiente|vazio, os estados
+// demonstrativos do protótipo, identificados pelo selo "Dados demonstrativos".
 export default async function DashboardPage({
   searchParams,
 }: {
   searchParams: Promise<{ estado?: string }>;
 }) {
   const { estado } = await searchParams;
+  if (estado === undefined) return <DashboardLoader />;
+
   const data = getDashboardMock(parseDashboardState(estado));
 
   return (

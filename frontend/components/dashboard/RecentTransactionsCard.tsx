@@ -86,10 +86,12 @@ export default function RecentTransactionsCard({
     ? items.filter((item) => item.category === categoryFilter)
     : items;
 
-  const subtitle = `${data.totalInMonth} transações em ${data.monthLabel} · ${
-    pending.length === 0
-      ? "nenhuma aguardando revisão"
-      : `${pending.length} aguardando revisão de categoria`
+  const subtitle = `${data.totalInMonth} ${data.totalInMonth === 1 ? "transação" : "transações"} em ${data.monthLabel} · ${
+    data.pendingClassification
+      ? `${data.pendingClassification} aguardando classificação automática`
+      : pending.length === 0
+        ? "nenhuma aguardando revisão"
+        : `${pending.length} aguardando revisão de categoria`
   }`;
 
   return (

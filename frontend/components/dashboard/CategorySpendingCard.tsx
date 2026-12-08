@@ -13,10 +13,11 @@ import styles from "./dashboard.module.css";
 const OTHER = "Outros";
 
 // Tela de Transações (T11), já filtrada pela categoria selecionada (US04.02).
-// As categorias deste cartão são demonstrativas e os dados reais ainda não têm
-// categoria: o filtro abre Transações no modo demonstrativo (?estado=lista).
-function transactionsHref(category: string | null) {
-  if (!category) return routes.transacoes;
+// No modo demonstrativo as categorias são fictícias: o filtro abre Transações
+// também no modo demonstrativo (?estado=lista). Com dados reais, Transações
+// ainda não filtra por categoria e abre a lista completa.
+function transactionsHref(category: string | null, demo: boolean) {
+  if (!category || !demo) return routes.transacoes;
   const query = new URLSearchParams({ categoria: category, origem: "dashboard", estado: "lista" });
   return `${routes.transacoes}?${query}`;
 }
@@ -38,11 +39,13 @@ export default function CategorySpendingCard({
   partialNote,
   selected,
   onSelect,
+  demo = true,
 }: {
   items: CategorySpending[];
   partialNote?: string;
   selected: string | null;
   onSelect: (category: string | null) => void;
+  demo?: boolean;
 }) {
   const ranked = rankCategories(items);
   const colors = categoryColors(ranked.map((item) => item.name));
@@ -54,7 +57,7 @@ export default function CategorySpendingCard({
       <CardHeader
         title="Gastos por categoria"
         subtitle={subtitle}
-        action={{ label: "Ver transações", href: transactionsHref(selected) }}
+        action={{ label: "Ver transações", href: transactionsHref(selected, demo) }}
       />
 
       {ranked.length > 0 ? (
