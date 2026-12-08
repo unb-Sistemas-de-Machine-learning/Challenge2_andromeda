@@ -29,6 +29,8 @@ interface SessionContextValue {
   loggingOut: boolean;
   logoutError: string | null;
   logout: () => Promise<void>;
+  // Para telas que recebem 401 da API fora da revalidação periódica.
+  expire: () => Promise<void>;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -63,6 +65,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [router],
   );
 
+  const expire = useCallback(async () => {
+    // Remove o cookie inválido; sem isso o proxy deixaria entrar de novo.
+    await logoutUser().catch(() => undefined);
+    leave("expirada");
+  }, [leave]);
+
   const verify = useCallback(async () => {
     try {
       const current = await getCurrentUser();
@@ -70,15 +78,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setStatus("autenticado");
     } catch (error) {
       if (isUnauthorizedError(error)) {
-        // Remove o cookie inválido; sem isso o proxy deixaria entrar de novo.
-        await logoutUser().catch(() => undefined);
-        leave("expirada");
+        await expire();
         return;
       }
       // API fora do ar ou banco indisponível: não é motivo para deslogar.
       setStatus((current) => (current === "autenticado" ? current : "erro"));
     }
-  }, [leave]);
+  }, [expire]);
 
   useEffect(() => {
     void verify();
@@ -109,7 +115,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   if (status === "autenticado" && user) {
     return (
-      <SessionContext.Provider value={{ user, loggingOut, logoutError, logout }}>
+      <SessionContext.Provider value={{ user, loggingOut, logoutError, logout, expire }}>
         {children}
       </SessionContext.Provider>
     );
