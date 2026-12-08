@@ -66,6 +66,11 @@ def stack():
                 ROOT / "shared/finapp_common/sql" / filename
             ).read_text(encoding="utf-8")
             conn.exec_driver_sql(migration_sql)
+
+        # A migração remove e recria esta view; restaurar as permissões.
+        conn.exec_driver_sql(
+            "GRANT SELECT ON gold.transaction_category_current TO backend_app, pipeline"
+        )
     user_ids = []
 
     def user():
