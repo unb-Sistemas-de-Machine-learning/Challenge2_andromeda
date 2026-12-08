@@ -55,6 +55,7 @@ x-airflow-common: &airflow-common
     - ./airflow/config:/opt/airflow/config
     - ./shared:/opt/airflow/shared:ro
     - ./data/synthetic:/opt/airflow/training-source:ro
+    - ./models:/opt/airflow/candidate-models:ro
 
 
 services:

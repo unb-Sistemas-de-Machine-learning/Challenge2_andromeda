@@ -1,0 +1,11 @@
+{
+  "fonte": "https://mapassaas.cultura.gov.br/api/space/find",
+  "escopo": "Espaços privados ativos; tipos 31, 41 e 61 filtrados na API",
+  "obtidos": 1967,
+  "sem_evidencia_ou_ambiguos": 760,
+  "duplicados": 8,
+  "mantidos": 1199,
+  "por_categoria": {
+    "LAZER": 1199
+  }
+}

@@ -2,6 +2,15 @@
 
 import pandas as pd
 
+PRIMARY_MODEL_URI = "models:/finapp-recipient-primary@champion"
+
+
+def load_primary_model():
+    """Load the user-selected recipient model from the stable MLflow alias."""
+    import mlflow.sklearn
+
+    return mlflow.sklearn.load_model(PRIMARY_MODEL_URI)
+
 
 def suggest_category(destinatario: str, model, model_version: str) -> dict:
     """Suggest a class while leaving every result subject to human review.

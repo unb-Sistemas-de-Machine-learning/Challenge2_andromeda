@@ -1,0 +1,11 @@
+{
+  "obtidos": 57423,
+  "sem_evidencia_ou_ambiguos": 42571,
+  "duplicados": 1035,
+  "mantidos": 13817,
+  "por_categoria": {
+    "LAZER": 13817
+  },
+  "fonte": "https://dados.turismo.gov.br/dataset/5a324238-184a-4103-bfaa-bb998aa10328/resource/cf773cef-d12d-4564-82b9-0edd18895d41/download/agencia-de-turismo.xlsx",
+  "bytes_transferidos": 10124542
+}
