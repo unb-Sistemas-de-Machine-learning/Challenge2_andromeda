@@ -5,17 +5,25 @@ import type { MonthKey } from "@/mocks/dashboard/types";
 
 // Como a categoria atual foi definida: sugestão automática da IA, sugestão com
 // confiança baixa (destacada para revisão, US03.03) ou correção do usuário.
-export type Classification = "automatica" | "baixa-confianca" | "corrigida";
+// Dados reais da API: "sem-categoria" (Gold ainda sem predição) ou "da-api"
+// (categoria vinda da API, sem origem informada pelo endpoint).
+export type Classification =
+  | "automatica"
+  | "baixa-confianca"
+  | "corrigida"
+  | "sem-categoria"
+  | "da-api";
 
 export interface Transaction {
   id: string;
   date: string; // ISO "2026-11-29"
   description: string;
-  // Meio de pagamento informado no extrato (Cartão de débito, PIX etc.).
-  source: string;
+  // Meio de pagamento informado no extrato (Cartão de débito, PIX etc.); nos
+  // dados reais, a conta informada na importação.
+  source?: string;
   category: string;
-  // Categoria sugerida pela IA, mesmo depois de uma correção.
-  aiCategory: string;
+  // Categoria sugerida pela IA, mesmo depois de uma correção (só nos mocks).
+  aiCategory?: string;
   classification: Classification;
   amount: number; // negativo = despesa
   // Selo "Possível duplicada", ligado à central de alertas.
@@ -30,7 +38,8 @@ export interface TransactionsDataset {
   transactions: Transaction[];
 }
 
-// Estados de interface testáveis por ?estado= (dependem do back-end no futuro).
+// Estados do modo demonstrativo, escolhidos por ?estado=. Sem ?estado=, a tela
+// usa os dados reais da API.
 export type TransactionsState = "lista" | "correcao" | "carregando" | "erro" | "vazio";
 
 export type TypeFilter = "todos" | "receitas" | "despesas";

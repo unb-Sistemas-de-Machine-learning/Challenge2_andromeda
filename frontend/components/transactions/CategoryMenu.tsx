@@ -76,10 +76,12 @@ export default function CategoryMenu({
     >
       <div className={styles.menuHeader}>
         <p className={`t-overline ${styles.menuOverline}`}>Alterar categoria</p>
-        <p className={`t-caption ${styles.menuSuggestion}`}>
-          Sugestão da IA: {item.aiCategory}
-          {confidence}
-        </p>
+        {item.aiCategory && (
+          <p className={`t-caption ${styles.menuSuggestion}`}>
+            Sugestão da IA: {item.aiCategory}
+            {confidence}
+          </p>
+        )}
       </div>
       {EXPENSE_CATEGORIES.map((category) => {
         const selected = category === item.category;
