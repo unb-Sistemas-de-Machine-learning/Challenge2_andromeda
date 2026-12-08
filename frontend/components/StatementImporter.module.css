@@ -1,0 +1,376 @@
+/* Página de importação. Usa apenas tokens do Design System (.app-theme). */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Formulário */
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-20) var(--space-16);
+}
+
+.account {
+  grid-column: span 2;
+}
+
+.fileField,
+.formFooter {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text-primary);
+}
+
+.optional {
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+}
+
+.input {
+  width: 100%;
+  padding: 10px var(--space-12);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.input:hover {
+  border-color: var(--color-border-brand);
+}
+
+.input:focus-visible {
+  border-color: var(--color-bg-brand);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-tertiary);
+}
+
+.dropzone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background: var(--color-bg-subtle);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.dropzone:hover {
+  background: var(--color-bg-brand-subtle);
+  border-color: var(--color-border-brand);
+}
+
+.dropzone:focus-within {
+  border-color: var(--color-bg-brand);
+  box-shadow: var(--focus-ring);
+}
+
+.dropzoneSelected {
+  background: var(--color-bg-brand-subtle);
+  border-style: solid;
+  border-color: var(--color-border-brand);
+}
+
+.dropzoneText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fileName {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropzoneAction {
+  flex-shrink: 0;
+  color: var(--color-text-brand);
+}
+
+.formFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-16);
+}
+
+@media (max-width: 719px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account {
+    grid-column: 1 / -1;
+  }
+
+  .submit {
+    width: 100%;
+  }
+}
+
+/* Avisos (sucesso, erro, atenção) */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-md);
+}
+
+.banner > .bannerText {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.banner-success {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+.banner-danger {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.banner-warning {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
+}
+
+/* Lista de importações */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.itemSelected {
+  background: var(--color-bg-brand-subtle);
+  border-color: var(--color-border-brand);
+}
+
+.itemTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.itemTitle {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.itemTitle h3 {
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.itemHint {
+  margin: 0;
+  color: var(--color-text-tertiary);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.stat dt {
+  color: var(--color-text-tertiary);
+}
+
+.stat dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.itemSelected .stat {
+  background: var(--color-bg-surface);
+}
+
+.itemActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Tabela de lançamentos */
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-12) var(--space-16);
+  border-top: 1px solid var(--color-border-default);
+  vertical-align: top;
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg-canvas);
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.negative {
+  color: var(--color-text-negative);
+}
+
+.empty {
+  color: var(--color-text-tertiary);
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.skeletonRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+/* Recolher/expandir os lançamentos */
+
+.collapsible {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.toggle > span:first-child {
+  transition: transform 0.15s ease;
+}
+
+.toggleOpen > span:first-child {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle > span:first-child {
+    transition: none;
+  }
+}

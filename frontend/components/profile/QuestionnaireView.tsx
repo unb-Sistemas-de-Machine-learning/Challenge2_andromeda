@@ -11,13 +11,15 @@ export default function QuestionnaireView() {
   const { user } = useSession();
 
   return (
-    <>
-      <PageHeader
-        title="Questionário de perfil"
-        subtitle="Responda às perguntas para identificar seu perfil financeiro. Você pode refazer quando quiser."
-        demo={false}
-      />
-      <ProfileQuestionnaire userId={user.user_id} />
-    </>
+    <ProfileQuestionnaire
+      userId={user.user_id}
+      header={
+        <PageHeader
+          title="Questionário de perfil"
+          subtitle="Responda às perguntas para identificar seu perfil financeiro. Você pode refazer quando quiser."
+          demo={false}
+        />
+      }
+    />
   );
 }

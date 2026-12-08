@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import ApiStatus from "@/components/ApiStatus";
 import StatementImporter from "@/components/StatementImporter";
 import PageHeader from "@/components/layout/PageHeader";
 
@@ -8,8 +7,7 @@ export const metadata: Metadata = {
   title: "Importar extratos · FinApp",
 };
 
-// Importação de extratos com a API real (/imports/*). Os componentes são os da
-// antiga página inicial, sem mudança de lógica; o redesenho (T6, T8 e T9) vem depois.
+// Importação de extratos com a API real (/imports/*).
 export default function ImportarPage() {
   return (
     <>
@@ -19,9 +17,6 @@ export default function ImportarPage() {
         demo={false}
       />
       <StatementImporter />
-      <div className="api-status">
-        <ApiStatus />
-      </div>
     </>
   );
 }
