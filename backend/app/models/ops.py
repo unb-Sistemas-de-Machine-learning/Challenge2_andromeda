@@ -57,6 +57,35 @@ class Profile(Base):
     )
 
 
+class ProfileAssessment(Base):
+    __tablename__ = "profile_assessments"
+    __table_args__ = (
+        Index(
+            "idx_profile_assessments_user_date",
+            "user_id",
+            text("completed_at DESC"),
+        ),
+        {"schema": "ops"},
+    )
+
+    assessment_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    questionnaire_version: Mapped[str] = mapped_column(Text, nullable=False)
+    answers: Mapped[list[int | None]] = mapped_column(JSONB, nullable=False)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    completed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()")
+    )
+
+
 class ImportRecord(Base):
     __tablename__ = "imports"
     __table_args__ = (
@@ -79,6 +108,11 @@ class ImportRecord(Base):
             """,
             name="imports_status_check",
         ),
+        CheckConstraint(
+            "reference_year BETWEEN 1900 AND 2100",
+            name="imports_reference_year_check",
+        ),
+        CheckConstraint("attempt >= 0", name="imports_attempt_check"),
         UniqueConstraint(
             "user_id",
             "file_sha256",
@@ -172,7 +206,14 @@ class AlertState(Base):
 
 class Category(Base):
     __tablename__ = "categories"
-    __table_args__ = {"schema": "ops"}
+    __table_args__ = (
+        CheckConstraint("display_order >= 0", name="categories_display_order_check"),
+        CheckConstraint(
+            "code ~ '^[A-Z][A-Z0-9_]*$'",
+            name="categories_code_format_check",
+        ),
+        {"schema": "ops"},
+    )
 
     code: Mapped[str] = mapped_column(Text, primary_key=True)
     name: Mapped[str] = mapped_column(Text, nullable=False)

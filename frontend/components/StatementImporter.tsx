@@ -278,9 +278,11 @@ export default function StatementImporter() {
       {selected && (
         <div className="transaction-table">
           <h3>Lançamentos preparados</h3>
-
-          <p>A categoria ainda não foi atribuída nesta etapa.</p>
-
+          <p>
+            As categorias ainda não são atribuídas nesta etapa.
+            Quando houver um modelo classificador configurado,
+            elas serão exibidas aqui.
+          </p>
           <table>
             <thead>
               <tr>
@@ -299,7 +301,7 @@ export default function StatementImporter() {
                   <td>{row.method ?? "—"}</td>
                   <td>{row.description}</td>
                   <td>{row.valor.replace(".", ",")}</td>
-                  <td>Não atribuída</td>
+                  <td>{row.categoria ?? "Aguardando classificação"}</td>
                 </tr>
               ))}
             </tbody>

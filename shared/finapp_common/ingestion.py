@@ -305,3 +305,27 @@ def gold_input_for_import(conn, import_id):
         {"id": UUID(str(import_id))},
     ).mappings()
     return [GoldInput(**dict(row)) for row in rows]
+
+
+def classified_transactions_for_import(conn, import_id):
+    """Return canonical import rows with their latest Gold category, if available."""
+    rows = conn.execute(
+        text(
+            """
+            SELECT DISTINCT
+                v.transaction_id,
+                v.tx_date AS data,
+                v.description_norm AS nome,
+                v.amount AS valor,
+                v.category AS categoria
+            FROM silver.import_transactions AS m
+            JOIN gold.transaction_category_current AS v USING (transaction_id)
+            JOIN ops.imports AS i ON i.import_id = m.import_id
+            WHERE m.import_id = :id
+              AND i.silver_completed_at IS NOT NULL
+            ORDER BY v.tx_date, v.transaction_id
+            """
+        ),
+        {"id": UUID(str(import_id))},
+    ).mappings()
+    return [dict(row) for row in rows]
