@@ -404,3 +404,11 @@ export function joinLabels(labels: string[]) {
   if (labels.length <= 1) return labels.join("");
   return `${labels.slice(0, -1).join(", ")} e ${labels[labels.length - 1]}`;
 }
+
+// Modo demonstrativo do Perfil (persona fictícia): /perfil?estado=demonstrativo.
+// Sem ?estado=, as telas usam os dados reais da API.
+export const PROFILE_DEMO_STATE = "demonstrativo";
+
+export function demoProfileHref(path: string) {
+  return `${path}?estado=${PROFILE_DEMO_STATE}`;
+}

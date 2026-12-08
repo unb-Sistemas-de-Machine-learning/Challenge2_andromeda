@@ -24,6 +24,7 @@ import {
   RISK_PROFILES,
   debtDetail,
   debtMeta,
+  demoProfileHref,
   expenseMeta,
   goalStatus,
   incomeMeta,
@@ -126,7 +127,7 @@ export default function ProfileView() {
         title="Perfil financeiro"
         subtitle="Informações usadas para personalizar suas análises e recomendações."
         actions={
-          <ButtonLink href={routes.perfilEditar} variant="primary" icon="pencil">
+          <ButtonLink href={demoProfileHref(routes.perfilEditar)} variant="primary" icon="pencil">
             Editar perfil
           </ButtonLink>
         }
