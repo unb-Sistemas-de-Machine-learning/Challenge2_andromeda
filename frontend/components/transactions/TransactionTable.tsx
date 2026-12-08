@@ -64,6 +64,16 @@ function HeaderCell({
 }
 
 function Classification({ item }: { item: Transaction }) {
+  if (item.classification === "sem-categoria") {
+    return (
+      <span className={`t-caption ${styles.origin}`}>
+        <Icon name="clock" size={12} />
+        Aguardando classificação
+      </span>
+    );
+  }
+  // Categoria vinda da API: o endpoint não informa se foi o modelo ou o usuário.
+  if (item.classification === "da-api") return null;
   if (item.classification === "baixa-confianca") {
     return <Badge tone="warning">Confiança baixa · revise</Badge>;
   }
@@ -100,14 +110,19 @@ function CategoryCell({
   const triggerId = `categoria-${item.id}`;
   const lowConfidence = item.classification === "baixa-confianca";
 
-  // Receitas ainda não têm categorias definidas (C25): a categoria é exibida
-  // sem a opção de correção.
-  if (item.category === INCOME_CATEGORY) {
+  // Receitas ainda não têm categorias definidas (C25) e os dados reais ainda não
+  // têm API de correção: a categoria é exibida sem a opção de alterar.
+  const real = item.classification === "sem-categoria" || item.classification === "da-api";
+  if (item.category === INCOME_CATEGORY || real) {
     return (
       <div className={styles.categoryCell}>
         <span
           className={`t-label ${styles.categorySelect} ${styles.categorySelectStatic}`}
-          title="Categorias de receita ainda não definidas"
+          title={
+            real
+              ? "Correção de categoria ainda não disponível"
+              : "Categorias de receita ainda não definidas"
+          }
         >
           {item.category}
         </span>
@@ -227,7 +242,9 @@ export default function TransactionTable({
                     <span className="t-body-md">{item.description}</span>
                     {item.possibleDuplicate && <Badge tone="warning">Possível duplicada</Badge>}
                   </span>
-                  <span className={`t-caption ${styles.source}`}>{item.source}</span>
+                  {item.source && (
+                    <span className={`t-caption ${styles.source}`}>{item.source}</span>
+                  )}
                 </span>
               </td>
               <td className={styles.colCategory}>

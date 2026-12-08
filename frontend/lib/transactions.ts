@@ -25,6 +25,8 @@ export const EXPENSE_CATEGORIES = [
   "Outros",
 ];
 export const INCOME_CATEGORY = "Receita";
+// Rótulo dos lançamentos reais sem categoria na Gold (classificação pendente).
+export const UNCATEGORIZED = "Sem categoria";
 
 // Tamanho de página do protótipo (C24: não definido nos requisitos).
 export const PAGE_SIZE = 12;

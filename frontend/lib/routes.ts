@@ -5,9 +5,11 @@ export const routes = {
   dashboard: "/dashboard",
   perfil: "/perfil",
   perfilEditar: "/perfil/editar",
-  // A importação de extratos existe hoje na área logada da página inicial
-  // (StatementImporter). A tela dedicada (T6) fica a cargo de outra frente.
-  importar: "/",
+  // Questionário de perfil do PR #6 (/profiles/*), ainda no visual original.
+  questionario: "/perfil/questionario",
+  // Importação de extratos (StatementImporter, /imports/*). A tela redesenhada
+  // (T6, T8 e T9) é a próxima etapa.
+  importar: "/importar",
   transacoes: "/transacoes",
   recorrentes: "/recorrentes",
   alertas: "/alertas",

@@ -1,5 +1,6 @@
-// Usuário e dados da sidebar mockados (persona do protótipo: Marina Costa).
-// A autenticação real continua em lib/api.ts; aqui não há integração com ela.
+// Dados mockados da sidebar e da persona do protótipo (Marina Costa).
+// O usuário exibido na sidebar vem da sessão real (/auth/me, SessionProvider);
+// currentUser ainda serve às telas financeiras, que seguem com dados demonstrativos.
 
 // O contador de alertas vem da Central de alertas (mocks/alerts).
 export interface SidebarData {

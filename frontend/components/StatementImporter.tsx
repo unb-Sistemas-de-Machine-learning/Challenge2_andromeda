@@ -2,6 +2,9 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+
+import { useSession } from "@/components/auth/SessionProvider";
+import { isUnauthorizedError } from "@/lib/auth";
 import {
   getImportTransactions,
   ImportResponse,
@@ -47,23 +50,48 @@ export default function StatementImporter() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // Estado da lista, separado das mensagens das ações do usuário.
+  const [loaded, setLoaded] = useState(false);
+  const [listError, setListError] = useState("");
+  const { expire } = useSession();
 
-  useEffect(() => {
+  // Sessão expirada (401) volta para o login; os demais erros ficam na tela.
+  function handleError(e: unknown, fallback: string) {
+    if (isUnauthorizedError(e)) {
+      void expire();
+      return;
+    }
+    setError(e instanceof Error ? e.message : fallback);
+  }
+
+    useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout>;
 
     async function refresh() {
       try {
         const data = await listImports();
-        if (!cancelled) setImports(data);
-      } catch {
+
         if (!cancelled) {
-          setError("Não foi possível atualizar as importações.");
+          setImports(data);
+          setLoaded(true);
+          setListError("");
         }
-      } finally {
-        if (!cancelled) {
-          timer = setTimeout(refresh, 5000);
+      } catch (e) {
+        if (cancelled) return;
+
+        if (isUnauthorizedError(e)) {
+          void expire();
+          return;
         }
+
+        setListError(
+          "Não foi possível atualizar as importações. Tentando de novo em instantes.",
+        );
+      }
+
+      if (!cancelled) {
+        timer = setTimeout(refresh, 5000);
       }
     }
 
@@ -73,7 +101,7 @@ export default function StatementImporter() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, []);
+  }, [expire]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -87,14 +115,19 @@ export default function StatementImporter() {
       const received = await uploadStatement(file, account, year);
 
       setMessage(
-        received.status === "received"
+        (received.status === "received"
           ? "Arquivo recebido. Acompanhe o processamento abaixo."
-          : "Este arquivo já foi recebido. Consulte o resultado abaixo.",
+          : "Este arquivo já foi recebido. Consulte o resultado abaixo.") +
+          // dispatch "pending": a API guardou o arquivo, mas o Airflow não aceitou
+          // o disparo; a DAG raw_to_silver busca pendentes quando voltar.
+          (received.dispatch === "pending"
+            ? " O processamento ainda não começou porque o serviço de processamento não respondeu; ele será retomado automaticamente quando o serviço estiver disponível."
+            : ""),
       );
 
       setImports(await listImports());
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Falha no envio.");
+      handleError(e, "Falha no envio.");
     } finally {
       setBusy(false);
     }
@@ -113,11 +146,7 @@ export default function StatementImporter() {
       setMessage("Reprocessamento solicitado.");
       setImports(await listImports());
     } catch (e) {
-      setError(
-        e instanceof Error
-          ? e.message
-          : "Falha ao solicitar reprocessamento.",
-      );
+      handleError(e, "Falha ao solicitar reprocessamento.");
     } finally {
       setBusy(false);
     }
@@ -133,7 +162,7 @@ export default function StatementImporter() {
       setRows(await getImportTransactions(id));
       setSelected(id);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Falha na consulta.");
+      handleError(e, "Falha na consulta.");
     } finally {
       setBusy(false);
     }
@@ -225,9 +254,13 @@ export default function StatementImporter() {
       )}
 
       <h3>Suas importações</h3>
-
-      {!imports.length && <p>Nenhum arquivo recebido.</p>}
-
+      {listError && (
+        <p className="message error-message" role="alert">
+          {listError}
+        </p>
+      )}
+      {!loaded && !listError && <p role="status">Carregando importações…</p>}
+      {loaded && !imports.length && <p>Nenhum arquivo recebido.</p>}
       <ul className="import-list">
         {imports.map((item) => (
           <li key={item.import_id}>
