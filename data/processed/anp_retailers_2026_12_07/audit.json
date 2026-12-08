@@ -1,0 +1,11 @@
+{
+  "obtidos": 45868,
+  "sem_evidencia_ou_ambiguos": 11264,
+  "duplicados": 6165,
+  "mantidos": 28439,
+  "por_categoria": {
+    "TRANSPORTE": 28439
+  },
+  "fonte": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/arquivos-dados-cadastrais-dos-revendedores-varejistas-de-combustiveis-automotivos/dados-cadastrais-revendedores-varejistas-combustiveis-automoveis.csv",
+  "bytes_transferidos": 7912957
+}

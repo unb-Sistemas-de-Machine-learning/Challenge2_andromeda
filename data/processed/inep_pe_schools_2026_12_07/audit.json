@@ -1,0 +1,13 @@
+{
+  "fonte": "https://cf.pe.gov.br/observatorio/dados/atual/referencia/escolas.parquet",
+  "escopo": "Escolas privadas ativas de Pernambuco, Censo Escolar 2025",
+  "obtidos": 9957,
+  "inativos_publicos_ou_sem_cnpj": 7864,
+  "sem_evidencia_ou_ambiguos": 264,
+  "duplicados": 215,
+  "mantidos": 1614,
+  "por_categoria": {
+    "EDUCACAO": 1614
+  },
+  "bytes_transferidos": 618202
+}

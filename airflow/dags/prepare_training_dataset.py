@@ -2,8 +2,8 @@
 
 import hashlib
 import json
-import os
 from datetime import timedelta
+from pathlib import Path
 
 import pendulum
 
@@ -12,24 +12,24 @@ from airflow.decorators import dag, task
 from airflow.operators.python import get_current_context
 
 from botocore.exceptions import ClientError
-from sqlalchemy import create_engine, text
 
-from finapp_common.ml.datasets import build_training_artifacts
+from finapp_common.ml.datasets import CATEGORY_MAP, build_training_artifacts
 from finapp_common.storage import s3_client
 
 
 BUCKET = "datasets"
 
-SOURCE_KEY = "mapped/synthetic/tx_synth_v1_mapped.csv"
+SOURCE_PATH = Path("/opt/airflow/training-source/transacoes_bancarias_15000.csv")
+SOURCE_ROOT = "raw/synthetic/transacoes_bancarias_15000"
 
-OUTPUT_ROOT = "prepared/synthetic/tx_synth_v1"
+OUTPUT_ROOT = "prepared/synthetic/tx_synth_v3"
 
 LATEST_KEY = f"{OUTPUT_ROOT}/latest.json"
 
 MAX_SOURCE_BYTES = 20 * 1024 * 1024
 
 TRAINING_DATASET = Dataset(
-    "x-finapp://datasets/training/synthetic/tx-synth-v1"
+    "x-finapp://datasets/training/synthetic/tx-synth-v3"
 )
 
 
@@ -92,50 +92,26 @@ def prepare_training_dataset():
     )
     def prepare_and_publish():
 
-        # 1. Consulta as categorias ativas do catálogo oficial.
-        engine = create_engine(
-            os.environ["PIPELINE_DB_URL"],
-            pool_pre_ping=True,
-        )
+        # Este experimento preserva as sete categorias do CSV de origem.
+        # O catálogo operacional usa outra taxonomia e não define esses rótulos.
+        allowed_categories = set(CATEGORY_MAP.values())
 
-        try:
-            with engine.connect() as conn:
-                allowed_categories = set(
-                    conn.execute(
-                        text("""
-                            SELECT code
-                            FROM ops.categories
-                            WHERE is_active = TRUE
-                        """)
-                    ).scalars()
-                )
-        finally:
-            engine.dispose()
-
-        # 2. Busca o dataset mapeado no MinIO.
+        # 2. Lê o CSV versionado no repositório e preserva o original no S3.
         storage = s3_client()
-
-        obj = storage.get_object(
-            Bucket=BUCKET,
-            Key=SOURCE_KEY,
-        )
-
-        try:
-            content = obj["Body"].read(
-                MAX_SOURCE_BYTES + 1
-            )
-        finally:
-            obj["Body"].close()
+        content = SOURCE_PATH.read_bytes()
 
         if len(content) > MAX_SOURCE_BYTES:
             raise ValueError(
                 "Dataset excede o limite de tamanho permitido."
             )
+        source_sha = hashlib.sha256(content).hexdigest()
+        source_key = f"{SOURCE_ROOT}/{source_sha}.csv"
+        put_immutable(storage, source_key, content)
 
         # 3. Valida e prepara os conjuntos.
         artifacts, manifest = build_training_artifacts(
             content=content,
-            source_key=SOURCE_KEY,
+            source_key=source_key,
             allowed_categories=allowed_categories,
             seed=42,
         )

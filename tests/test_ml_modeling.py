@@ -1,5 +1,8 @@
 import unittest
+import tempfile
+from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 
@@ -10,6 +13,7 @@ from finapp_common.ml.modeling import (
     collapse_by_group,
     normalize_group_key,
 )
+from finapp_common.ml.inference import suggest_category
 
 
 class TransactionTextFeaturesTests(unittest.TestCase):
@@ -21,7 +25,7 @@ class TransactionTextFeaturesTests(unittest.TestCase):
             "Cinemark Shopping", "Cinema Estação",
         ]
         amounts = [100.0, 110.0, 300.0, 320.0, 40.0, 45.0, 70.0, 80.0]
-        categories = ["SAUDE", "SAUDE", "EDUCACAO", "EDUCACAO", "ALIMENTACAO", "ALIMENTACAO", "LAZER_CULTURA", "LAZER_CULTURA"]
+        categories = ["SAUDE", "SAUDE", "EDUCACAO", "EDUCACAO", "ALIMENTACAO", "ALIMENTACAO", "LAZER", "LAZER"]
         rows = []
         for description, amount, category in zip(descriptions, amounts, categories):
             rows.extend([
@@ -31,7 +35,7 @@ class TransactionTextFeaturesTests(unittest.TestCase):
         self.frame = pd.DataFrame(rows)
 
     def test_combined_transformer_and_pipeline(self):
-        X = self.frame[["description_norm", "amount"]]
+        X = self.frame[["description_norm"]]
         y = self.frame["category"]
         pipeline = build_model(candidate_specs()[3])
         pipeline.fit(X, y)
@@ -41,22 +45,40 @@ class TransactionTextFeaturesTests(unittest.TestCase):
         self.assertEqual(probabilities.shape, (len(X), len(set(y))))
         self.assertTrue(np.isfinite(probabilities).all())
 
-    def test_amount_feature_supports_signed_values(self):
-        X = self.frame[["description_norm", "amount"]].copy()
-        X.loc[X.index[0], "amount"] = -25.5
-        transformer = TransactionTextFeatures(representation="char24", use_amount=True)
-        matrix = transformer.fit_transform(X)
-        self.assertEqual(matrix.shape[0], len(X))
-        self.assertTrue(np.isfinite(matrix.data).all())
+    def test_other_columns_cannot_affect_prediction(self):
+        X = self.frame[["description_norm"]]
+        model = build_model(candidate_specs()[3]).fit(X, self.frame["category"])
+        extras = X.assign(amount=-9999, date="2099-01-01", category="WRONG")
+        self.assertEqual(model.predict(X).tolist(), model.predict(extras).tolist())
+
+    def test_majority_baseline_and_recipient_inference(self):
+        X = self.frame[["description_norm"]]
+        model = build_model(candidate_specs()[0]).fit(X, self.frame["category"])
+        result = suggest_category("Mercado Bom Preço", model, "v1")
+        self.assertIn(result["categoria"], set(self.frame["category"]))
+        self.assertEqual(result["versao_modelo"], "v1")
+        self.assertTrue(result["requer_revisao"])
+        self.assertIsNone(suggest_category("  ", model, "v1")["categoria"])
+        with self.assertRaises(TypeError):
+            suggest_category(None, model, "v1")
+
+    def test_model_round_trip_preserves_predictions(self):
+        X = self.frame[["description_norm"]]
+        model = build_model(candidate_specs()[3]).fit(X, self.frame["category"])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "model.joblib"
+            joblib.dump(model, path)
+            loaded = joblib.load(path)
+            self.assertEqual(model.predict(X).tolist(), loaded.predict(X).tolist())
 
     def test_empty_description_is_rejected(self):
-        X = self.frame[["description_norm", "amount"]].copy()
+        X = self.frame[["description_norm"]].copy()
         X.loc[X.index[0], "description_norm"] = "  "
         with self.assertRaises(ValueError):
             TransactionTextFeatures().fit(X)
 
     def test_missing_contract_column_is_rejected(self):
-        X = self.frame[["description_norm"]]
+        X = self.frame[["amount"]]
         with self.assertRaises(ValueError):
             TransactionTextFeatures().fit(X)
 
