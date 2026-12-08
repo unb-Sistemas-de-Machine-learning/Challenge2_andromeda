@@ -1,16 +1,17 @@
 """Log rejected Brazilian-source experiments to local MLflow without promotion."""
-from datetime import timedelta
 import json
+from datetime import timedelta
 from pathlib import Path
 
-from airflow.decorators import dag, task
 import joblib
 import mlflow
 import mlflow.sklearn
-from mlflow.models import infer_signature
 import pandas as pd
 import pendulum
-
+from airflow.decorators import dag, task
+from mlflow.exceptions import MlflowException
+from mlflow.models import infer_signature
+from mlflow.tracking import MlflowClient
 
 ROOT = Path("/opt/airflow/candidate-models")
 MODELS = {
@@ -23,6 +24,27 @@ MODELS = {
     "cultura_viva": "recipient_synthetic_cnpj_cultura_viva_candidate",
     "mapa_cultura": "recipient_synthetic_cnpj_mapa_cultura_candidate",
 }
+
+EXPERIMENT_NAME = "finapp-recipient-brazilian-source-evaluations"
+
+
+def get_or_create_experiment_id(client):
+    experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
+
+    if experiment is not None:
+        return experiment.experiment_id
+
+    try:
+        return client.create_experiment(EXPERIMENT_NAME)
+    except MlflowException as exc:
+        if exc.error_code != "RESOURCE_ALREADY_EXISTS":
+            raise
+
+        experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
+        if experiment is None:
+            raise RuntimeError("Experimento não encontrado após criação concorrente.")
+
+        return experiment.experiment_id
 
 
 @dag(
@@ -44,11 +66,43 @@ def log_brazilian_source_evaluations():
             raise ValueError("Metadados de fonte inconsistentes")
         if summary["privacy"] != "aggregates_only_no_recipient_rows":
             raise ValueError("A avaliação não foi sanitizada")
+        client = MlflowClient()
+        experiment_id = get_or_create_experiment_id(client)
+
+        existing_runs = client.search_runs(
+            experiment_ids=[experiment_id],
+            filter_string=f"tags.source = '{source}'",
+            max_results=10,
+        )
+
+        if existing_runs:
+            if (
+                len(existing_runs) == 1
+                and existing_runs[0].info.status == "FINISHED"
+                and existing_runs[0].data.tags.get("decision") == "rejected"
+                and existing_runs[0].data.tags.get("production_activated") == "false"
+            ):
+                existing = existing_runs[0]
+                return {
+                    "source": source,
+                    "run_id": existing.info.run_id,
+                    "experiment_id": experiment_id,
+                    "decision": "rejected",
+                    "already_logged": True,
+                }
+
+            raise RuntimeError(
+                f"Já existem runs que precisam de revisão para a fonte {source}."
+            )
+
         model = joblib.load(directory / "model.joblib")
         example = pd.DataFrame({"description_norm": ["Pizzaria Central", "Clinica Vida"]})
         expected = model.predict(example)
-        mlflow.set_experiment("finapp-recipient-brazilian-source-evaluations")
-        with mlflow.start_run(run_name=f"source-{source}-rejected") as run:
+
+        with mlflow.start_run(
+            experiment_id=experiment_id,
+            run_name=f"source-{source}-rejected",
+        ) as run:
             mlflow.set_tags({"source": source, "decision": "rejected", "production_activated": "false", "evaluation": "exploratory_previously_inspected", "private_data": "aggregate_metrics_only"})
             mlflow.log_params({"source_version": summary["source_version"], "added_names": summary["added_names"], "seed": 42, "base_model": "finapp-recipient-synthetic-cnpj-candidate/1"})
             for prefix, key in [
@@ -66,7 +120,13 @@ def log_brazilian_source_evaluations():
         loaded = mlflow.sklearn.load_model(f"runs:/{run_id}/model")
         if loaded.predict(example).tolist() != expected.tolist():
             raise ValueError("Previsões divergentes após recarregar o modelo")
-        return {"source": source, "run_id": run_id, "decision": "rejected"}
+        return {
+            "source": source,
+            "run_id": run_id,
+            "experiment_id": experiment_id,
+            "decision": "rejected",
+            "already_logged": False,
+        }
 
     for source in MODELS:
         log_source.override(task_id=f"log_{source}")(source)
