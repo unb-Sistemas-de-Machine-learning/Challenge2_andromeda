@@ -16,7 +16,7 @@ import {
   remaining,
   type GoalStatus,
 } from "@/lib/goals";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import type { MonthKey } from "@/mocks/dashboard/types";
 import type { AccumulationGoal, LimitGoal } from "@/mocks/goals/types";
 
@@ -182,7 +182,7 @@ export function AccumulationGoalCard({
                   );
                 })}
               </ul>
-              <TextLink href={`${routes.economia}#simulacao`}>Ver simulação em Economia</TextLink>
+              <TextLink href={`${demoRoutes.economia}#simulacao`}>Ver simulação em Economia</TextLink>
             </>
           ) : (
             <p className={`t-small ${styles.secondary}`}>

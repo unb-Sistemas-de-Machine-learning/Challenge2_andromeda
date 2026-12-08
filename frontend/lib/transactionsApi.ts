@@ -27,7 +27,18 @@ function summary(imports: ImportResponse[], ready: number, months: MonthKey[]): 
   return `${count} (${periodShortLabel(months)})`;
 }
 
-export async function fetchTransactionsDataset(): Promise<TransactionsDataset> {
+export interface ImportedTransactions {
+  imports: ImportResponse[];
+  // Importações já processadas (com lançamentos disponíveis).
+  readyCount: number;
+  transactions: Transaction[];
+  // Meses com lançamentos, em ordem crescente.
+  months: MonthKey[];
+}
+
+// Lançamentos reais do usuário, sem repetir o mesmo transaction_id. Também é a
+// base do Dashboard (lib/dashboardApi.ts).
+export async function fetchImportedTransactions(): Promise<ImportedTransactions> {
   const imports = await listImports();
   const ready = imports.filter((item) => READY_STATUSES.has(item.status));
   const batches = await Promise.all(
@@ -54,12 +65,17 @@ export async function fetchTransactionsDataset(): Promise<TransactionsDataset> {
 
   const transactions = [...byId.values()];
   const months = [...new Set(transactions.map((item) => item.date.slice(0, 7) as MonthKey))].sort();
+  return { imports, readyCount: ready.length, transactions, months };
+}
+
+export async function fetchTransactionsDataset(): Promise<TransactionsDataset> {
+  const { imports, readyCount, transactions, months } = await fetchImportedTransactions();
   const span = months.length > 1 ? [months[0], months[months.length - 1]] : months;
 
   return {
     // "Mês atual" do filtro: o mês mais recente com lançamentos importados.
     currentMonth: months[months.length - 1] ?? currentMonthKey(),
-    importSummary: summary(imports, ready.length, span),
+    importSummary: summary(imports, readyCount, span),
     transactions,
   };
 }

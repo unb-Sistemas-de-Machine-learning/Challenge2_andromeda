@@ -55,7 +55,7 @@ function ProductPreview() {
       </div>
 
       <div className={styles.alertItem}>
-        <IconTile icon="alert-triangle" tone="danger" />
+        <IconTile icon="alert-triangle" tone="subtle" />
         <div className={styles.alertContent}>
           <div className={styles.alertTop}>
             <p className={`t-small-strong ${styles.alertTitle}`}>{alert.title}</p>
@@ -102,6 +102,8 @@ function ProductPanel() {
         </ul>
         <ProductPreview />
       </div>
+
+      <p className={`t-caption ${styles.footer}`}>{authPitch.footer}</p>
     </aside>
   );
 }

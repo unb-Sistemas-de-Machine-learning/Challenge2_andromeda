@@ -49,8 +49,13 @@ export default function KpiCard({
       </div>
       <p className="t-kpi">{formatCurrency(value)}</p>
       <div className={`t-small ${styles.kpiComparison}`}>
-        {change === null || previous === null ? (
+        {previous === null ? (
           <span>{emptyComparison}</span>
+        ) : change === null ? (
+          // Período anterior zerado: não há variação percentual, só o valor.
+          <span>
+            vs. {previousLabel}: {formatCurrency(previous)}
+          </span>
         ) : (
           <>
             <span className={`t-label ${styles.delta} ${styles[`delta-${sentiment}`]}`}>

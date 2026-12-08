@@ -2,7 +2,7 @@
 // Financeiro, do Dashboard e da Economia para manter os mesmos valores.
 
 import { formatCurrency } from "@/lib/format";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import { impactOf, simulate } from "@/lib/savings";
 import { filledDashboard } from "@/mocks/dashboard/filled";
 import type { MonthKey } from "@/mocks/dashboard/types";
@@ -75,7 +75,7 @@ const delivery: LimitGoal = {
         text: `Oportunidade de economia ligada a este limite: reduzir o delivery em 20% (≈ ${formatCurrency(
           impactOf(deliveryOpportunity, 0.2),
         )}/mês). Gasto calculado a partir dos extratos.`,
-        href: `${routes.economia}#oportunidades`,
+        href: `${demoRoutes.economia}#oportunidades`,
       }
     : null,
 };

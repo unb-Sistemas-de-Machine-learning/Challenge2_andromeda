@@ -124,6 +124,8 @@ export interface TransactionsData {
   monthLabel: string;
   // Lista resumida, da mais recente para a mais antiga.
   items: TransactionItem[];
+  // Dados reais: lançamentos do mês ainda sem categoria (Gold sem predição).
+  pendingClassification?: number;
 }
 
 export interface RecommendationItem {
@@ -182,3 +184,24 @@ export interface EmptyDashboard {
 }
 
 export type DashboardData = PopulatedDashboard | EmptyDashboard;
+
+// Dashboard com dados reais (GET /imports e /imports/{id}/transactions): só o
+// que pode ser calculado a partir dos lançamentos importados. Alertas,
+// recorrências, objetivo e recomendações ainda não têm API.
+export interface RealDashboard {
+  state: "real";
+  greeting: string;
+  monthlyTotals: MonthlyTotals[];
+  currentMonth: MonthKey;
+  availablePeriods: PeriodKey[];
+  periodNote?: string;
+  evolution: EvolutionChart | EvolutionNotice;
+  // Despesas do mês atual por categoria classificada (vazio sem a Gold).
+  categories: CategorySpending[];
+  // Há pelo menos um lançamento com categoria vinda da API.
+  hasCategories: boolean;
+  // Despesas do mês atual ainda sem categoria (fora do cartão de categorias).
+  uncategorizedExpenses: number;
+  transactions: TransactionsData;
+  disclaimer: string;
+}

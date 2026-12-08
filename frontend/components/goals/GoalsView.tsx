@@ -10,6 +10,7 @@ import StatePanel from "@/components/ui/StatePanel";
 import { DisclaimerFooter, Skeleton } from "@/components/ui/primitives";
 import { formatCurrency } from "@/lib/format";
 import { statusOf, summarize } from "@/lib/goals";
+import { demoProfileHref } from "@/lib/profile";
 import { routes } from "@/lib/routes";
 import type { GoalsDataset, GoalsState } from "@/mocks/goals/types";
 
@@ -70,7 +71,7 @@ export default function GoalsView({
 
   const empty = status === "pronto" && data.goals.length === 0;
   const editButton = (
-    <ButtonLink href={routes.perfilEditar} icon="pencil">
+    <ButtonLink href={demoProfileHref(routes.perfilEditar)} icon="pencil">
       Editar objetivos no perfil
     </ButtonLink>
   );
@@ -105,7 +106,7 @@ export default function GoalsView({
         <StatePanel
           icon="target"
           title="Você ainda não definiu objetivos"
-          actions={<ButtonLink href={routes.perfilEditar}>Definir objetivos no perfil</ButtonLink>}
+          actions={<ButtonLink href={demoProfileHref(routes.perfilEditar)}>Definir objetivos no perfil</ButtonLink>}
         >
           Objetivos são definidos no Perfil financeiro. Depois de salvos, o progresso aparece aqui e
           é atualizado a cada importação de extrato.

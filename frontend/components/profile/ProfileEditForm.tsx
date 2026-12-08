@@ -24,6 +24,7 @@ import {
   applyDraft,
   changedSections,
   debtMeta,
+  demoProfileHref,
   expenseMeta,
   joinLabels,
   moneyToInput,
@@ -144,12 +145,12 @@ export default function ProfileEditForm() {
     if (Object.keys(errors).length > 0) return;
     setProfile(applyDraft(profile, draft));
     setNotice("Perfil atualizado. As próximas análises e recomendações usarão as novas informações.");
-    router.push(routes.perfil);
+    router.push(demoProfileHref(routes.perfil));
   }
 
   function handleCancel() {
     if (dirty && !window.confirm("Descartar as alterações não salvas?")) return;
-    router.push(routes.perfil);
+    router.push(demoProfileHref(routes.perfil));
   }
 
   const errorCount = visibleErrors.length;

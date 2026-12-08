@@ -8,7 +8,7 @@ import DataNotice from "@/components/ui/DataNotice";
 import Icon from "@/components/ui/Icon";
 import { IconTile } from "@/components/ui/primitives";
 import { formatCurrency, formatPercent } from "@/lib/format";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import type { RecurringData, RecurringItem } from "@/mocks/dashboard/types";
 
 import styles from "./dashboard.module.css";
@@ -51,7 +51,7 @@ export default function RecurringCard({
         <CardHeader
           title="Recorrentes e assinaturas"
           subtitle={data.subtitle}
-          action={{ label: "Ver todas", href: routes.recorrentes }}
+          action={{ label: "Ver todas", href: demoRoutes.recorrentes }}
         />
         <DataNotice {...data.notice} />
         <RecurringList items={data.items} />
@@ -76,7 +76,7 @@ export default function RecurringCard({
       <CardHeader
         title="Recorrentes e assinaturas"
         subtitle={data.subtitle}
-        action={{ label: "Ver todas", href: routes.recorrentes }}
+        action={{ label: "Ver todas", href: demoRoutes.recorrentes }}
       />
 
       <div className={styles.total}>

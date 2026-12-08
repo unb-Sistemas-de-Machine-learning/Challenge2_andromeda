@@ -20,6 +20,7 @@ import {
   sortByAverage,
   suggestionToItem,
 } from "@/lib/recurring";
+import { demoProfileHref } from "@/lib/profile";
 import { routes } from "@/lib/routes";
 import type {
   RecurringDataset,
@@ -224,7 +225,7 @@ export default function RecurringView({
             <Icon name="info" size={14} />
             <span>
               Enquanto não houver histórico suficiente, usamos os valores do seu perfil. Eles podem
-              ser editados em <Link href={routes.perfil}>Perfil financeiro</Link>.
+              ser editados em <Link href={demoProfileHref(routes.perfil)}>Perfil financeiro</Link>.
             </span>
           </p>
         </Card>

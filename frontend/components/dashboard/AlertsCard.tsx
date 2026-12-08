@@ -4,7 +4,7 @@ import DataNotice from "@/components/ui/DataNotice";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { IconTile } from "@/components/ui/primitives";
 import { formatDateShort } from "@/lib/format";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import type { AlertItem, AlertLevel, Notice } from "@/mocks/dashboard/types";
 
 import styles from "./dashboard.module.css";
@@ -80,7 +80,7 @@ export default function AlertsCard({
 
       {pendingAnalyses && <DataNotice {...pendingAnalyses} />}
 
-      <TextLink href={routes.alertas}>
+      <TextLink href={demoRoutes.alertas}>
         Ver central de alertas ({pendingCount})
       </TextLink>
     </Card>

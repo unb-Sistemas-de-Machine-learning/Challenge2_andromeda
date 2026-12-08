@@ -139,13 +139,11 @@
   gap: var(--space-8);
 }
 
+/* Variação só com a cor do texto: o selo "Atenção" já é o destaque do painel. */
 .delta {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-6);
-  border-radius: var(--radius-full);
-  background: var(--color-status-danger-bg);
   color: var(--color-status-danger-fg);
 }
 
@@ -193,6 +191,10 @@
   align-items: center;
   gap: 2px var(--space-4);
   color: var(--color-text-tertiary);
+}
+
+.footer {
+  color: var(--color-text-on-brand-muted);
 }
 
 /* Painel do formulário */

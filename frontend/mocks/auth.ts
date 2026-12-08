@@ -10,6 +10,7 @@ export const authPitch = {
     "Alertas de gastos atípicos e possíveis cobranças duplicadas",
     "Sugestões de economia com a explicação de cada cálculo",
   ],
+  footer: "Sistemas de Machine Learning · UnB · 2026/2",
 };
 
 export const authPreview = {
