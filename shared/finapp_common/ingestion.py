@@ -313,17 +313,20 @@ def classified_transactions_for_import(conn, import_id):
         text(
             """
             SELECT DISTINCT
-                v.transaction_id,
-                v.tx_date AS data,
-                v.description_norm AS nome,
-                v.amount AS valor,
+                s.transaction_id,
+                s.tx_date AS data,
+                s.description_norm AS nome,
+                s.method,
+                s.description,
+                s.amount AS valor,
                 v.category AS categoria
             FROM silver.import_transactions AS m
+            JOIN silver.transactions AS s USING (transaction_id)
             JOIN gold.transaction_category_current AS v USING (transaction_id)
             JOIN ops.imports AS i ON i.import_id = m.import_id
             WHERE m.import_id = :id
               AND i.silver_completed_at IS NOT NULL
-            ORDER BY v.tx_date, v.transaction_id
+            ORDER BY s.tx_date, s.transaction_id
             """
         ),
         {"id": UUID(str(import_id))},
