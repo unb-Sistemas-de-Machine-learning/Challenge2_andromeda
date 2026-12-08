@@ -7,6 +7,7 @@ from app.models.ops import (
     CategoryCorrection,
     ImportRecord,
     Profile,
+    ProfileAssessment,
     User,
 )
 from app.models.silver import ImportTransaction, Transaction
@@ -14,6 +15,7 @@ from app.models.silver import ImportTransaction, Transaction
 __all__ = [
     "User",
     "Profile",
+    "ProfileAssessment",
     "ImportRecord",
     "CategoryCorrection",
     "AlertState",

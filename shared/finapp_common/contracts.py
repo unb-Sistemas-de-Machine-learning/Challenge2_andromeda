@@ -5,12 +5,13 @@ import json
 import unicodedata
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = 1
-SILVER_DATASET_URI = "x-finapp://silver/transactions/v1"
+CONTRACT_VERSION = 2
+SILVER_DATASET_URI = "x-finapp://silver/transactions/v2"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
 
@@ -24,7 +25,21 @@ class GoldInput(BaseModel):
     data: date
     nome: str = Field(min_length=1)
     valor: Decimal = Field(max_digits=14, decimal_places=2, allow_inf_nan=False)
+    description: str = Field(min_length=1)
+    method: str | None = None
     categoria: None = None
+
+
+class GoldPrediction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    transaction_id: UUID
+    category: str = Field(pattern=r"^[A-Z][A-Z0-9_]*$")
+    confidence: float | None = Field(default=None, ge=0, le=1, allow_inf_nan=False)
+    model_name: str = Field(min_length=1, max_length=255)
+    model_version: str = Field(min_length=1, max_length=255)
+    label_source: Literal["model", "rule"] = "model"
+    pipeline_run_id: str = Field(min_length=1, max_length=255)
 
 
 def normalized_name(value):
@@ -47,6 +62,7 @@ def transaction_hash(account_key, row):
             "content",
             account_key,
             row.data.isoformat(),
+            normalized_name(getattr(row, "method", None) or "").casefold(),
             normalized_name(row.destinatario).casefold(),
             format(row.valor, ".2f"),
         ]

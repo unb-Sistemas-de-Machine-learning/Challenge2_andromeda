@@ -1,0 +1,389 @@
+/* Economia (Figma 119:343: T14, sete estados) */
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.brand {
+  color: var(--color-text-brand);
+}
+
+.negative {
+  color: var(--color-status-danger-fg);
+}
+
+/* Aviso do cenário hipotético (C33) */
+.hypothetical {
+  color: var(--color-status-warning-fg);
+}
+
+/* Totals (Figma 119:463) */
+
+.totals {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+/* Oportunidades (Opportunity Row, Figma 115:528) */
+
+.simulation,
+.allocation {
+  gap: var(--space-16);
+}
+
+.opportunitiesCard {
+  gap: var(--space-12);
+}
+
+.opportunityList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opportunity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.rank {
+  flex-shrink: 0;
+  padding: var(--space-6) 11px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.opportunityContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.opportunityTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  color: var(--color-text-primary);
+}
+
+.figure {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* Simulação + Alocação */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.columnsSingle {
+  grid-template-columns: 440px;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.overline {
+  padding: 0;
+  color: var(--color-text-tertiary);
+}
+
+/* O gap do flex não se aplica ao legend. */
+.fieldset > legend {
+  margin-bottom: var(--space-16);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-primary);
+}
+
+.result > div {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.goalEffect {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.goalEffectText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.stackedBar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.stackedBar > span {
+  flex-basis: 0;
+}
+
+.allocationList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.allocationList > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+}
+
+.allocationText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.allocationValue {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* Form Alert Warning: sem sugestão de alocação (saldo ≤ 0) */
+.noAllocation {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-status-warning-bg);
+  color: var(--color-text-primary);
+}
+
+.noAllocation > :first-child {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-status-warning-fg);
+}
+
+.noAllocation > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.disclaimerBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.disclaimerBox > :first-child {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-icon-default);
+}
+
+/* Recomendações (Recommendation Card, Figma 11:297) */
+
+.recommendationRow {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-16);
+}
+
+.recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.recommendation-economia {
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-brand-subtle);
+}
+
+.recommendationHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.recommendationHeader > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.basis {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.basis > :first-child {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.feedbackButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.feedbackSelected {
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+/* Responsividade */
+
+@media (max-width: 1199px) {
+  .columns,
+  .columnsSingle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opportunity {
+    flex-wrap: wrap;
+  }
+
+  .opportunityContent {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .figure {
+    flex: 1 1 0;
+    align-items: flex-start;
+  }
+
+  .recommendationRow {
+    grid-auto-flow: row;
+  }
+}
+
+@media (max-width: 479px) {
+  .totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

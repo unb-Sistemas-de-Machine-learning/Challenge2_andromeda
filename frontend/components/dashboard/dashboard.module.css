@@ -1,0 +1,986 @@
+/* Layout do Dashboard (Figma 14:116) */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+/* Evolução + Alertas e Transações + Recomendações: 720 / 384 no Figma. */
+.rowWide {
+  display: grid;
+  grid-template-columns: minmax(0, 15fr) minmax(0, 8fr);
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.rowThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.brandText {
+  color: var(--color-text-brand);
+}
+
+.emptyText {
+  padding: var(--space-16) 0;
+  color: var(--color-text-tertiary);
+}
+
+/* Filtro de período */
+
+.periodFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+}
+
+.periodRange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-icon-default);
+}
+
+.periodRange strong {
+  color: var(--color-text-primary);
+}
+
+.customRange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+/* Select compacto (Category select do Figma) */
+
+.select {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.select select {
+  appearance: none;
+  padding: var(--space-6) 36px var(--space-6) var(--space-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.select select:focus-visible {
+  border-color: var(--color-border-brand);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.select > .selectIcon {
+  position: absolute;
+  right: var(--space-12);
+  color: var(--color-icon-default);
+  pointer-events: none;
+}
+
+/* KPI Card (Figma 11:69) */
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.kpiHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.kpiLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.kpiComparison {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-tertiary);
+}
+
+.kpiBrand {
+  border-color: var(--color-bg-brand);
+  background: var(--color-bg-brand);
+  box-shadow: var(--elevation-raised);
+  color: var(--color-text-on-brand);
+}
+
+.kpiBrand .kpiLabel,
+.kpiBrand .kpiComparison {
+  color: var(--color-text-on-brand-muted);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-full);
+}
+
+.delta-positive {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
+}
+
+.delta-negative {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+.delta-neutral {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+}
+
+/* Resumo de recomendações (Figma 19:610) */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--color-border-brand);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-brand-subtle);
+}
+
+.summaryLabel {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-icon-brand);
+}
+
+.summaryLabelText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.summaryLabelText > :first-child {
+  color: var(--color-text-primary);
+}
+
+.summaryItem {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-default);
+  transition: border-color 0.15s ease;
+}
+
+.summaryItem:hover {
+  border-color: var(--color-border-brand);
+}
+
+.summaryItemText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.summaryItemText > :last-child {
+  color: var(--color-text-primary);
+}
+
+.summaryImpact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.summaryPending {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.summaryPending > .pendingIcon {
+  color: var(--color-icon-default);
+}
+
+/* Evolução do consumo (Figma 14:327) */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  color: var(--color-text-secondary);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.swatch {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.chart {
+  display: flex;
+  gap: var(--space-8);
+  --plot-height: 332px;
+  --plot-inset: 20px;
+}
+
+.yAxis {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 52px;
+  height: calc(var(--plot-height) + 8px);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.plotArea {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.plot {
+  position: relative;
+  height: var(--plot-height);
+}
+
+.gridline {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-chart-grid);
+}
+
+.lines {
+  position: absolute;
+  top: 0;
+  right: var(--plot-inset);
+  bottom: 0;
+  left: var(--plot-inset);
+  width: calc(100% - 2 * var(--plot-inset));
+  height: 100%;
+  overflow: visible;
+}
+
+.point {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 1.5px solid var(--color-chart-expense);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  transform: translate(-50%, -50%);
+}
+
+/* Área de toque maior que o ponto visível. */
+.point::before {
+  position: absolute;
+  inset: -10px;
+  content: "";
+}
+
+.pointCurrent {
+  width: 10px;
+  height: 10px;
+  background: var(--color-chart-expense);
+}
+
+.pointActive {
+  box-shadow: 0 0 0 4px rgba(19, 102, 94, 0.18);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-brand-strong);
+  color: var(--color-text-on-brand-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip strong {
+  color: var(--color-text-on-brand);
+  font-weight: 600;
+}
+
+.xAxis {
+  position: relative;
+  height: 16px;
+  color: var(--color-text-tertiary);
+}
+
+.xLabel {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.xLabelCurrent {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.insight {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+  color: var(--color-icon-brand);
+}
+
+.insight p {
+  flex: 1;
+  color: var(--color-text-secondary);
+}
+
+.noticeArea {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 360px;
+}
+
+/* Alertas (Figma 14:389) */
+
+.alertsCard {
+  gap: var(--space-12);
+}
+
+.alertList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.alertItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.alertContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.alertTop {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.alertTop > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.alertMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-4);
+  color: var(--color-text-tertiary);
+}
+
+/* Gastos por categoria (Figma 15:291) */
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.categoryRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  margin: 0 calc(-1 * var(--space-6));
+  padding: var(--space-4) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  box-sizing: content-box;
+}
+
+.categoryRow:hover,
+.categoryRowSelected {
+  background: var(--color-bg-subtle);
+}
+
+.categoryTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.categoryName {
+  flex: 1;
+  min-width: 0;
+}
+
+.categoryPercent {
+  width: 44px;
+  color: var(--color-text-tertiary);
+  text-align: right;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-tertiary);
+}
+
+/* Recorrentes e assinaturas (Figma 15:357) */
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.totalValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
+.recurringList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.recurringRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.recurringText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-status-info-bg);
+}
+
+.suggestionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-status-info-fg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.statusLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.statusLine > .statusIcon {
+  color: var(--color-status-success-fg);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+.profileTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Objetivo principal (Figma 15:436) */
+
+.goal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.goalText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.progressMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.contributions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.contributions dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.contributions dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.contributions dt {
+  color: var(--color-text-secondary);
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+.status > .statusIcon {
+  margin-top: 1px;
+}
+
+.status-success {
+  background: var(--color-status-success-bg);
+}
+
+.status-success > .statusIcon {
+  color: var(--color-status-success-fg);
+}
+
+.status-info {
+  background: var(--color-status-info-bg);
+}
+
+.status-info > .statusIcon {
+  color: var(--color-status-info-fg);
+}
+
+/* Últimas transações (Figma 15:469) */
+
+.transactionsCard {
+  gap: var(--space-12);
+  scroll-margin-top: var(--space-24);
+}
+
+.callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+.callout > p {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.callout-warning {
+  background: var(--color-status-warning-bg);
+}
+
+.callout-warning > .calloutIcon {
+  color: var(--color-status-warning-fg);
+}
+
+.callout-success {
+  background: var(--color-status-success-bg);
+}
+
+.callout-success > .calloutIcon {
+  color: var(--color-status-success-fg);
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th {
+  padding: var(--space-8);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-tertiary);
+  text-align: left;
+}
+
+.table th:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.table th:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.table td {
+  padding: var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--color-border-default);
+  vertical-align: middle;
+}
+
+/* Espaço de 12px entre o cabeçalho e a primeira linha, como no Figma. */
+.table tbody tr:first-child td {
+  border-top: 12px solid transparent;
+}
+
+.colDate {
+  width: 72px;
+  color: var(--color-text-secondary);
+}
+
+.colCategory {
+  width: 256px;
+}
+
+.colAmount {
+  width: 136px;
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.description > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.categoryCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.positive {
+  color: var(--color-text-positive);
+}
+
+.reviewForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Recomendações (Figma 15:540) */
+
+.recommendationsCard {
+  gap: var(--space-12);
+  scroll-margin-top: var(--space-24);
+}
+
+.recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.recommendation-economia {
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-brand-subtle);
+}
+
+.recommendationHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.recommendationHeader > p {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-brand);
+}
+
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.basis {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-default);
+}
+
+.basis p {
+  flex: 1;
+  color: var(--color-text-secondary);
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.feedbackButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.feedbackButtons .feedbackSelected {
+  border-color: var(--color-border-brand);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+/* Responsividade */
+
+@media (max-width: 1199px) {
+  .rowWide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowThree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .kpis,
+  .rowThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .chart {
+    --plot-height: 220px;
+    --plot-inset: 12px;
+  }
+
+  .yAxis {
+    width: 44px;
+  }
+
+  .noticeArea {
+    min-height: 0;
+  }
+
+  /* Resumo de recomendações: o impacto desce para baixo do título. */
+  .summaryItem {
+    flex-wrap: wrap;
+    row-gap: var(--space-4);
+  }
+
+  .summaryItem > :last-child {
+    order: 2;
+  }
+
+  .summaryImpact {
+    flex-direction: row;
+    flex-basis: 100%;
+    order: 3;
+    align-items: baseline;
+    gap: var(--space-6);
+    padding-left: 44px;
+  }
+
+  /* A tabela vira lista: data e valor na primeira linha, categoria abaixo. */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date description amount"
+      ". category category";
+    gap: var(--space-6) var(--space-12);
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .table td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .table td:nth-child(1) {
+    grid-area: date;
+  }
+
+  .table td:nth-child(2) {
+    grid-area: description;
+  }
+
+  .table td:nth-child(3) {
+    grid-area: category;
+  }
+
+  .table td:nth-child(4) {
+    grid-area: amount;
+  }
+}

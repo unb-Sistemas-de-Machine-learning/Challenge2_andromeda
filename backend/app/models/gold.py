@@ -11,6 +11,7 @@ from sqlalchemy import (
     Integer,
     REAL,
     Text,
+    UniqueConstraint,
     text,
 )
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
@@ -30,6 +31,12 @@ class TransactionCategory(Base):
             "idx_gold_transaction_category",
             "transaction_id",
             text("predicted_at DESC"),
+        ),
+        UniqueConstraint(
+            "transaction_id",
+            "model_name",
+            "model_version",
+            name="uq_gold_transaction_model_version",
         ),
         {"schema": "gold"},
     )

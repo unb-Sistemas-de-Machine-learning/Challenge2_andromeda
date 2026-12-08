@@ -9,6 +9,7 @@ class TransacaoIn(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, from_attributes=True)
 
     destinatario: str = Field(min_length=1, max_length=255)
+    method: str | None = Field(default=None)
     valor: Decimal = Field(max_digits=15, decimal_places=2, allow_inf_nan=False)
     data: date
     source_id: str | None = Field(default=None, max_length=255, exclude=True)

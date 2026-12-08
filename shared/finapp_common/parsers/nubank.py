@@ -102,6 +102,7 @@ def extract(document, content):
         try:
             result.append(
                 TransacaoIn(
+                    method=" ".join(pending["operation"]),
                     destinatario=recipient(pending["description"]),
                     data=current_date,
                     valor=pending["amount"] * sign,

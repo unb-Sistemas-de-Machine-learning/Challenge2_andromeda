@@ -7,5 +7,6 @@ class CatalogItemOut(BaseModel):
     code: str
     name: str
     description: str | None
+    category_type: str
     display_order: int
     is_active: bool

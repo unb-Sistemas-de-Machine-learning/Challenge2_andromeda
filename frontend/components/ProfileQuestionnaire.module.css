@@ -1,0 +1,383 @@
+/* Questionário de perfil. Usa apenas tokens do Design System (.app-theme). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+/* Título em cima; perfil e histórico logo abaixo, dividindo a largura ao meio */
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.headerArea {
+  min-width: 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.summary > * {
+  min-width: 0;
+}
+
+@media (max-width: 719px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Card do perfil, em destaque como o saldo do dashboard */
+
+.summary .resultCard {
+  gap: var(--space-12);
+  background: var(--color-bg-brand);
+  border-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+.resultMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.resultLabel {
+  margin: 0;
+  color: var(--color-text-on-brand-muted);
+}
+
+.resultName {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cap {
+  text-transform: capitalize;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--color-text-tertiary);
+}
+
+/* Barras (percentuais e progresso) */
+
+.bar {
+  --bar-track: var(--color-chart-track);
+  --bar-fill: var(--color-bg-brand);
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  background: var(--bar-track);
+  border-radius: var(--radius-full);
+}
+
+.resultCard .bar {
+  --bar-track: rgba(255, 255, 255, 0.2);
+  --bar-fill: var(--color-text-on-brand-muted);
+  height: 6px;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--bar-fill);
+  border-radius: var(--radius-full);
+  transition: width 0.25s ease;
+}
+
+.percentages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.percentage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.percentageHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.percentageName {
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
+}
+
+.percentageValue {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Histórico: a lista ocupa o espaço que sobra e rola na vertical, sem
+   aumentar a altura do card (que acompanha o card do perfil). */
+
+.historyBody {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+}
+
+.historyList {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 var(--space-4) 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  padding: var(--space-12);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.historyText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.historyDate {
+  color: var(--color-text-primary);
+}
+
+.historyPrincipal {
+  color: var(--color-text-tertiary);
+  text-transform: capitalize;
+}
+
+/* Avisos */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-md);
+}
+
+.bannerText {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.banner-danger {
+  background: var(--color-status-danger-bg);
+  color: var(--color-status-danger-fg);
+}
+
+/* Perguntas */
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  scroll-margin-top: var(--space-24);
+}
+
+.questionMissing {
+  background: var(--color-status-danger-bg);
+  border-color: var(--color-status-danger-solid);
+}
+
+.questionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.questionNumber {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-bg-brand-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.questionTitle {
+  margin: 0;
+  padding-top: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-left: 40px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.option:hover {
+  background: var(--color-bg-subtle);
+}
+
+.option:focus-within {
+  border-color: var(--color-bg-brand);
+  box-shadow: var(--focus-ring);
+}
+
+.optionSelected {
+  background: var(--color-bg-brand-subtle);
+  border-color: var(--color-border-brand);
+  color: var(--color-text-primary);
+}
+
+.optionSkip {
+  color: var(--color-text-tertiary);
+}
+
+.radio {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+.optionSelected .radio {
+  border-color: var(--color-bg-brand);
+}
+
+.optionSelected .radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--color-bg-brand);
+  border-radius: var(--radius-full);
+}
+
+.option[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 599px) {
+  .options {
+    padding-left: 0;
+  }
+}
+
+/* Rodapé fixo com progresso e envio */
+
+.footer {
+  position: sticky;
+  bottom: var(--space-16);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-raised);
+}
+
+.footerProgress {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 599px) {
+  .submit {
+    width: 100%;
+  }
+}
+
+/* Carregamento */
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.skeletonBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barFill {
+    transition: none;
+  }
+}
