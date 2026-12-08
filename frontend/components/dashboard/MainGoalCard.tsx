@@ -2,7 +2,7 @@ import Card, { CardHeader } from "@/components/ui/Card";
 import Icon from "@/components/ui/Icon";
 import { IconTile, ProgressBar } from "@/components/ui/primitives";
 import { formatCurrency } from "@/lib/format";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import type { GoalData } from "@/mocks/dashboard/types";
 
 import styles from "./dashboard.module.css";
@@ -16,7 +16,7 @@ export default function MainGoalCard({ goal }: { goal: GoalData }) {
       <CardHeader
         title="Objetivo principal"
         subtitle={goal.category}
-        action={{ label: "Ver objetivos", href: routes.objetivos }}
+        action={{ label: "Ver objetivos", href: demoRoutes.objetivos }}
       />
 
       <div className={styles.goal}>

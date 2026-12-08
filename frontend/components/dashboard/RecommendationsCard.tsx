@@ -8,7 +8,7 @@ import Card, { CardHeader } from "@/components/ui/Card";
 import DataNotice from "@/components/ui/DataNotice";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { IconTile } from "@/components/ui/primitives";
-import { routes } from "@/lib/routes";
+import { demoRoutes } from "@/lib/routes";
 import type {
   RecommendationItem,
   RecommendationsData,
@@ -92,7 +92,7 @@ export default function RecommendationsCard({ data }: { data: RecommendationsDat
       <CardHeader
         title="Recomendações"
         subtitle={data.subtitle}
-        action={{ label: "Ver economia", href: routes.economia }}
+        action={{ label: "Ver economia", href: demoRoutes.economia }}
       />
       {data.pending && <DataNotice {...data.pending} />}
       {data.items.map((item) => (

@@ -16,3 +16,13 @@ export const routes = {
   economia: "/economia",
   objetivos: "/objetivos",
 } as const satisfies Record<string, string | null>;
+
+// Telas demonstrativas (?estado=), com a persona fictícia e o selo "Dados
+// demonstrativos". Os cartões do Dashboard demonstrativo levam a elas para a
+// demonstração não cair no modo real, que ainda não tem API para essas telas.
+export const demoRoutes = {
+  recorrentes: `${routes.recorrentes}?estado=lista`,
+  alertas: `${routes.alertas}?estado=pendentes`,
+  economia: `${routes.economia}?estado=visao-geral`,
+  objetivos: `${routes.objetivos}?estado=acompanhamento`,
+} as const;

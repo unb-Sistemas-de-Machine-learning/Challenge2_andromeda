@@ -8,6 +8,7 @@ import Card, { CardHeader } from "@/components/ui/Card";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { DisclaimerFooter, IconTile } from "@/components/ui/primitives";
 import { formatCurrency } from "@/lib/format";
+import { demoProfileHref } from "@/lib/profile";
 import { routes } from "@/lib/routes";
 import type { EmptyDashboard as EmptyDashboardData } from "@/mocks/dashboard/types";
 
@@ -166,7 +167,7 @@ export default function EmptyDashboard({ data }: { data: EmptyDashboardData }) {
           <CardHeader
             title="Já recebemos do seu perfil"
             subtitle="Essas informações serão usadas junto com o extrato"
-            action={{ label: "Editar perfil", href: routes.perfil }}
+            action={{ label: "Editar perfil", href: demoProfileHref(routes.perfil) }}
           />
           <ul className={styles.profileItems}>
             {data.profileHighlights.map((item) => (

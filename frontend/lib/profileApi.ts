@@ -4,22 +4,18 @@
 
 import {
   getCurrentProfile,
-  listImports,
   listProfileAssessments,
   type CurrentProfile,
   type ProfileAssessment,
   type ProfileResult,
 } from "@/lib/api";
 import { isUnauthorizedError } from "@/lib/auth";
-import { latestImportDate } from "@/lib/importsApi";
+import { fetchImportsSummary, type ImportsSummary } from "@/lib/importsApi";
 
 // Mínimo de respostas válidas para classificar (classificar_respostas, backend).
 export const MIN_VALID_ANSWERS = 10;
 
-export interface ImportsSummary {
-  count: number;
-  lastDate: string | null; // aaaa-mm-dd
-}
+export type { ImportsSummary };
 
 export interface RealProfileData {
   // null: o usuário ainda não respondeu ao questionário (404 em /profiles/me).
@@ -42,9 +38,7 @@ export async function fetchRealProfile(): Promise<RealProfileData> {
   const [profile, assessments, imports] = await Promise.all([
     getCurrentProfile(),
     orNull(listProfileAssessments()),
-    orNull(
-      listImports().then((items) => ({ count: items.length, lastDate: latestImportDate(items) })),
-    ),
+    orNull(fetchImportsSummary()),
   ]);
   return { profile, assessments, imports };
 }

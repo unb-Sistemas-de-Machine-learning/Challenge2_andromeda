@@ -25,3 +25,14 @@ export function latestImportDate(imports: ImportWithDate[]): string | null {
 export async function fetchLatestImportDate(): Promise<string | null> {
   return latestImportDate(await listImports());
 }
+
+export interface ImportsSummary {
+  count: number;
+  lastDate: string | null; // aaaa-mm-dd
+}
+
+// Quantidade de importações e data da mais recente (Perfil e telas em desenvolvimento).
+export async function fetchImportsSummary(): Promise<ImportsSummary> {
+  const imports = await listImports();
+  return { count: imports.length, lastDate: latestImportDate(imports) };
+}
