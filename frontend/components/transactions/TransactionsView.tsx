@@ -57,7 +57,7 @@ const RETRY_DELAY = 900;
 
 const DISCLAIMER = {
   demo: "Dados demonstrativos para o protótipo acadêmico SML Challenge 2. Nomes e valores são fictícios e consistentes com o Dashboard (novembro/2026). Categorias sugeridas pela IA podem conter erros: corrija quando necessário.",
-  real: "Lançamentos importados dos seus extratos. As categorias aparecem quando a classificação automática estiver disponível; até lá, a correção de categoria fica indisponível.",
+  real: "Lançamentos importados dos seus extratos. Você pode filtrar por categoria, inclusive os lançamentos sem categoria. A correção de categoria ainda não está disponível nesta tela.",
 };
 
 const SUBTITLE = {
@@ -270,7 +270,7 @@ export default function TransactionsView({
         filters={filters}
         currentMonth={data.currentMonth}
         resetKey={resetCount}
-        categoryUnavailable={real}
+        categories={real ? transactions.map((item) => item.category) : undefined}
         note={
           fromDashboard
             ? "aberto a partir de Dashboard › Gastos por categoria"
@@ -346,15 +346,6 @@ export default function TransactionsView({
                 <div className={styles.legend}>
                   <span className={`t-caption ${styles.muted}`}>Origem:</span>
                   <SourceTag source="detected" />
-                  {transactions.some((item) => item.classification === "sem-categoria") && (
-                    <>
-                      <span className={`t-caption ${styles.muted}`}>Categoria:</span>
-                      <span className={`t-caption ${styles.legendItem}`}>
-                        <Icon name="clock" size={12} />
-                        aguardando classificação automática
-                      </span>
-                    </>
-                  )}
                 </div>
               )}
 

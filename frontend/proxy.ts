@@ -10,9 +10,12 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION_COOKIE = "finapp_access_token";
 
 export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (/^\/(?:receitas|pessoas|recorrentes|economia|objetivos)(?:\/|$)/.test(pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
   if (request.cookies.has(SESSION_COOKIE)) return NextResponse.next();
 
-  const { pathname, search } = request.nextUrl;
   const url = new URL("/login", request.url);
   url.searchParams.set("proximo", `${pathname}${search}`);
   return NextResponse.redirect(url);

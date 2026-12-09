@@ -30,19 +30,15 @@ import type {
 import AlertsCard from "./AlertsCard";
 import CategorySpendingCard from "./CategorySpendingCard";
 import KpiCard from "./KpiCard";
-import MainGoalCard from "./MainGoalCard";
 import PeriodFilter, { type CustomRange } from "./PeriodFilter";
 import RecentTransactionsCard, { TRANSACTIONS_ANCHOR } from "./RecentTransactionsCard";
-import RecommendationsCard from "./RecommendationsCard";
-import RecommendationsSummary, { RECOMMENDATIONS_ANCHOR } from "./RecommendationsSummary";
-import RecurringCard from "./RecurringCard";
 import SpendingEvolutionCard from "./SpendingEvolutionCard";
 import UnavailableCard from "./UnavailableCard";
 import styles from "./dashboard.module.css";
 
 // Avisos dos cartões sem API no modo real (sem números demonstrativos).
 const UNAVAILABLE: Record<
-  "categories" | "alerts" | "recurring" | "goal" | "recommendations",
+  "categories" | "alerts",
   Notice
 > = {
   categories: {
@@ -57,24 +53,6 @@ const UNAVAILABLE: Record<
     title: "Alertas ainda não disponíveis",
     description:
       "A detecção de gastos acima do habitual e de possíveis cobranças duplicadas ainda não está conectada aos seus extratos.",
-  },
-  recurring: {
-    icon: "repeat",
-    title: "Detecção de recorrências em breve",
-    description:
-      "Assinaturas e despesas fixas serão identificadas automaticamente quando a mesma cobrança se repetir nos seus extratos.",
-  },
-  goal: {
-    icon: "target",
-    title: "Objetivos ainda não integrados",
-    description:
-      "O cadastro de objetivos ainda não está disponível. Quando estiver, o progresso do seu objetivo principal aparece aqui.",
-  },
-  recommendations: {
-    icon: "lightbulb",
-    title: "Recomendações em breve",
-    description:
-      "As sugestões de economia e planejamento dependem da classificação das transações e do seu histórico, que ainda estão sendo preparados.",
   },
 };
 
@@ -182,19 +160,6 @@ export default function DashboardView({ data }: { data: PopulatedDashboard | Rea
         />
       </div>
 
-      <RecommendationsSummary
-        summary={
-          real
-            ? {
-                subtitle: "Ainda não disponíveis",
-                items: [],
-                pendingNote:
-                  "Sugestões de economia e planejamento aparecem quando houver histórico classificado.",
-              }
-            : data.recommendationsSummary
-        }
-      />
-
       <div className={styles.rowWide}>
         <SpendingEvolutionCard
           evolution={data.evolution}
@@ -215,7 +180,7 @@ export default function DashboardView({ data }: { data: PopulatedDashboard | Rea
         )}
       </div>
 
-      <div className={styles.rowThree}>
+      <div className={styles.rowSingle}>
         {real && !data.hasCategories ? (
           <UnavailableCard
             title="Gastos por categoria"
@@ -240,45 +205,15 @@ export default function DashboardView({ data }: { data: PopulatedDashboard | Rea
             demo={!real}
           />
         )}
-        {real ? (
-          <>
-            <UnavailableCard
-              title="Recorrentes e assinaturas"
-              subtitle="Identificadas pela frequência e valor"
-              notice={UNAVAILABLE.recurring}
-            />
-            <UnavailableCard
-              title="Objetivo principal"
-              subtitle="Progresso e aportes"
-              notice={UNAVAILABLE.goal}
-            />
-          </>
-        ) : (
-          <>
-            <RecurringCard data={data.recurring} monthExpenses={currentExpenses} />
-            <MainGoalCard goal={data.goal} />
-          </>
-        )}
       </div>
 
-      <div className={styles.rowWide}>
+      <div className={styles.rowSingle}>
         <RecentTransactionsCard
           data={data.transactions}
           categories={data.categories.map((item) => item.name)}
           categoryFilter={categoryFilter}
           onClearFilter={() => setCategoryFilter(null)}
         />
-        {real ? (
-          <UnavailableCard
-            id={RECOMMENDATIONS_ANCHOR}
-            className={styles.recommendationsCard}
-            title="Recomendações"
-            subtitle="Com base no seu histórico e perfil"
-            notice={UNAVAILABLE.recommendations}
-          />
-        ) : (
-          <RecommendationsCard data={data.recommendations} />
-        )}
       </div>
 
       <DisclaimerFooter>{data.disclaimer}</DisclaimerFooter>
