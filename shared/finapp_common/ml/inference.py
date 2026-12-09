@@ -2,6 +2,8 @@
 
 import pandas as pd
 
+from ..gold import MODEL_LABELS
+
 PRIMARY_MODEL_URI = "models:/finapp-recipient-primary@champion"
 
 
@@ -25,5 +27,6 @@ def suggest_category(destinatario: str, model, model_version: str) -> dict:
     if not name:
         return {"categoria": None, "versao_modelo": model_version, "requer_revisao": True}
 
-    category = str(model.predict(pd.DataFrame({"description_norm": [name]}))[0])
+    raw_category = str(model.predict(pd.DataFrame({"description_norm": [name]}))[0])
+    category = MODEL_LABELS.get(raw_category, raw_category)
     return {"categoria": category, "versao_modelo": model_version, "requer_revisao": True}
