@@ -74,6 +74,52 @@ export interface SilverTransaction {
   classified: boolean;
 }
 
+export interface PersonTransaction extends SilverTransaction {
+  account_key: string;
+  pessoa_id: string | null;
+  pessoa_nome: string | null;
+}
+
+export async function listPersonTransactions(
+  signal?: AbortSignal,
+): Promise<PersonTransaction[]> {
+  const rows = new Map<string, PersonTransaction>();
+  let offset: number | null = 0;
+  do {
+    const page: { items: PersonTransaction[]; next_offset: number | null } =
+      await handleResponse(
+        await fetch(`${API_BASE_URL}/transactions?offset=${offset}`, {
+          credentials: "include",
+          cache: "no-store",
+          signal,
+        }),
+      );
+    for (const row of page.items) rows.set(row.transaction_id, row);
+    offset = page.next_offset;
+  } while (offset !== null);
+  return [...rows.values()];
+}
+
+export async function assignTransactionPerson(id: string, nome: string) {
+  return handleResponse<{ pessoa_id: string; pessoa_nome: string }>(
+    await fetch(`${API_BASE_URL}/transactions/${id}/person`, {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome }),
+    }),
+  );
+}
+
+export async function unlinkTransactionPerson(id: string) {
+  return handleResponse<void>(
+    await fetch(`${API_BASE_URL}/transactions/${id}/person`, {
+      method: "DELETE",
+      credentials: "include",
+    }),
+  );
+}
+
 export interface QuestionnaireQuestion {
   id: number;
   pergunta: string;

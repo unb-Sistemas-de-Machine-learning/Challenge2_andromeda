@@ -13,7 +13,7 @@ import { UnavailableSection } from "./ProfileRealView";
 import styles from "./profile.module.css";
 
 // Edição do perfil com dados reais (sem ?estado=). A única gravação existente é
-// o questionário (POST /profiles/assessments), que fica em /perfil/questionario;
+// o questionário (POST /profiles/assessments), aberto no modal do perfil;
 // as demais seções não têm endpoint, então não há formulário nem "Salvar".
 export default function ProfileEditRealView() {
   const { user } = useSession();
@@ -47,7 +47,7 @@ export default function ProfileEditRealView() {
               </p>
             </div>
             <div>
-              <ButtonLink href={routes.questionario} variant="primary" icon="pencil">
+              <ButtonLink href={`${routes.perfil}?questionario=aberto`} variant="primary" icon="pencil">
                 Refazer questionário
               </ButtonLink>
             </div>

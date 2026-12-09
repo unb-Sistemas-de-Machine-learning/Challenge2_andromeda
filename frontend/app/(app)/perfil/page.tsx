@@ -13,8 +13,12 @@ export const metadata: Metadata = {
 export default async function PerfilPage({
   searchParams,
 }: {
-  searchParams: Promise<{ estado?: string }>;
+  searchParams: Promise<{ estado?: string; questionario?: string }>;
 }) {
-  const { estado } = await searchParams;
-  return estado === undefined ? <ProfileRealView /> : <ProfileView />;
+  const { estado, questionario } = await searchParams;
+  return estado === undefined ? (
+    <ProfileRealView openQuestionnaire={questionario === "aberto"} />
+  ) : (
+    <ProfileView />
+  );
 }

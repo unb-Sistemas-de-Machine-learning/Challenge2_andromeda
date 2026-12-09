@@ -23,6 +23,8 @@ export const config = {
     "/dashboard/:path*",
     "/perfil/:path*",
     "/transacoes/:path*",
+    "/receitas/:path*",
+    "/pessoas/:path*",
     "/recorrentes/:path*",
     "/alertas/:path*",
     "/economia/:path*",

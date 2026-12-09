@@ -4,6 +4,8 @@
 Consulte a [documentação detalhada da arquitetura](docs/arquitetura.md) para
 entender os componentes, os fluxos de dados e o estado atual das integrações.
 
+Veja também as [telas de receitas, pessoas e questionário no perfil](docs/receitas-e-pessoas.md).
+
 ## 1. Resumo
 
 O **FinApp** é uma aplicação web acadêmica para gestão e análise financeira pessoal. O sistema recebe extratos bancários em CSV, OFX e PDF, padroniza as transações e prepara os dados para classificação por regras e técnicas de Machine Learning e apresentação em dashboards.

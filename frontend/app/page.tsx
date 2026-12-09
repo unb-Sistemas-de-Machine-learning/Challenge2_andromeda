@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 // login com aviso); sem cookie, vai para o login moderno.
 //
 // A antiga área logada desta página foi dividida em rotas autenticadas:
-// ProfileQuestionnaire → /perfil/questionario e StatementImporter → /importar.
+// ProfileQuestionnaire → modal em /perfil e StatementImporter → /importar.
 const SESSION_COOKIE = "finapp_access_token";
 
 export default async function Home() {
