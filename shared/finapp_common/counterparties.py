@@ -9,39 +9,113 @@ LEGAL_FORM = re.compile(
     r"ASSOCIACAO|ASSOCIAÇÃO|INSTITUTO|CLINICA|CLÍNICA)\b",
     re.IGNORECASE,
 )
-CPF_SUFFIX = re.compile(r"(?:CPF\s*[:#-]?\s*)?\d{3}\.?\d{3}\.?\d{3}-?\d{2}", re.IGNORECASE)
-CNPJ = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b")
-NAME_WORD = re.compile(r"^[^\W\d_]+(?:[-'][^\W\d_]+)*$", re.UNICODE)
+
+CPF_EVIDENCE = re.compile(
+    r"^(?:CPF\s*[:#-]?\s*)?"
+    r"(?:\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
+    r"|[\u2022*Xx]{3}\.?\d{3}\.?\d{3}-?[\u2022*Xx]{2})"
+    r"(?=$|[\s\-–—,.;])",
+    re.IGNORECASE,
+)
+
+CNPJ = re.compile(
+    r"\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b"
+)
+
+NAME_WORD = re.compile(
+    r"^[^\W\d_]+(?:[-'][^\W\d_]+)*$",
+    re.UNICODE,
+)
+
 PARTICLES = {"de", "da", "do", "das", "dos", "e"}
+
+PERSON_CONTEXT_PREFIX = re.compile(
+    r"^(?:"
+    r"transfer[êe]ncia\s+(?:(?:enviada|recebida)(?:\s+pelo\s+pix)?"
+    r"(?:\s+(?:para|de))?|para|de)"
+    r"|pix\s+(?:recebido|enviado)(?:\s+(?:de|para))?"
+    r")$",
+    re.IGNORECASE,
+)
 
 
 def person_name(value: str, entities: list[dict]) -> str | None:
-    """Require a full NOME span or a CPF with an explicit full name.
+    """Identify complete person names in standalone or banking descriptions."""
 
-    The conservative binary fallback is non-person. A first name, two arbitrary
-    words, or a NOME span embedded in a company name never creates a person.
-    """
-    recipient = " ".join(unicodedata.normalize("NFKC", value).split())
-    if not recipient or LEGAL_FORM.search(recipient) or CNPJ.search(recipient):
+    recipient = " ".join(
+        unicodedata.normalize("NFKC", value).split()
+    )
+
+    if not recipient or CNPJ.search(recipient):
         return None
-    if any(item.get("entity_group") == "CNPJ" for item in entities):
+
+    if any(
+        item.get("entity_group") == "CNPJ"
+        for item in entities
+    ):
         return None
 
     names = [
-        item for item in entities if item.get("entity_group") == "NOME"
+        item
+        for item in entities
+        if item.get("entity_group") == "NOME"
     ]
+
     for item in names:
-        start, end = item.get("start"), item.get("end")
-        if not isinstance(start, int) or not isinstance(end, int):
+        start = item.get("start")
+        end = item.get("end")
+
+        if (
+            not isinstance(start, int)
+            or not isinstance(end, int)
+            or start < 0
+            or end <= start
+            or end > len(recipient)
+        ):
             continue
+
         candidate = recipient[start:end].strip(" ,.;:-")
+
         words = candidate.split()
-        substantial = [w for w in words if w.casefold() not in PARTICLES]
-        if len(substantial) < 2 or any(not NAME_WORD.fullmatch(w) for w in words):
+
+        substantial = [
+            word
+            for word in words
+            if word.casefold() not in PARTICLES
+        ]
+
+        if (
+            len(substantial) < 2
+            or any(
+                not NAME_WORD.fullmatch(word)
+                for word in words
+            )
+        ):
             continue
-        outside = (recipient[:start] + " " + recipient[end:]).strip(" ,.;:-")
-        if not outside or (CPF_SUFFIX.fullmatch(outside) and not CNPJ.search(outside)):
+
+        before = recipient[:start].strip(" ,.;:-–—")
+        after = recipient[end:].strip(" ,.;:-–—")
+
+        cpf_after_name = bool(
+            CPF_EVIDENCE.match(after)
+        )
+
+        banking_prefix = bool(
+            PERSON_CONTEXT_PREFIX.fullmatch(before)
+        )
+
+        # Uma razão social continua sendo rejeitada,
+        # salvo quando há evidência explícita de CPF.
+        if LEGAL_FORM.search(recipient) and not cpf_after_name:
+            continue
+
+        if (
+            (not before and not after)
+            or (banking_prefix and (not after or cpf_after_name))
+            or (not before and cpf_after_name)
+        ):
             return candidate
+
     return None
 
 
