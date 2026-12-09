@@ -9,16 +9,14 @@
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM silver.transactions)
-       OR EXISTS (SELECT 1 FROM gold.transaction_category)
+    IF EXISTS (SELECT 1 FROM gold.transaction_category)
        OR EXISTS (SELECT 1 FROM ops.category_corrections)
     THEN
         RAISE EXCEPTION
-            'A migration exige Silver, Gold e correções vazios.';
+            'A migration exige Gold e correções vazios.';
     END IF;
 END
 $$;
-
 
 -- ==========================================================
 -- 2. CATÁLOGO DE TIPOS DE MOVIMENTAÇÃO

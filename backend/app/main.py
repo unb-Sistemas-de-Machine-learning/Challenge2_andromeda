@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
+from app.api.routes.alerts import router as alerts_router
 
 # Instância principal da aplicação
 app = FastAPI(
@@ -32,6 +33,7 @@ app.include_router(auth_router)
 app.include_router(imports_router)
 app.include_router(catalog_router)
 app.include_router(profiles_router)
+app.include_router(alerts_router)
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request, error):
