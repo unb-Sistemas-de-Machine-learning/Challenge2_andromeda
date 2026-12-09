@@ -1,0 +1,31 @@
+flowchart LR
+  B["Navegador"]
+  N["ngrok HTTPS + OAuth Google<br/>opcional e temporário"]
+  subgraph HOST["Entrada publicada — demonstração finapp_demo"]
+    G["Gateway Nginx<br/>127.0.0.1:3001 → :8080"]
+  end
+  subgraph NET["Demais serviços na rede Docker privada"]
+    F["Next.js<br/>frontend:3000"]
+    A["FastAPI<br/>backend:8000"]
+    P[("PostgreSQL :5432<br/>finapp: ops / silver / gold<br/>airflow / mlflow")]
+    S[("SILO S3 :9000<br/>bronze / quarantine<br/>datasets / mlflow")]
+    W["Airflow Webserver :8080"]
+    D["Airflow Scheduler<br/>raw_to_silver → silver_to_gold"]
+    M["MLflow :5000<br/>Tracking / Registry"]
+    L["PII-BR local<br/>não montado no demo"]
+  end
+  B -. "URL pública, se túnel ativo" .-> N
+  N -. "somente gateway" .-> G
+  B -->|localhost:3001| G
+  G -->|/| F
+  G -->|/api/| A
+  A -->|ops| P
+  A -->|original / bronze| S
+  A -->|disparo REST| W
+  W --> D
+  D -->|Bronze / quarentena| S
+  D -->|Silver / Gold| P
+  D -->|modelo registrado| M
+  D -. "requisito para Gold" .-> L
+  M -->|metadados| P
+  M -->|artefatos| S

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura implementada do FinApp na demonstração local</title>
+  <desc id="desc">Navegador e túnel ngrok opcional chegam ao gateway Nginx. O gateway encaminha a interface Next.js e a API FastAPI. API, Airflow e MLflow usam PostgreSQL e SILO na rede Docker privada.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.zone{fill:#fff;stroke:#b8c7d9;stroke-width:2}.head{font:700 29px Arial,sans-serif;fill:#11263d}.sub{font:18px Arial,sans-serif;fill:#52667d}.label{font:700 19px Arial,sans-serif;fill:#122b46}.small{font:16px Arial,sans-serif;fill:#304b66}.tag{font:700 15px Arial,sans-serif;fill:#49647d}.box{fill:#edf5ff;stroke:#3973aa;stroke-width:2}.data{fill:#ebf8f4;stroke:#268774;stroke-width:2}.flow{fill:none;stroke:#587493;stroke-width:2.8;marker-end:url(#arrow)}.public{fill:none;stroke:#c77b29;stroke-width:3;stroke-dasharray:9 7;marker-end:url(#orange)}.dashed{fill:none;stroke:#587493;stroke-width:2.4;stroke-dasharray:8 6;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#587493"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c77b29"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="940"/>
+  <text class="head" x="55" y="56">FinApp · arquitetura da demonstração local</text>
+  <text class="sub" x="55" y="86">O túnel ngrok é opcional e temporário. O Compose de desenvolvimento não usa gateway.</text>
+  <rect class="zone" x="45" y="122" width="365" height="715" rx="20"/>
+  <text class="tag" x="69" y="156">ENTRADA PUBLICADA / GATEWAY</text>
+  <rect class="zone" x="435" y="122" width="1120" height="715" rx="20"/>
+  <text class="tag" x="460" y="156">DEMAIS SERVIÇOS NA REDE DOCKER · finapp_demo</text>
+  <rect class="box" x="85" y="198" width="280" height="82" rx="13"/>
+  <text class="label" x="225" y="232" text-anchor="middle">Navegador</text>
+  <text class="small" x="225" y="258" text-anchor="middle">usuário FinApp</text>
+  <rect class="box" x="85" y="345" width="280" height="95" rx="13"/>
+  <text class="label" x="225" y="377" text-anchor="middle">ngrok HTTPS</text>
+  <text class="small" x="225" y="403" text-anchor="middle">OAuth Google, opcional</text>
+  <text class="small" x="225" y="425" text-anchor="middle">processo local temporário</text>
+  <rect class="box" x="85" y="525" width="280" height="103" rx="13"/>
+  <text class="label" x="225" y="562" text-anchor="middle">Gateway Nginx</text>
+  <text class="small" x="225" y="588" text-anchor="middle">127.0.0.1:3001 → :8080</text>
+  <text class="small" x="225" y="610" text-anchor="middle">única porta da demo no host</text>
+  <path class="public" d="M225 280V345"/>
+  <text class="tag" x="239" y="320">URL pública</text>
+  <path class="public" d="M225 440V525"/>
+  <path class="flow" d="M112 280C45 315 45 540 85 565"/>
+  <text class="tag" x="50" y="485">local</text>
+  <rect class="box" x="495" y="213" width="260" height="105" rx="13"/>
+  <text class="label" x="625" y="250" text-anchor="middle">Next.js</text>
+  <text class="small" x="625" y="279" text-anchor="middle">frontend:3000</text>
+  <rect class="box" x="495" y="454" width="260" height="105" rx="13"/>
+  <text class="label" x="625" y="491" text-anchor="middle">FastAPI</text>
+  <text class="small" x="625" y="520" text-anchor="middle">backend:8000</text>
+  <path class="flow" d="M365 555C430 515 430 276 495 266"/>
+  <text class="tag" x="395" y="304">/</text>
+  <path class="flow" d="M365 582H495"/>
+  <text class="tag" x="398" y="570">/api/</text>
+  <rect class="data" x="840" y="214" width="290" height="135" rx="13"/>
+  <text class="label" x="985" y="250" text-anchor="middle">PostgreSQL :5432</text>
+  <text class="small" x="985" y="279" text-anchor="middle">finapp · ops / silver / gold</text>
+  <text class="small" x="985" y="306" text-anchor="middle">airflow · mlflow</text>
+  <rect class="data" x="1215" y="214" width="285" height="135" rx="13"/>
+  <text class="label" x="1357" y="250" text-anchor="middle">SILO S3 :9000</text>
+  <text class="small" x="1357" y="279" text-anchor="middle">bronze · quarantine</text>
+  <text class="small" x="1357" y="306" text-anchor="middle">datasets · mlflow</text>
+  <rect class="box" x="840" y="454" width="290" height="105" rx="13"/>
+  <text class="label" x="985" y="490" text-anchor="middle">Airflow Webserver</text>
+  <text class="small" x="985" y="520" text-anchor="middle">:8080 · API REST</text>
+  <rect class="box" x="1215" y="454" width="285" height="105" rx="13"/>
+  <text class="label" x="1357" y="490" text-anchor="middle">Airflow Scheduler</text>
+  <text class="small" x="1357" y="520" text-anchor="middle">Bronze → Silver → Gold</text>
+  <rect class="box" x="840" y="668" width="290" height="105" rx="13"/>
+  <text class="label" x="985" y="705" text-anchor="middle">MLflow :5000</text>
+  <text class="small" x="985" y="735" text-anchor="middle">Tracking / Registry</text>
+  <rect class="box" x="1215" y="668" width="285" height="105" rx="13"/>
+  <text class="label" x="1357" y="705" text-anchor="middle">PII-BR local</text>
+  <text class="small" x="1357" y="735" text-anchor="middle">não montado no demo</text>
+  <path class="flow" d="M755 495H840"/>
+  <text class="tag" x="775" y="482">disparo</text>
+  <path class="flow" d="M755 464C780 380 850 337 920 349"/>
+  <text class="tag" x="780" y="389">ops</text>
+  <path class="flow" d="M755 545C870 630 1125 640 1260 349"/>
+  <text class="tag" x="800" y="615">Bronze</text>
+  <path class="flow" d="M1130 505H1215"/>
+  <path class="flow" d="M1357 454V349"/>
+  <text class="tag" x="1371" y="403">objetos</text>
+  <path class="flow" d="M1215 477C1130 405 1080 350 1030 349"/>
+  <text class="tag" x="1130" y="393">Silver / Gold</text>
+  <path class="flow" d="M1215 541C1160 645 1120 705 1130 720"/>
+  <text class="tag" x="1138" y="638">modelo</text>
+  <path class="dashed" d="M1357 559V668"/>
+  <path class="flow" d="M985 668V349"/>
+  <text class="tag" x="998" y="638">metadados</text>
+  <path class="flow" d="M1130 738C1185 730 1200 366 1250 349"/>
+  <text class="tag" x="1146" y="704">artefatos</text>
+  <text class="sub" x="55" y="896">No desenvolvimento: navegador → frontend :3000 e API :BACKEND_PORT diretamente; sem Nginx ou ngrok.</text>
+</svg>
