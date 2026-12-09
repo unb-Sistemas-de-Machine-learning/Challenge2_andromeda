@@ -92,8 +92,8 @@ def prepare_training_dataset():
     )
     def prepare_and_publish():
 
-        # Este experimento preserva as sete categorias do CSV de origem.
-        # O catálogo operacional usa outra taxonomia e não define esses rótulos.
+        # Os rótulos originais do CSV são normalizados para o catálogo
+        # operacional por CATEGORY_MAP, mantendo códigos canônicos.
         allowed_categories = set(CATEGORY_MAP.values())
 
         # 2. Lê o CSV versionado no repositório e preserva o original no S3.

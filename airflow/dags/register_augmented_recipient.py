@@ -52,7 +52,7 @@ def register_augmented_recipient():
         version = next(v.version for v in client.search_model_versions(f"name='{MODEL_NAME}'") if v.run_id == run_id)
         loaded = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}/{version}")
         check = suggest_category("Pizzaria Central", loaded, str(version))
-        if check["categoria"] not in {"ALIMENTACAO", "TRANSPORTE", "CASA_SERVIÇOS", "LAZER", "EDUCACAO", "SAUDE", "OUTRAS_DESPESAS"}:
+        if check["categoria"] not in {"ALIMENTACAO", "TRANSPORTE", "CASA_SERVICOS", "LAZER", "EDUCACAO", "SAUDE", "OUTRAS_DESPESAS"}:
             raise ValueError("Categoria inválida após recarregar modelo")
         return {"run_id": run_id, "model_name": MODEL_NAME, "model_version": version, "inference_check": check}
 
