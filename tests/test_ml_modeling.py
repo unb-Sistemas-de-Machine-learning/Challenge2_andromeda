@@ -97,3 +97,16 @@ class TransactionTextFeaturesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_suggest_category_normalizes_legacy_category_label():
+    class LegacyModel:
+        def predict(self, frame):
+            assert frame["description_norm"].tolist() == ["Enel Ceará"]
+            return ["CASA_SERVIÇOS"]
+
+    result = suggest_category("Enel Ceará", LegacyModel(), "legacy-1")
+
+    assert result["categoria"] == "CASA_SERVICOS"
+    assert result["versao_modelo"] == "legacy-1"
+    assert result["requer_revisao"] is True

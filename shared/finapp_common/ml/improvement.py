@@ -45,7 +45,7 @@ def load_data(storage):
     manifest = json.loads(read_object(storage, latest["manifest_key"]))
     if latest["dataset_version"] != manifest["dataset_version"]:
         raise ValueError("Versões do dataset e manifesto não correspondem")
-    if manifest["category_mapping"]["CASA_SERVIÇOS"] != "CASA_SERVIÇOS" or manifest["category_mapping"]["LAZER"] != "LAZER":
+    if manifest["category_mapping"]["CASA_SERVIÇOS"] != "CASA_SERVICOS" or manifest["category_mapping"]["LAZER"] != "LAZER":
         raise ValueError("Rótulos originais não foram preservados")
     prefix = latest["manifest_key"].rsplit("/", 1)[0]
     splits = {}

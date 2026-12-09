@@ -22,7 +22,7 @@ SOURCE_FIELDS = {"destinatario", "valor_brl", "data_hora", "categoria"}
 CATEGORY_MAP = {
     "ALIMENTACAO": "ALIMENTACAO",
     "TRANSPORTE": "TRANSPORTE",
-    "CASA_SERVIÇOS": "CASA_SERVIÇOS",
+    "CASA_SERVIÇOS": "CASA_SERVICOS",
     "LAZER": "LAZER",
     "EDUCACAO": "EDUCACAO",
     "SAUDE": "SAUDE",

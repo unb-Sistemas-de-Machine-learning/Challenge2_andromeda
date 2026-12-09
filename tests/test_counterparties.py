@@ -33,3 +33,38 @@ def test_person_decision(text, name, document, expected):
 
 def test_person_key_is_user_independent_and_stable():
     assert normalized_person_key("  JOÃO  Silva ") == "joão silva"
+
+
+@pytest.mark.parametrize(
+    ("text", "name", "expected"),
+    [
+        (
+            "Transferencia para Maria Silva",
+            "Maria Silva",
+            "Maria Silva",
+        ),
+        (
+            "Pix recebido de Joao Oliveira",
+            "Joao Oliveira",
+            "Joao Oliveira",
+        ),
+        (
+            "JOAO PEDRO PELLEGRINI DE ALMEIDA - "
+            "•••.948.901-•• - CLOUDWALK IP LTDA",
+            "JOAO PEDRO PELLEGRINI DE ALMEIDA",
+            "JOAO PEDRO PELLEGRINI DE ALMEIDA",
+        ),
+        (
+            "Transferencia para Joao Silva Comercio LTDA",
+            "Joao Silva",
+            None,
+        ),
+        (
+            "JOAO SILVA - CPF 123.456.789-09 - BANCO EXEMPLO LTDA",
+            "JOAO SILVA",
+            "JOAO SILVA",
+        ),
+    ],
+)
+def test_person_name_in_banking_descriptions(text, name, expected):
+    assert person_name(text, entities(text, name)) == expected

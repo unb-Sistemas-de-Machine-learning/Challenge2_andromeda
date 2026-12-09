@@ -10,6 +10,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     Text,
@@ -190,10 +191,19 @@ class AlertState(Base):
             "status IN ('pending', 'expected', 'resolved')",
             name="alert_state_status_check",
         ),
+        ForeignKeyConstraint(
+            ["alert_id", "user_id"],
+            ["ops.alerts.alert_id", "ops.alerts.user_id"],
+            name="fk_alert_state_alert_user",
+            ondelete="CASCADE",
+        ),
         {"schema": "ops"},
     )
 
-    alert_id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True)
+    alert_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+    )
     user_id: Mapped[UUID] = mapped_column(
         PG_UUID(as_uuid=True),
         ForeignKey("ops.users.user_id", ondelete="CASCADE"),
@@ -203,6 +213,7 @@ class AlertState(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=text("now()")
     )
+
 
 class Category(Base):
     __tablename__ = "categories"
@@ -222,4 +233,68 @@ class Category(Base):
     display_order: Mapped[int] = mapped_column(Integer, nullable=False)
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("true")
+    )
+
+
+class FinancialAlert(Base):
+    __tablename__ = "alerts"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "fingerprint",
+            name="uq_alerts_user_fingerprint",
+        ),
+        UniqueConstraint(
+            "alert_id",
+            "user_id",
+            name="uq_alerts_id_user",
+        ),
+        CheckConstraint(
+            "type IN ('compra-incomum', 'duplicidade', 'mudanca-habito')",
+            name="alerts_type_check",
+        ),
+        CheckConstraint(
+            "level IN ('atencao', 'verificar', 'informativo')",
+            name="alerts_level_check",
+        ),
+        Index("idx_alerts_user_occurred", "user_id", "occurred_at"),
+        {"schema": "ops"},
+    )
+
+    alert_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("ops.users.user_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    fingerprint: Mapped[str] = mapped_column(Text, nullable=False)
+    type: Mapped[str] = mapped_column(Text, nullable=False)
+    level: Mapped[str] = mapped_column(Text, nullable=False)
+    occurred_at: Mapped[date] = mapped_column(Date, nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        nullable=False,
+        server_default=text("'{}'::jsonb"),
+    )
+    transaction_ids: Mapped[list[str]] = mapped_column(
+        JSONB,
+        nullable=False,
+        server_default=text("'[]'::jsonb"),
+    )
+    method: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("now()"),
     )

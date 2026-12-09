@@ -5,10 +5,19 @@ from typing import Any
 from .contracts import GoldInput, GoldPrediction
 
 EXPENSE_CATEGORIES = frozenset({
-    "ALIMENTACAO", "TRANSPORTE", "CASA_SERVICOS", "LAZER",
-    "EDUCACAO", "SAUDE", "OUTRAS_DESPESAS",
+    "ALIMENTACAO",
+    "TRANSPORTE",
+    "CASA_SERVICOS",
+    "LAZER",
+    "EDUCACAO",
+    "SAUDE",
+    "OUTRAS_DESPESAS",
 })
-MODEL_LABELS = {"CASA_SERVIÇOS": "CASA_SERVICOS"}
+
+# Compatibilidade com modelos treinados antes da padronização.
+MODEL_LABELS = {
+    "CASA_SERVIÇOS": "CASA_SERVICOS",
+}
 
 
 def expense_category(label: str, active_categories: set[str]) -> str:
