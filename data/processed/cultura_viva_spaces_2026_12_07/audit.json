@@ -1,0 +1,14 @@
+{
+  "fonte": "https://dados.cultura.gov.br/dataset/437fceb8-c0fc-4960-90b5-3bf22708db9c/resource/9c03ab4e-b00f-4f10-8063-03d921949ad3/download/pontosdecultura-redeculturaviva.csv",
+  "escopo": "Rede Cultura Viva, espaços coletivos; fonte correlata ao Mapa da Cultura",
+  "obtidos": 7257,
+  "individuais_ou_sem_nome": 39,
+  "sem_evidencia_ou_ambiguos": 6753,
+  "duplicados": 5,
+  "mantidos": 460,
+  "por_categoria": {
+    "LAZER": 460
+  },
+  "bytes_transferidos": 6740632,
+  "dados_pessoais_persistidos": false
+}

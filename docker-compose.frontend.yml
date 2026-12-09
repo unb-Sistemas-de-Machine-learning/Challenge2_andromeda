@@ -1,0 +1,30 @@
+
+services:
+
+  # ==========================================
+  # FRONTEND - NEXT.JS
+  # ==========================================
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+
+    command: sh -c "npm install && npm run dev"
+
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}
+
+    restart: unless-stopped
+
+
+volumes:
+  frontend_node_modules:

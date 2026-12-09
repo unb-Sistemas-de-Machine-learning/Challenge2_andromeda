@@ -1,0 +1,577 @@
+/* Perfil Financeiro: visualização (Figma 76:209) e edição (Figma 78:580) */
+
+.muted {
+  color: var(--color-text-tertiary);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.brandText {
+  color: var(--color-text-brand);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.notice > :first-child {
+  flex: 1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+/* Resumo (três cartões no topo) */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-card);
+}
+
+.summaryHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.summaryLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.summaryNote {
+  color: var(--color-text-tertiary);
+}
+
+.summaryCardBrand {
+  border-color: var(--color-bg-brand);
+  background: var(--color-bg-brand);
+  box-shadow: var(--elevation-raised);
+  color: var(--color-text-on-brand);
+}
+
+.summaryCardBrand .summaryLabel,
+.summaryCardBrand .summaryNote {
+  color: var(--color-text-on-brand-muted);
+}
+
+/* Corpo: coluna principal + coluna lateral de 384px */
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+/* Profile Item Row (Figma 73:243) */
+
+.itemRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+}
+
+.itemRowBordered {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.itemText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.itemTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  color: var(--color-text-brand);
+}
+
+.detail > :first-child {
+  margin-top: 2px;
+}
+
+.itemValue {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* Sugestão pendente (detectada, aguardando confirmação) */
+
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16) var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-status-info-bg);
+}
+
+.suggestion .itemRow {
+  padding-bottom: 0;
+}
+
+.suggestionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+  padding-left: 48px;
+}
+
+.statusLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.statusLine > .statusIcon {
+  color: var(--color-status-success-fg);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+/* Perfil comportamental (modo real, resultado do questionário) */
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.scores {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.scoreHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.historyItem:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sectionError {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Coluna lateral */
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.userText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.userText > * {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.goal [role="progressbar"] {
+  background: var(--color-bg-muted);
+}
+
+.goalTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.goalTop > p {
+  flex: 1;
+  min-width: 0;
+}
+
+.prefGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.prefGroup:has(.prefRow) {
+  gap: var(--space-4);
+}
+
+.prefRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+/* Chips do perfil seguem o Figma: 6px 12px e texto 13px. */
+.chips > * {
+  padding: var(--space-6) var(--space-12);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.toggleRow > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sourceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.sourceItemDisabled {
+  opacity: 0.55;
+}
+
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.privacy > :first-child {
+  color: var(--color-icon-default);
+}
+
+/* Edição */
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.unsaved {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-status-warning-bg);
+  color: var(--color-text-primary);
+}
+
+.unsaved > .unsavedIcon {
+  flex-shrink: 0;
+  color: var(--color-status-warning-fg);
+}
+
+.listError {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-status-danger-bg);
+  color: var(--color-text-negative);
+}
+
+.editItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.editItemTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.pushRight {
+  margin-left: auto;
+}
+
+.fieldsRow {
+  display: grid;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+/* Renda: descrição | tipo | valor 150 | recebimento 150 */
+.incomeFields {
+  grid-template-columns: minmax(0, 1fr) auto 150px 150px;
+}
+
+/* Despesa: nome | tipo 140 | valor 130 | vencimento 110 | remover */
+.expenseFields {
+  grid-template-columns: minmax(0, 1fr) 140px 130px 110px 36px;
+  grid-template-areas: "name type amount due remove";
+}
+
+.expenseFields > :nth-child(1) { grid-area: name; }
+.expenseFields > :nth-child(2) { grid-area: type; }
+.expenseFields > :nth-child(3) { grid-area: amount; }
+.expenseFields > :nth-child(4) { grid-area: due; }
+.expenseFields > :nth-child(5) { grid-area: remove; }
+
+/* Dívida: descrição | tipo 140 | parcela 150 | restantes 130 */
+.debtFields {
+  grid-template-columns: minmax(0, 1fr) 140px 150px 130px;
+}
+
+.rowRemove {
+  align-self: start;
+  margin-top: 22px;
+}
+
+.segmentField {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.pairFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+.toggleLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.addButton {
+  align-self: flex-start;
+}
+
+/* Barra de ações fixa no rodapé enquanto se edita. */
+.actionBar {
+  position: sticky;
+  bottom: var(--space-16);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--elevation-raised);
+}
+
+.actionBar > p {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.actionBarIcon {
+  color: var(--color-icon-default);
+}
+
+.actionBarButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+/* Responsividade */
+
+@media (max-width: 1199px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .incomeFields,
+  .debtFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expenseFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 36px;
+    grid-template-areas:
+      "name name remove"
+      "type amount ."
+      "due due .";
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+}
+
+@media (max-width: 599px) {
+  .incomeFields,
+  .debtFields,
+  .pairFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expenseFields {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    grid-template-areas:
+      "name remove"
+      "type type"
+      "amount amount"
+      "due due";
+  }
+
+  .suggestionActions {
+    padding-left: 0;
+  }
+
+  .actionBar > p,
+  .actionBarIcon {
+    display: none;
+  }
+
+  .actionBarButtons {
+    width: 100%;
+  }
+
+  .actionBarButtons > * {
+    flex: 1;
+  }
+}

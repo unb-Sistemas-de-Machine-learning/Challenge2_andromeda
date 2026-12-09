@@ -1,0 +1,67 @@
+services:
+  mlflow:
+    networks:
+      default: {}
+      anomaly-lab: {}
+
+  anomaly-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: anomaly_lab
+      POSTGRES_USER: ${ANOMALY_DB_USER:-anomaly_lab}
+      POSTGRES_PASSWORD: ${ANOMALY_DB_PASSWORD:?Set ANOMALY_DB_PASSWORD in the environment}
+    ports:
+      - "127.0.0.1:${ANOMALY_DB_PORT:-55432}:5432"
+    volumes:
+      - anomaly_lab_postgres_data:/var/lib/postgresql/data
+      - ./docker/anomaly-lab/init/01-lab-roles-and-schemas.sh:/docker-entrypoint-initdb.d/01-lab-roles-and-schemas.sh:ro
+      - ./docker/postgres/init/02-tables.sql:/docker-entrypoint-initdb.d/02-tables.sql:ro
+      - ./shared/finapp_common/sql/bronze_silver_v1.sql:/docker-entrypoint-initdb.d/03-bronze-silver.sql:ro
+      - ./shared/finapp_common/sql/category_catalog_v1.sql:/docker-entrypoint-initdb.d/04-category-catalog.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - anomaly-lab
+
+  anomaly-runner:
+    build:
+      context: .
+      dockerfile: docker/anomaly-lab/Dockerfile
+    environment:
+      ANOMALY_DB_HOST: anomaly-db
+      ANOMALY_DB_NAME: anomaly_lab
+      ANOMALY_DB_PORT: "5432"
+      ANOMALY_DB_USER: ${ANOMALY_DB_USER:-anomaly_lab}
+      ANOMALY_DB_PASSWORD: ${ANOMALY_DB_PASSWORD:?Set ANOMALY_DB_PASSWORD in the environment}
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
+      LAB_VERSION: "${LAB_VERSION:-v2}"
+      LAB_SEED: ${LAB_SEED:-42}
+      LAB_DATA_SEEDS: "${LAB_DATA_SEEDS:-43,44,45}"
+      LAB_MODEL_SEEDS: "${LAB_MODEL_SEEDS:-42,43,44}"
+      LAB_SEARCH_MODEL_SEED: ${LAB_SEARCH_MODEL_SEED:-42}
+      LAB_USER_COUNT: ${LAB_USER_COUNT:-100}
+      LAB_MONTHS: ${LAB_MONTHS:-12}
+      LAB_START_DATE: ${LAB_START_DATE:-2025-01-01}
+      CHANGE_POINT_TOLERANCE_DAYS: ${CHANGE_POINT_TOLERANCE_DAYS:-14}
+      LAB_OUTPUT_DIR: /output
+    volumes:
+      - ./experiments/anomalies/output-v2:/output
+    depends_on:
+      anomaly-db:
+        condition: service_healthy
+    networks:
+      - anomaly-lab
+
+volumes:
+  anomaly_lab_postgres_data:
+
+networks:
+  anomaly-lab:
+    name: challenge2_andromeda_anomaly_lab
+    driver: bridge
+    internal: true

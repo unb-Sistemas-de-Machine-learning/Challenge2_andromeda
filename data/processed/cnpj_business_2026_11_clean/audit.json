@@ -1,0 +1,25 @@
+{
+  "fonte": "cnpjaberto/cnpj-dados-receita-brasil-2026-11",
+  "entrada": 2800,
+  "removidos": 2242,
+  "mantidos": 558,
+  "por_categoria": {
+    "SAUDE": 192,
+    "LAZER": 96,
+    "CASA_SERVIÇOS": 65,
+    "ALIMENTACAO": 62,
+    "EDUCACAO": 57,
+    "OUTRAS_DESPESAS": 56,
+    "TRANSPORTE": 30
+  },
+  "colunas_publicadas": [
+    "destinatario",
+    "categoria"
+  ],
+  "filtro": "nome comercial com termo de atividade; marca curta com forma societaria; razao social com forma societaria e termo de atividade; exclui prefixo CNPJ e nomes civis sem indicador comercial",
+  "teste": {
+    "accuracy": 0.6666666666666666,
+    "f1_macro": 0.6002260553344145,
+    "f1_weighted": 0.680828345373237
+  }
+}
