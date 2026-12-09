@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-import { usePendingAlertsCount } from "@/components/alerts/AlertsProvider";
+import {
+  useAlertsStore,
+  usePendingAlertsCount,
+} from "@/components/alerts/AlertsProvider";
+import { alertName } from "@/lib/alerts";
 import { DisclaimerFooter } from "@/components/ui/primitives";
 import { formatCurrency } from "@/lib/format";
 import {
@@ -16,6 +20,7 @@ import {
 } from "@/lib/dashboard";
 import { routes } from "@/lib/routes";
 import type {
+  AlertItem,
   Notice,
   PeriodKey,
   PopulatedDashboard,
@@ -77,7 +82,18 @@ const UNAVAILABLE: Record<
 // insuficiente" ou dados reais dos extratos (state "real").
 // Período e filtro de categoria são estado local: nada é enviado à API.
 export default function DashboardView({ data }: { data: PopulatedDashboard | RealDashboard }) {
+  const { realAlerts } = useAlertsStore();
   const real = data.state === "real";
+
+  const realAlertItems: AlertItem[] = realAlerts.map((alert) => ({
+    id: alert.id,
+    level: alert.level,
+    title: alertName(alert),
+    description: alert.description,
+    method: alert.method,
+    date: alert.date,
+  }));
+
   const months = data.monthlyTotals.map((item) => item.month);
   const [period, setPeriod] = useState<PeriodKey>("mes");
   const [custom, setCustom] = useState<CustomRange>({
@@ -185,11 +201,10 @@ export default function DashboardView({ data }: { data: PopulatedDashboard | Rea
           monthlyTotals={data.monthlyTotals}
         />
         {real ? (
-          <UnavailableCard
-            className={styles.alertsCard}
-            title="Alertas"
-            subtitle="Gastos atípicos e possíveis cobranças duplicadas"
-            notice={UNAVAILABLE.alerts}
+          <AlertsCard
+            items={alertsInWindow(realAlertItems, selectedMonths)}
+            pendingCount={pendingAlerts}
+            href={routes.alertas}
           />
         ) : (
           <AlertsCard
