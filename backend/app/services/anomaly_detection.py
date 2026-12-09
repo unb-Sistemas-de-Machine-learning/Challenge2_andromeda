@@ -1,16 +1,12 @@
 import hashlib
-import json
 import statistics
 from collections import defaultdict
-from datetime import date, datetime, timezone
 from decimal import Decimal
-
-from sqlalchemy import select
-from sqlalchemy.dialects.postgresql import insert
 
 from app.models.ops import AlertState, FinancialAlert
 from app.models.silver import Transaction
-
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 
 MIN_HISTORY = 8
 
@@ -233,8 +229,13 @@ def detect_and_persist_anomalies(db, user_id):
         db.rollback()
         raise
 
+    has_sufficient_spending_history = any(
+        len(group) > MIN_HISTORY
+        for group in spending_groups.values()
+    )
+
     return {
         "transactions_analyzed": len(transactions),
         "alerts_created": created,
-        "insufficient_history": len(transactions) < MIN_HISTORY,
+        "insufficient_history": not has_sufficient_spending_history,
     }

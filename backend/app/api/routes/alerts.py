@@ -2,14 +2,12 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
 from app.api.dependencies import get_current_user, get_db
 from app.models.ops import AlertState, FinancialAlert, User
 from app.services.anomaly_detection import detect_and_persist_anomalies
-
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 router = APIRouter(prefix="/alerts", tags=["Alerts"])
 
@@ -22,7 +20,7 @@ VALID_STATUSES = {"pending", "expected", "resolved"}
 @router.get("")
 def list_alerts(db: Database, current_user: CurrentUser):
     results = db.execute(
-        select(FinancialAlert, AlertState.status)
+        select(FinancialAlert, AlertState.status, AlertState.updated_at)
         .outerjoin(
             AlertState,
             AlertState.alert_id == FinancialAlert.alert_id,
@@ -43,8 +41,9 @@ def list_alerts(db: Database, current_user: CurrentUser):
             "transaction_ids": alert.transaction_ids,
             "method": alert.method,
             "status": state_status or "pending",
+            "status_updated_at": state_updated_at.isoformat() if state_updated_at else None,
         }
-        for alert, state_status in results
+        for alert, state_status, state_updated_at in results
     ]
 
 
