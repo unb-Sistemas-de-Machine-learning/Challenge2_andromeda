@@ -17,7 +17,7 @@ SOURCE = Path(os.environ.get(
 
 class TrainingDatasetTests(unittest.TestCase):
     def test_source_labels_are_preserved(self):
-        self.assertEqual(CATEGORY_MAP["CASA_SERVIÇOS"], "CASA_SERVIÇOS")
+        self.assertEqual(CATEGORY_MAP["CASA_SERVIÇOS"], "CASA_SERVICOS")
         self.assertEqual(CATEGORY_MAP["LAZER"], "LAZER")
 
     def test_current_csv_produces_evaluable_splits(self):

@@ -32,9 +32,9 @@ class RecipientImprovementTests(unittest.TestCase):
 
     def test_hybrid_uses_lookup_then_recipient_only_fallback(self):
         X = pd.DataFrame({"description_norm": ["Enel Ceará", "KFC", "Cinema Estação"]})
-        y = ["CASA_SERVIÇOS", "ALIMENTACAO", "LAZER"]
+        y = ["CASA_SERVICOS", "ALIMENTACAO", "LAZER"]
         model = KnownNameHybrid(build_model({"algorithm": "majority", "representation": "none"})).fit(X, y)
-        self.assertEqual(model.predict(pd.DataFrame({"description_norm": [" ENEL   CEARA "]}))[0], "CASA_SERVIÇOS")
+        self.assertEqual(model.predict(pd.DataFrame({"description_norm": [" ENEL   CEARA "]}))[0], "CASA_SERVICOS")
         self.assertEqual(len(model.predict(pd.DataFrame({"description_norm": ["Nome novo"], "amount": [999]}))), 1)
 
 

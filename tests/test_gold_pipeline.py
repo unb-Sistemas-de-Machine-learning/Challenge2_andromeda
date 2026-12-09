@@ -79,3 +79,27 @@ def test_build_predictions_rejects_invalid_confidence():
             pipeline_run_id="run-1",
             active_categories={"ALIMENTACAO"},
         )
+
+
+def test_build_predictions_normalizes_legacy_accented_category():
+    transaction = GoldInput(
+        transaction_id=uuid4(),
+        user_id=uuid4(),
+        account_key="checking",
+        data=date(2026, 12, 1),
+        nome="Enel Ceará",
+        valor=Decimal("-100.00"),
+        description="Enel Ceará",
+    )
+
+    result = build_gold_predictions(
+        transactions=[transaction],
+        model_output=["CASA_SERVIÇOS"],
+        model_name="legacy-classifier",
+        model_version="1",
+        pipeline_run_id="run-legacy",
+        active_categories={"CASA_SERVICOS"},
+    )
+
+    assert result[0].category == "CASA_SERVICOS"
+    assert result[0].label_source == "model"
