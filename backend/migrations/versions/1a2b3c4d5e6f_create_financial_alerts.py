@@ -1,7 +1,7 @@
 """Create operational financial alerts."""
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = "1a2b3c4d5e6f"
