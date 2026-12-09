@@ -108,3 +108,26 @@ def test_catalog_is_read_only_for_application_roles(stack):
                         WHERE code = 'ALIMENTACAO'
                     """)
                 )
+
+def test_catalog_migration_preserves_legacy_categories(stack):
+    """Códigos antigos são preservados, mas ficam inativos."""
+    with stack["owner"].connect() as conn:
+        rows = conn.execute(
+            text(
+                """
+                SELECT code, is_active
+                FROM ops.categories
+                WHERE code IN (
+                    'CASA_UTILIDADES', 'LAZER_CULTURA', 'VIAGENS'
+                )
+                ORDER BY code
+                """
+            )
+        ).mappings().all()
+
+    assert {row["code"] for row in rows} == {
+        "CASA_UTILIDADES",
+        "LAZER_CULTURA",
+        "VIAGENS",
+    }
+    assert all(row["is_active"] is False for row in rows)

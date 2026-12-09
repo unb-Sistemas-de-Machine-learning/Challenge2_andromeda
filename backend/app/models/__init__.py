@@ -5,6 +5,7 @@ from app.models.gold import (
 from app.models.ops import (
     AlertState,
     CategoryCorrection,
+    FinancialAlert,
     ImportRecord,
     Profile,
     ProfileAssessment,
@@ -23,4 +24,5 @@ __all__ = [
     "ImportTransaction",
     "TransactionCategory",
     "ModelMonitoring",
+    "FinancialAlert",
 ]

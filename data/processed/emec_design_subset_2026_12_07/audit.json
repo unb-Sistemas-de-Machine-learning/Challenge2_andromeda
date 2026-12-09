@@ -1,0 +1,13 @@
+{
+  "fonte": "https://www.edu.designbrasil.org/dados/emec/cursos.csv",
+  "escopo": "Recorte de cursos de design; derivado secundário do e-MEC",
+  "obtidos": 2080,
+  "inativos_ou_sem_id": 1010,
+  "sem_evidencia_ou_ambiguos": 10,
+  "duplicados": 658,
+  "mantidos": 402,
+  "por_categoria": {
+    "EDUCACAO": 402
+  },
+  "bytes_transferidos": 635847
+}

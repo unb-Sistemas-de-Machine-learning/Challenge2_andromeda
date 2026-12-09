@@ -47,10 +47,12 @@ export default function AlertsCard({
   items,
   pendingCount,
   pendingAnalyses,
+  href = demoRoutes.alertas,
 }: {
   items: AlertItem[];
   pendingCount: number;
   pendingAnalyses?: Notice;
+  href?: string;
 }) {
   return (
     <Card className={styles.alertsCard}>
@@ -80,7 +82,7 @@ export default function AlertsCard({
 
       {pendingAnalyses && <DataNotice {...pendingAnalyses} />}
 
-      <TextLink href={demoRoutes.alertas}>
+      <TextLink href={href}>
         Ver central de alertas ({pendingCount})
       </TextLink>
     </Card>

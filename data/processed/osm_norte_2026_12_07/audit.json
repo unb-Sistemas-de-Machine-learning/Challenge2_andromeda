@@ -1,0 +1,19 @@
+{
+  "fonte": "https://download.geofabrik.de/south-america/brazil/norte-latest.osm.pbf",
+  "escopo": "Região Norte do Brasil",
+  "obtidos": 30028,
+  "sem_evidencia_ou_ambiguos": 18997,
+  "conflitos_tags": 14,
+  "conflitos_nome_categoria": 113,
+  "duplicados": 4351,
+  "mantidos": 6553,
+  "por_categoria": {
+    "EDUCACAO": 3684,
+    "ALIMENTACAO": 1092,
+    "LAZER": 594,
+    "SAUDE": 593,
+    "TRANSPORTE": 552,
+    "CASA_SERVIÇOS": 38
+  },
+  "bytes_transferidos": 162051429
+}

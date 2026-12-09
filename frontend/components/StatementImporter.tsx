@@ -504,9 +504,8 @@ export default function StatementImporter() {
             <div className={ui.disclaimer}>
               <Icon name="info" size={16} />
               <p className="t-small">
-                As categorias ainda não são atribuídas nesta etapa. Quando
-                houver um modelo classificador configurado, elas serão exibidas
-                aqui.
+                Ganhos e despesas seguem o sinal do valor. Despesas para pessoas
+                físicas ficam sem categoria e são agrupadas pelo destinatário.
               </p>
             </div>
 
@@ -545,7 +544,10 @@ export default function StatementImporter() {
                         <td className={styles.nowrap}>
                           {row.method ?? <span className={styles.empty}>—</span>}
                         </td>
-                        <td className={styles.description}>{row.description}</td>
+                        <td className={styles.description}>
+                          {row.description}
+                          {row.person_name && <small> · Pessoa: {row.person_name}</small>}
+                        </td>
                         <td
                           className={`t-num-md ${styles.num} ${row.valor.trim().startsWith("-") ? styles.negative : ""}`}
                         >
@@ -553,7 +555,9 @@ export default function StatementImporter() {
                         </td>
                         <td>
                           {row.categoria ?? (
-                            <Badge tone="warning">Aguardando classificação</Badge>
+                            row.classified && row.person_counterparty_id
+                              ? <Badge tone="info">Pessoa física · sem categoria</Badge>
+                              : <Badge tone="warning">Aguardando classificação</Badge>
                           )}
                         </td>
                       </tr>

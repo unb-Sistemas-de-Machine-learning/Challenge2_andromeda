@@ -1,0 +1,1 @@
+"""Synthetic financial anomaly benchmark."""

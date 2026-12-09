@@ -68,6 +68,10 @@ export interface SilverTransaction {
   description: string;
   valor: string;
   categoria: string | null;
+  category_type: "INCOME" | "EXPENSE";
+  person_counterparty_id: string | null;
+  person_name: string | null;
+  classified: boolean;
 }
 
 export interface PersonTransaction extends SilverTransaction {

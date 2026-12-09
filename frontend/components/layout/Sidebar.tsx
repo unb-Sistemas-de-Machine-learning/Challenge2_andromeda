@@ -110,10 +110,8 @@ export default function Sidebar() {
   const lastImport: LastImport = demo
     ? { status: "pronto", date: demoLastImport }
     : realLastImport;
-  // Pendentes da Central de alertas (demonstrativa). Sem API de alertas, o modo
-  // real não mostra contador.
-  const demoAlertsPending = usePendingAlertsCount(estado);
-  const alertsPending = demo ? demoAlertsPending : undefined;
+  // No modo demonstrativo usa mocks; no modo real usa os alertas do backend.
+  const alertsPending = usePendingAlertsCount(estado);
 
   const menu: NavItem[] = [
     { label: "Dashboard", icon: "dashboard", href: routes.dashboard },

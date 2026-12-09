@@ -50,6 +50,10 @@ class ImportTransactionOut(BaseModel):
     description: str
     valor: Decimal
     categoria: str | None
+    category_type: str
+    person_counterparty_id: UUID | None
+    person_name: str | None
+    classified: bool
 
 
 def owned(db, user, import_id, lock=False):

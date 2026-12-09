@@ -1,0 +1,12 @@
+{
+  "obtidos": 645247,
+  "sem_evidencia_ou_ambiguos": 362913,
+  "desativados": 140094,
+  "duplicados": 23523,
+  "mantidos": 118717,
+  "por_categoria": {
+    "SAUDE": 118717
+  },
+  "fonte": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_json.zip",
+  "bytes_transferidos": 68887650
+}

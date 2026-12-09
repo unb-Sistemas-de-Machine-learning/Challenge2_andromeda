@@ -1,3 +1,4 @@
+from app.api.routes.alerts import router as alerts_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.catalog import router as catalog_router
 from app.api.routes.imports import router as imports_router
@@ -33,7 +34,9 @@ app.include_router(auth_router)
 app.include_router(imports_router)
 app.include_router(catalog_router)
 app.include_router(profiles_router)
+app.include_router(alerts_router)
 app.include_router(transactions_router)
+
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request, error):
