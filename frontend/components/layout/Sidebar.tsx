@@ -116,17 +116,12 @@ export default function Sidebar() {
   const menu: NavItem[] = [
     { label: "Dashboard", icon: "dashboard", href: routes.dashboard },
     { label: "Transações", icon: "transactions", href: routes.transacoes },
-    { label: "Receitas", icon: "wallet", href: routes.receitas },
-    { label: "Pessoas", icon: "user", href: routes.pessoas },
-    { label: "Recorrentes", icon: "repeat", href: routes.recorrentes },
     {
       label: "Alertas",
       icon: "bell",
       href: routes.alertas,
       counter: alertsPending,
     },
-    { label: "Economia", icon: "wallet", href: routes.economia },
-    { label: "Objetivos", icon: "target", href: routes.objetivos },
   ];
 
   const account: NavItem[] = [

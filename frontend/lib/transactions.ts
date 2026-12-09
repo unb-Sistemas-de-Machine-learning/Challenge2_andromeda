@@ -81,10 +81,13 @@ export function periodOptions(currentMonth: MonthKey) {
   }));
 }
 
-export function categoryOptions() {
+export function categoryOptions(categories?: string[]) {
+  const names = categories
+    ? [...new Set(categories.filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"))
+    : [...EXPENSE_CATEGORIES, INCOME_CATEGORY];
   return [
     { value: "", label: "Todas as categorias" },
-    ...[...EXPENSE_CATEGORIES, INCOME_CATEGORY].map((name) => ({ value: name, label: name })),
+    ...names.map((name) => ({ value: name, label: name })),
   ];
 }
 
@@ -103,20 +106,22 @@ export function parseAmountFilter(value: string | undefined): number | null {
 // Usado pelo Dashboard para abrir a lista já filtrada (US04.02).
 export function parseFilters(
   query: Record<string, string | string[] | undefined>,
+  allowAnyCategory = false,
 ): TransactionFilters {
   const period = first(query.periodo) as TransactionsPeriod;
   const type = first(query.tipo) as TypeFilter;
-  const category = first(query.categoria);
-  const knownCategory = [...EXPENSE_CATEGORIES, INCOME_CATEGORY].includes(category ?? "")
-    ? (category as string)
-    : null;
+  const category = first(query.categoria)?.trim() ?? "";
+  const knownCategory = category &&
+    (allowAnyCategory || [...EXPENSE_CATEGORIES, INCOME_CATEGORY].includes(category))
+      ? category
+      : null;
   return {
     period: PERIODS.includes(period) ? period : DEFAULT_FILTERS.period,
     category: knownCategory,
     // Categoria de despesa vinda do Dashboard implica "Despesas".
     type: TYPES.includes(type)
       ? type
-      : knownCategory && knownCategory !== INCOME_CATEGORY
+      : !allowAnyCategory && knownCategory && knownCategory !== INCOME_CATEGORY
         ? "despesas"
         : DEFAULT_FILTERS.type,
     min: parseAmountFilter(first(query.min)),

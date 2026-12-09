@@ -14,7 +14,7 @@ type SearchParams = Record<string, string | string[] | undefined>;
 // Transações (T11, Figma 104:312). Por padrão mostra os lançamentos reais das
 // importações (TransactionsLoader). O modo demonstrativo, com o selo "Dados
 // demonstrativos", continua disponível por ?estado=lista|correcao|carregando|erro|vazio.
-// Filtros iniciais vêm de ?tipo=&periodo=&min=&max= (e ?categoria= só no demo).
+// Filtros iniciais vêm de ?tipo=&periodo=&min=&max=&categoria=.
 export default async function TransacoesPage({
   searchParams,
 }: {
@@ -23,12 +23,10 @@ export default async function TransacoesPage({
   const query = await searchParams;
 
   if (query.estado === undefined) {
-    // Sem categorias reais ainda, ?categoria= (ex.: vindo do Dashboard
-    // demonstrativo) não filtra os dados reais.
     return (
       <TransactionsLoader
         key={JSON.stringify(query)}
-        initialFilters={parseFilters({ ...query, categoria: undefined })}
+        initialFilters={parseFilters(query, true)}
       />
     );
   }

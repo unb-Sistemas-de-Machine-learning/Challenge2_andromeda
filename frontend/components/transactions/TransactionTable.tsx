@@ -64,14 +64,7 @@ function HeaderCell({
 }
 
 function Classification({ item }: { item: Transaction }) {
-  if (item.classification === "sem-categoria") {
-    return (
-      <span className={`t-caption ${styles.origin}`}>
-        <Icon name="clock" size={12} />
-        Aguardando classificação
-      </span>
-    );
-  }
+  if (item.classification === "sem-categoria") return null;
   // Categoria vinda da API: o endpoint não informa se foi o modelo ou o usuário.
   if (item.classification === "da-api") return null;
   if (item.classification === "baixa-confianca") {

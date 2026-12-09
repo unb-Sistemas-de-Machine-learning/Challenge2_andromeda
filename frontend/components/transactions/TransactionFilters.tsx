@@ -91,8 +91,6 @@ function AmountField({
   );
 }
 
-const CATEGORY_UNAVAILABLE = [{ value: "", label: "Aguardando classificação" }];
-
 // Card / Filtros (Figma 104:434): período, categoria, tipo e faixa de valor,
 // combináveis (US05.02). Cada filtro ativo vira uma Filter Tag removível.
 export default function TransactionFilters({
@@ -101,7 +99,7 @@ export default function TransactionFilters({
   note,
   resetKey,
   disabled = false,
-  categoryUnavailable = false,
+  categories,
   onChange,
   onRemove,
   onClear,
@@ -113,9 +111,8 @@ export default function TransactionFilters({
   // Muda a cada "Limpar filtros" para descartar valores digitados e não aplicados.
   resetKey: number;
   disabled?: boolean;
-  // Dados reais sem categoria (Gold vazia e catálogo indisponível): o filtro
-  // aparece, mas desativado.
-  categoryUnavailable?: boolean;
+  // Nos dados reais, mostra apenas as categorias presentes nas transações.
+  categories?: string[];
   onChange: (filters: Filters) => void;
   onRemove: (key: FilterKey) => void;
   onClear: () => void;
@@ -144,10 +141,9 @@ export default function TransactionFilters({
           id="filtro-categoria"
           label="Categoria"
           className={styles.selectFilter}
-          options={categoryUnavailable ? CATEGORY_UNAVAILABLE : categoryOptions()}
-          value={categoryUnavailable ? "" : (filters.category ?? "")}
-          disabled={disabled || categoryUnavailable}
-          title={categoryUnavailable ? "Disponível quando a classificação automática estiver ativa" : undefined}
+          options={categoryOptions(categories)}
+          value={filters.category ?? ""}
+          disabled={disabled}
           onChange={(event) => onChange({ ...filters, category: event.target.value || null })}
         />
         <div className={styles.typeFilter}>

@@ -14,11 +14,11 @@ const OTHER = "Outros";
 
 // Tela de Transações (T11), já filtrada pela categoria selecionada (US04.02).
 // No modo demonstrativo as categorias são fictícias: o filtro abre Transações
-// também no modo demonstrativo (?estado=lista). Com dados reais, Transações
-// ainda não filtra por categoria e abre a lista completa.
+// também no modo demonstrativo (?estado=lista).
 function transactionsHref(category: string | null, demo: boolean) {
-  if (!category || !demo) return routes.transacoes;
-  const query = new URLSearchParams({ categoria: category, origem: "dashboard", estado: "lista" });
+  if (!category) return routes.transacoes;
+  const query = new URLSearchParams({ categoria: category, origem: "dashboard" });
+  if (demo) query.set("estado", "lista");
   return `${routes.transacoes}?${query}`;
 }
 

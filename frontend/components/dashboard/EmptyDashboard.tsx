@@ -33,11 +33,6 @@ const FEATURES: { icon: IconName; title: string; description: string }[] = [
     description:
       "Gastos acima do habitual e possíveis cobranças duplicadas, com o motivo.",
   },
-  {
-    icon: "lightbulb",
-    title: "Recomendações",
-    description: "Sugestões de economia e planejamento com base no seu histórico.",
-  },
 ];
 
 const STEPS = [
@@ -79,7 +74,7 @@ export default function EmptyDashboard({ data }: { data: EmptyDashboardData }) {
             <p className={`t-body ${styles.secondary}`}>
               As análises dependem das suas movimentações. Com o extrato, calculamos
               receitas, despesas e saldo, organizamos seus gastos por categoria e
-              identificamos recorrências, alertas e oportunidades de economia.
+              destacamos alertas relevantes.
             </p>
           </div>
 
