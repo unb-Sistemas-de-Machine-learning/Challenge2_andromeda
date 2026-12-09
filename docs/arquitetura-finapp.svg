@@ -60,7 +60,7 @@
   <text class="small" x="985" y="735" text-anchor="middle">Tracking / Registry</text>
   <rect class="box" x="1215" y="668" width="285" height="105" rx="13"/>
   <text class="label" x="1357" y="705" text-anchor="middle">PII-BR local</text>
-  <text class="small" x="1357" y="735" text-anchor="middle">não montado no demo</text>
+  <text class="small" x="1357" y="735" text-anchor="middle">montado em modo leitura</text>
   <path class="flow" d="M755 495H840"/>
   <text class="tag" x="775" y="482">disparo</text>
   <path class="flow" d="M755 464C780 380 850 337 920 349"/>
@@ -74,7 +74,7 @@
   <text class="tag" x="1130" y="393">Silver / Gold</text>
   <path class="flow" d="M1215 541C1160 645 1120 705 1130 720"/>
   <text class="tag" x="1138" y="638">modelo</text>
-  <path class="dashed" d="M1357 559V668"/>
+  <path class="flow" d="M1357 559V668"/>
   <path class="flow" d="M985 668V349"/>
   <text class="tag" x="998" y="638">metadados</text>
   <path class="flow" d="M1130 738C1185 730 1200 366 1250 349"/>

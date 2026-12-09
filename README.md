@@ -6,7 +6,7 @@ Aplicação web acadêmica de finanças pessoais da equipe Andromeda (UnB/FCTE, 
 
 - Cadastro, login, sessão, perfil financeiro e histórico do questionário; importação autenticada, acompanhamento e retry; consulta de transações, associação de pessoas e detecção/estado de alertas. Fontes: `backend/app/main.py`, `backend/app/api/routes/`, `frontend/app/(app)/`.
 - Dashboard, transações e alertas possuem caminhos de dados reais. Parâmetros `?estado=` ativam estados demonstrativos em algumas telas; economia, objetivos e recorrentes ainda dependem de dados de protótipo. Fontes: `frontend/app/(app)/dashboard/page.tsx`, `frontend/app/(app)/transacoes/page.tsx`, `frontend/app/(app)/alertas/page.tsx`, `frontend/app/(app)/economia/page.tsx`, `frontend/app/(app)/objetivos/page.tsx`, `frontend/app/(app)/recorrentes/page.tsx`.
-- Bronze → Silver está implementado. Silver → Gold está implementado no código, mas requer modelo registrado no MLflow e artefatos PII-BR montados em `models/`; sua execução bem-sucedida neste ambiente não foi confirmada. Fontes: `airflow/dags/raw_to_silver.py`, `airflow/dags/silver_to_gold.py`, `docker-compose.yml`.
+- Bronze → Silver e Silver → Gold estão implementados. A demonstração registra o classificador no MLflow isolado e monta os artefatos PII-BR em modo leitura; uma execução Gold foi concluída em 09/12/2026. Fontes: `airflow/dags/raw_to_silver.py`, `airflow/dags/silver_to_gold.py`, `docker-compose.yml`.
 
 ## Tecnologias e versões
 
@@ -34,7 +34,7 @@ No desenvolvimento, frontend `3000` é publicado em todas as interfaces; backend
 
 1. A API autentica o usuário, limita o upload a 10 MiB, aceita CSV, OFX ou PDF, calcula SHA-256, grava o original no bucket `bronze` e cria `ops.imports`. Upload repetido do mesmo conteúdo por usuário é idempotente. Fontes: `backend/app/api/routes/imports.py`, `backend/app/services/ingestion.py`, `shared/finapp_common/contracts.py`.
 2. A API tenta criar uma execução `raw_to_silver` via REST do Airflow. A DAG também procura importações pendentes a cada dois minutos. Ela lê Bronze, faz parsing, normalização, deduplicação e grava `silver.transactions` e `silver.import_transactions`; arquivos rejeitados podem ir a `quarantine`. A API expõe estado, contagens e retry. Fontes: `airflow/dags/raw_to_silver.py`, `shared/finapp_common/ingestion.py`.
-3. Uma publicação do dataset Silver agenda `silver_to_gold`. A DAG resolve uma versão de modelo registrada no MLflow, carrega o classificador e os artefatos locais PII-BR, roteia transações, valida categorias ativas e persiste resultados Gold de forma idempotente. Falta do alias/modelo ou dos artefatos causa falha; o Compose normal define por padrão `models:/finapp-recipient-primary@champion`, enquanto o Compose da demonstração deixa `FINAPP_CLASSIFIER_MODEL_URI` vazio e não monta `models/pii_br`. A classificação Gold da demonstração não está pronta sem configurar esses requisitos. Fontes: `airflow/dags/silver_to_gold.py`, `shared/finapp_common/routing.py`, arquivos Compose.
+3. Uma publicação do dataset Silver agenda `silver_to_gold`. A DAG resolve uma versão de modelo registrada no MLflow, carrega o classificador e os artefatos locais PII-BR, roteia transações, valida categorias ativas e persiste resultados Gold de forma idempotente. Falta do alias/modelo ou dos artefatos causa falha. Ambos os Compose usam por padrão `models:/finapp-recipient-primary@champion`; na demonstração, `scripts/demo.ps1 -Action up` monta apenas o PII-BR e o candidato selecionado em modo leitura e executa `scripts/register_demo_classifier.py` para registrar o candidato já selecionado, sem treinar com transações da demo. Transferências para pessoa física podem receber uma linha Gold com categoria nula por regra do roteamento. Fontes: `airflow/dags/silver_to_gold.py`, `shared/finapp_common/routing.py`, arquivos Compose.
 
 ### Modelo de dados principal
 
@@ -58,7 +58,7 @@ SILO oferece S3 internamente em `http://minio:9000`; `silo-init` prepara `bronze
 | SILO | `S3_ACCESS_KEY`, `S3_SECRET_KEY`; `S3_ENDPOINT_URL` é definido nos containers |
 | Airflow | `AIRFLOW_UID`, `AIRFLOW_ADMIN_USERNAME`, `AIRFLOW_ADMIN_PASSWORD`, `AIRFLOW_FERNET_KEY`, `AIRFLOW_SECRET_KEY`, `AIRFLOW_API_USERNAME`, `AIRFLOW_API_PASSWORD` |
 | API | `JWT_SECRET`; `COOKIE_SECURE` é definido no Compose da demonstração |
-| Classificação | `FINAPP_CLASSIFIER_MODEL_URI` (e artefatos em `models/pii_br` na stack normal) |
+| Classificação | `FINAPP_CLASSIFIER_MODEL_URI` e artefatos em `models/pii_br` montados nas stacks normal e demo |
 | Portas de desenvolvimento | `POSTGRES_PORT`, `BACKEND_PORT`, `AIRFLOW_PORT`, `S3_PORT`, `S3_CONSOLE_PORT` |
 
 `.env.example` também lista `FINAPP_CLASSIFIER_MODEL_NAME` e `FINAPP_CLASSIFIER_MODEL_VERSION`, mas a DAG atual resolve nome e versão a partir de `FINAPP_CLASSIFIER_MODEL_URI`; não conte com as duas primeiras para selecionar o modelo. Alterar senhas no `.env` não altera roles já criadas em um volume PostgreSQL existente. Fontes: `airflow/dags/silver_to_gold.py`, `docker/postgres/init/01-roles-and-schemas.sh`.

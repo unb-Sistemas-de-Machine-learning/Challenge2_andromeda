@@ -12,7 +12,7 @@ flowchart LR
     W["Airflow Webserver :8080"]
     D["Airflow Scheduler<br/>raw_to_silver → silver_to_gold"]
     M["MLflow :5000<br/>Tracking / Registry"]
-    L["PII-BR local<br/>não montado no demo"]
+    L["PII-BR local<br/>montado em modo leitura"]
   end
   B -. "URL pública, se túnel ativo" .-> N
   N -. "somente gateway" .-> G
@@ -26,6 +26,6 @@ flowchart LR
   D -->|Bronze / quarentena| S
   D -->|Silver / Gold| P
   D -->|modelo registrado| M
-  D -. "requisito para Gold" .-> L
+  D -->|NER de pessoas| L
   M -->|metadados| P
   M -->|artefatos| S

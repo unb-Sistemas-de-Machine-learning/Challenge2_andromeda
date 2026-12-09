@@ -25,7 +25,12 @@ x-airflow: &airflow
     AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
     PIPELINE_DB_URL: postgresql+psycopg2://pipeline:${PIPELINE_DB_PASSWORD}@db:5432/${POSTGRES_DB}
     MLFLOW_TRACKING_URI: http://mlflow:5000
-    FINAPP_CLASSIFIER_MODEL_URI: ${FINAPP_CLASSIFIER_MODEL_URI:-}
+    FINAPP_CLASSIFIER_MODEL_URI: ${FINAPP_CLASSIFIER_MODEL_URI:-models:/finapp-recipient-primary@champion}
+    FINAPP_PII_MODEL_DIR: /opt/airflow/candidate-models/pii_br
+    OMP_NUM_THREADS: "2"
+    MKL_NUM_THREADS: "2"
+    OPENBLAS_NUM_THREADS: "1"
+    TOKENIZERS_PARALLELISM: "false"
     S3_ENDPOINT_URL: http://minio:9000
     S3_ACCESS_KEY: ${S3_ACCESS_KEY}
     S3_SECRET_KEY: ${S3_SECRET_KEY}
@@ -145,6 +150,12 @@ services:
 
   airflow-scheduler:
     <<: *airflow
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./scripts:/opt/airflow/scripts:ro
+      - ./models/pii_br:/opt/airflow/candidate-models/pii_br:ro
+      - ./models/recipient_synthetic_cnpj_inep_pe_candidate:/opt/airflow/candidate-models/recipient_synthetic_cnpj_inep_pe_candidate:ro
+      - demo_airflow_logs:/opt/airflow/logs
     command: airflow scheduler
     depends_on:
       airflow-init: { condition: service_completed_successfully }

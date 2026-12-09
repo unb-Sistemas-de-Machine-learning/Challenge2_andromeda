@@ -26,6 +26,8 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'Falha nas migrações do banco de demonstração.' }
             & docker @composeArgs up -d --build airflow-init mlflow airflow-webserver airflow-scheduler backend frontend gateway
             if ($LASTEXITCODE -ne 0) { throw 'Falha ao iniciar a demonstração.' }
+            & docker @composeArgs exec -T airflow-scheduler python /opt/airflow/scripts/register_demo_classifier.py
+            if ($LASTEXITCODE -ne 0) { throw 'Falha ao registrar o classificador da demonstração.' }
             Write-Host 'Ambiente de demonstração iniciado. Entrada local: http://localhost:3001'
             Write-Host 'Execute: .\scripts\demo.ps1 -Action check'
         }
