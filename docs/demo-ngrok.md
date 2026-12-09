@@ -2,8 +2,8 @@
 
 Esta alternativa usa o mesmo `finapp_demo` e o mesmo gateway local da demonstração.
 O ngrok fornece uma URL HTTPS do plano gratuito e a política em
-`docker/demo/ngrok-policy.json` exige login Google com o endereço
-`dvmrnapi@gmail.com`. O token do ngrok não entra no Git.
+`docker/demo/ngrok-policy.json` exige login Google com os endereços
+`dvmrnapi@gmail.com` e `obolzanMGB@gmail.com`. O token do ngrok não entra no Git.
 
 1. Crie uma conta gratuita em https://dashboard.ngrok.com/signup e obtenha o
    **authtoken** em https://dashboard.ngrok.com/get-started/your-authtoken.
@@ -26,7 +26,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo.ps1 -Action l
 Abra a URL HTTPS mostrada pelo ngrok em outro navegador. O plano gratuito exibe
 uma tela inicial de aviso; prossiga por ela e autentique com a conta Google
 permitida. Confirme que a página de login do FinApp e `/api/health` abrem depois
-do login Google. Teste também uma conta Google diferente: ela deve receber 403.
+do login Google com cada uma das duas contas. Teste também uma conta Google
+diferente: ela deve receber 403.
 
 Para encerrar o túnel e a stack:
 

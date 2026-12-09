@@ -33,7 +33,7 @@ try {
 }
 if ($pullExitCode -ne 0) { throw 'Não foi possível obter a imagem oficial do ngrok.' }
 
-Write-Host 'Abrindo ngrok com login Google limitado a dvmrnapi@gmail.com.'
+Write-Host 'Abrindo ngrok com login Google limitado às duas contas autorizadas pela política.'
 Write-Host 'A URL HTTPS será mostrada abaixo. Ctrl+C encerra o túnel.'
 & docker run --rm --name finapp_demo_ngrok --network finapp_demo_default `
     --env-file $tokenFile `

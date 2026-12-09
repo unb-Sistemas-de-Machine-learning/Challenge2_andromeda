@@ -7,7 +7,7 @@
     },
     {
       "expressions": [
-        "!(actions.ngrok.oauth.identity.email in ['dvmrnapi@gmail.com'])"
+        "!(actions.ngrok.oauth.identity.email in ['dvmrnapi@gmail.com', 'obolzanMGB@gmail.com', 'obolzanmgb@gmail.com'])"
       ],
       "actions": [
         { "type": "deny", "config": { "status_code": 403 } }
