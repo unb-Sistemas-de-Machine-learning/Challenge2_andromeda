@@ -1,0 +1,29 @@
+{
+  "dataset_name": "transacoes_bancarias_expandido_10k",
+  "total_transactions": 107684,
+  "total_unique_merchants": 10000,
+  "original_transactions": 15000,
+  "original_unique_merchants": 700,
+  "new_transactions": 92684,
+  "new_unique_merchants": 9300,
+  "category_distribution": {
+    "LAZER": 15605,
+    "OUTRAS_DESPESAS": 15424,
+    "EDUCACAO": 15396,
+    "TRANSPORTE": 15390,
+    "ALIMENTACAO": 15365,
+    "SAUDE": 15314,
+    "CASA_SERVIÇOS": 15190
+  },
+  "merchant_distribution_per_category": {
+    "ALIMENTACAO": 1429,
+    "EDUCACAO": 1429,
+    "CASA_SERVIÇOS": 1429,
+    "LAZER": 1429,
+    "OUTRAS_DESPESAS": 1428,
+    "TRANSPORTE": 1428,
+    "SAUDE": 1428
+  },
+  "generation_timestamp": "2026-12-09T05:19:39.998226",
+  "generator_version": "v3-generative-expansion"
+}
